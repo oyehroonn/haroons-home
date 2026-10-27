@@ -178,11 +178,11 @@ function Band({ spec, anchor, start }: { spec: BadgeSpec; anchor: [number, numbe
 
 export default function Badge3D({ cards }: { cards: BadgeSpec[] }) {
   return (
-    <Canvas camera={{ position: [0, 0, 13], fov: 25 }} dpr={[1, 2]} gl={{ alpha: true, antialias: true }} style={{ touchAction: 'pan-y' }}>
+    <Canvas camera={{ position: [0, 0, 13], fov: 21 }} dpr={[1, 2]} gl={{ alpha: true, antialias: true }} style={{ touchAction: 'pan-y' }}>
       <ambientLight intensity={Math.PI * 0.55} />
       <Physics interpolate gravity={[0, -40, 0]} timeStep={1 / 60}>
         {cards.map((c, i) => (
-          <Band key={c.id + (c.given || '')} spec={c} anchor={i === 0 ? [-0.2, 4.2, 0] : [1.55, 4.2, -0.3]} start={i === 0 ? 1 : -1} />
+          <Band key={c.id + (c.given || '')} spec={c} anchor={cards.length === 1 ? [-0.1, 4.2, 0] : i === 0 ? [-0.95, 4.2, 0] : [0.95, 4.2, -0.3]} start={i === 0 ? 1 : -1} />
         ))}
       </Physics>
       <Environment blur={0.75} resolution={256}>

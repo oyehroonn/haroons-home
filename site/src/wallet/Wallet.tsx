@@ -1,0 +1,179 @@
+import { useEffect, useRef, useState } from 'react'
+import { CARDS, type JourneyCard } from './cards'
+import { track } from '../lib/analytics'
+import { reduceMotion } from '../lib/util'
+import { vpoStore } from './vpo'
+import './wallet.css'
+
+export function CardFace({ c }: { c: JourneyCard }) {
+  return (
+    <div className={`jc-face ${c.theme}`}>
+      <div className="jc-top">
+        <div className="jc-mark">{c.mark}</div>
+        <span className="jc-when">{c.when}</span>
+      </div>
+      <div className="jc-mid">
+        <h4>{c.title}</h4>
+        <p>{c.sub}</p>
+      </div>
+      <div className="jc-foot">
+        <span>{c.place}</span>
+        <span>{c.label}</span>
+      </div>
+    </div>
+  )
+}
+
+function CardBack({ c }: { c: JourneyCard }) {
+  return (
+    <div className={`jc-back ${c.theme}`}>
+      <h5>{c.back.heading}</h5>
+      {c.back.rows && (
+        <table>
+          <tbody>
+            {c.back.rows.map(([a, b], i) => (
+              <tr key={i}>
+                <td>{a}</td>
+                <td className={b === 'C' ? 'g c' : 'g'}>{b}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {c.back.bullets && (
+        <ul>
+          {c.back.bullets.map((b, i) => (
+            <li key={i}>{b}</li>
+          ))}
+        </ul>
+      )}
+      {c.back.extra && (
+        <>
+          <h6>{c.back.extra.heading}</h6>
+          <ul>
+            {c.back.extra.bullets.map((b, i) => (
+              <li key={i}>{b}</li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  )
+}
+
+function VpoCard() {
+  const p = vpoStore.use(s => s)
+  const on = (t: number) => (p.pct >= t ? ' on' : '')
+  return (
+    <div className="jc-face ghost" id="vpo" data-fly-target="vpo">
+      <div className={'v-fill' + on(15)} />
+      <div className={'v-gold' + on(90)} />
+      <div className="jc-top">
+        <div className={'jc-mark' + on(55)}>
+          <b className="wm">VPO</b>
+          <span>Founder</span>
+        </div>
+        <span className="jc-when">v0.{p.ver}</span>
+      </div>
+      <div className="jc-mid">
+        <h4 className={on(70).trim() ? 'shown' : 'ghosted'}>Next badge</h4>
+        <p>The fly is building it · {p.pct}%</p>
+      </div>
+      <div className="v-bar">
+        <i style={{ width: p.pct + '%' }} />
+      </div>
+    </div>
+  )
+}
+
+export default function Wallet() {
+  const sec = useRef<HTMLElement>(null)
+  const stackRef = useRef<HTMLDivElement>(null)
+  const [shown, setShown] = useState(reduceMotion ? CARDS.length + 1 : 0)
+  const [sel, setSel] = useState(CARDS.length - 1)
+  const [flipped, setFlipped] = useState(false)
+  const [compact, setCompact] = useState(false)
+
+  useEffect(() => {
+    const onResize = () => setCompact(innerWidth < 760)
+    onResize()
+    addEventListener('resize', onResize)
+    if (reduceMotion) return () => removeEventListener('resize', onResize)
+    const onScroll = () => {
+      const el = stackRef.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const p = Math.min(1, Math.max(0, (innerHeight * 0.92 - r.top) / (r.height * 0.8)))
+      setShown(Math.ceil(p * (CARDS.length + 1)))
+    }
+    onScroll()
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      removeEventListener('scroll', onScroll)
+      removeEventListener('resize', onResize)
+    }
+  }, [])
+
+  const OFF = compact ? 46 : 54
+  const c = CARDS[sel]
+  const pick = (i: number) => {
+    setSel(i)
+    setFlipped(false)
+    track('journey_card', { id: CARDS[i].id })
+  }
+
+  return (
+    <section id="journey" ref={sec} className="journey" aria-labelledby="journey-h">
+      <div className="journey-sticky">
+        <div className="sec-head">
+          <span className="eyebrow">The wallet · 2018 → now</span>
+          <h2 className="title" id="journey-h">
+            Every stop on the way here has a card. Scroll and they come out in order.
+          </h2>
+        </div>
+        <div className="journey-grid">
+          <div className="detail">
+            <button type="button" className={'big' + (flipped ? ' flipped' : '')} onClick={() => setFlipped(f => !f)} aria-label={`${c.title}. Press to flip.`}>
+              <div className="big-in">
+                <CardFace c={c} />
+                <CardBack c={c} />
+              </div>
+            </button>
+            <div className="detail-meta">
+              <span className="chip blue">{c.when}</span>
+              <span className="chip">{c.place}</span>
+              <span className="note-ex">{flipped ? 'Tap the card to see the front' : 'Tap the card to flip it'}</span>
+            </div>
+            {c.confirm && <p className="note-ex confirm">Haroon to confirm: {c.confirm}.</p>}
+          </div>
+          <div className="stack" ref={stackRef} style={{ height: OFF * CARDS.length + (compact ? 190 : 214) }}>
+            {CARDS.map((card, i) => (
+              <button
+                key={card.id}
+                type="button"
+                className={'slot' + (i < shown ? ' out' : '') + (i === sel ? ' sel' : '')}
+                style={{ ['--y' as any]: `${i * OFF}px`, zIndex: i + 1 }}
+                onClick={() => pick(i)}
+                onMouseEnter={() => track('journey_hover', { id: card.id })}
+                aria-label={`${card.title}, ${card.when}`}
+                aria-pressed={i === sel}
+              >
+                <CardFace c={card} />
+              </button>
+            ))}
+            <div className={'slot ghost-slot' + (shown > CARDS.length ? ' out' : '')} style={{ ['--y' as any]: `${CARDS.length * OFF}px`, zIndex: CARDS.length + 1 }}>
+              <VpoCard />
+            </div>
+            <div className="years" aria-hidden="true">
+              {CARDS.map((card, i) => (
+                <span key={card.id} style={{ top: i * OFF + 14, opacity: i < shown ? 1 : 0 }}>
+                  {card.when}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
