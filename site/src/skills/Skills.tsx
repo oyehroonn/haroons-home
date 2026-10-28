@@ -29,6 +29,21 @@ const CAREER: [string, string][] = [
 
 type Day = { date: string; count: number; level: number }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+function fallbackYear(): Day[] {
+  const r = seeded(11)
+  const out: Day[] = []
+  const d = new Date()
+  d.setDate(d.getDate() - 364)
+  for (let i = 0; i < 365; i++, d.setDate(d.getDate() + 1)) {
+    const v = r()
+    out.push({ date: d.toISOString().slice(0, 10), count: 0, level: v > 0.85 ? 4 : v > 0.68 ? 3 : v > 0.5 ? 2 : v > 0.32 ? 1 : 0 })
+  }
+  return out
+}
+
+/** Full-year graph laid out like GitHub's: columns are weeks, rows Sun–Sat. */
 function Contributions() {
   const [days, setDays] = useState<Day[] | null>(null)
   const [live, setLive] = useState(false)
@@ -38,37 +53,92 @@ function Contributions() {
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(d => {
         if (dead) return
-        setDays(d.contributions.slice(-182))
+        setDays(d.contributions)
         setLive(true)
       })
       .catch(() => {
-        const r = seeded(11)
-        const out: Day[] = []
-        for (let i = 0; i < 182; i++) {
-          const v = r()
-          out.push({ date: '', count: 0, level: v > 0.85 ? 4 : v > 0.68 ? 3 : v > 0.5 ? 2 : v > 0.32 ? 1 : 0 })
-        }
-        if (!dead) setDays(out)
+        if (!dead) setDays(fallbackYear())
       })
     return () => {
       dead = true
     }
   }, [])
-  const total = days?.reduce((s, d) => s + d.count, 0) || 0
+  const list = days || []
+  const lead = list.length ? new Date(list[0].date + 'T00:00:00').getDay() : 0
+  const weeks = Math.ceil((lead + list.length) / 7)
+  // a month label sits over the first week column that starts in that month
+  const months: { col: number; m: string }[] = []
+  list.forEach((d, i) => {
+    const dt = new Date(d.date + 'T00:00:00')
+    if (dt.getDate() <= 7 && dt.getDay() === 0) months.push({ col: Math.floor((lead + i) / 7), m: MONTHS[dt.getMonth()] })
+  })
+  const total = list.reduce((s, d) => s + d.count, 0)
+  let best = 0,
+    run = 0,
+    active = 0,
+    top: Day | null = null
+  for (const d of list) {
+    run = d.count ? run + 1 : 0
+    best = Math.max(best, run)
+    if (d.count) active++
+    if (!top || d.count > top.count) top = d
+  }
   return (
     <div className="card contrib-card" data-solid>
       <div className="row">
-        <span className="eyebrow">GitHub · last 26 weeks</span>
+        <span className="eyebrow">GitHub · last 12 months</span>
         <a className="note-ex" href="https://github.com/oyehroonn" target="_blank" rel="noreferrer">
           github.com/oyehroonn
         </a>
       </div>
-      <div className="contrib" role="img" aria-label={live ? `${total} contributions in the last 26 weeks` : 'Contribution graph'}>
-        {(days || []).map((d, i) => (
-          <i key={i} className={'l' + d.level} title={d.date ? `${d.count} on ${d.date}` : undefined} />
-        ))}
+      <div className="contrib-scroll">
+        <div className="contrib-grid" style={{ ['--weeks' as any]: weeks }}>
+          <div className="contrib-months" aria-hidden="true">
+            {months.map(m => (
+              <span key={m.col} style={{ gridColumn: m.col + 1 }}>
+                {m.m}
+              </span>
+            ))}
+          </div>
+          <div className="contrib-days" aria-hidden="true">
+            <span style={{ gridRow: 2 }}>Mon</span>
+            <span style={{ gridRow: 4 }}>Wed</span>
+            <span style={{ gridRow: 6 }}>Fri</span>
+          </div>
+          <div className="contrib" role="img" aria-label={live ? `${total} contributions in the last year` : 'Contribution graph'}>
+            {Array.from({ length: lead }, (_, i) => (
+              <i key={'p' + i} className="pad" />
+            ))}
+            {list.map((d, i) => (
+              <i key={i} className={'l' + d.level} title={live ? `${d.count} contribution${d.count === 1 ? '' : 's'} on ${d.date}` : undefined} />
+            ))}
+          </div>
+        </div>
       </div>
-      <p className="note-ex">{live ? `${total} contributions, pulled live from GitHub.` : 'Live data loads on the deployed site.'}</p>
+      <div className="contrib-foot">
+        <p className="note-ex">
+          {live ? (
+            <>
+              <b>{total}</b> contributions · <b>{active}</b> active days · longest streak <b>{best}</b> days
+              {top && top.count > 0 ? (
+                <>
+                  {' '}
+                  · busiest <b>{top.date}</b> ({top.count})
+                </>
+              ) : null}
+            </>
+          ) : (
+            'Live data loads on the deployed site.'
+          )}
+        </p>
+        <span className="contrib-key" aria-hidden="true">
+          Less
+          {[0, 1, 2, 3, 4].map(l => (
+            <i key={l} className={'l' + l} />
+          ))}
+          More
+        </span>
+      </div>
     </div>
   )
 }
@@ -160,9 +230,9 @@ export default function Skills() {
               </div>
             ))}
           </div>
-          <Contributions />
         </div>
       </div>
+      <Contributions />
     </section>
   )
 }

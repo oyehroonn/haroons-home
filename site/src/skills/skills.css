@@ -35,12 +35,24 @@
 .tr-row p{font-size:13px;color:var(--body);margin-top:3px}
 .contrib-card{padding:18px 22px;display:flex;flex-direction:column;gap:10px}
 .contrib-card .row{display:flex;justify-content:space-between;gap:12px}
-.contrib{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
-.contrib i{aspect-ratio:1;border-radius:2px;background:var(--chip)}
-.contrib i.l1{background:color-mix(in srgb,var(--green) 30%,var(--chip))}
-.contrib i.l2{background:color-mix(in srgb,var(--green) 55%,var(--chip))}
-.contrib i.l3{background:color-mix(in srgb,var(--green) 80%,var(--chip))}
-.contrib i.l4{background:var(--green)}
+.skills+.contrib-card{margin-top:28px}
+.contrib-scroll{overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.contrib-grid{display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-rows:auto auto;gap:6px 6px;min-width:720px}
+.contrib-months{grid-column:2;display:grid;grid-template-columns:repeat(var(--weeks),minmax(0,1fr));gap:3px;font:500 10.5px var(--f-mono);color:var(--muted)}
+.contrib-months span{white-space:nowrap}
+.contrib-days{grid-column:1;grid-row:2;display:grid;grid-template-rows:repeat(7,minmax(0,1fr));gap:3px;font:500 10px var(--f-mono);color:var(--muted);align-items:center}
+.contrib{grid-column:2;grid-row:2;display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-template-columns:repeat(var(--weeks),minmax(0,1fr));gap:3px}
+.contrib i,.contrib-key i{aspect-ratio:1;border-radius:2.5px;background:var(--chip)}
+.contrib i.pad{visibility:hidden}
+.contrib-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.contrib-foot b{color:var(--fg);font-weight:600}
+.contrib-key{display:inline-flex;align-items:center;gap:3px;font:500 10.5px var(--f-mono);color:var(--muted)}
+.contrib-key i{width:10px;display:inline-block}
+.contrib-key i:first-child{margin-left:4px}.contrib-key i:last-child{margin-right:4px}
+.contrib i.l1,.contrib-key i.l1{background:color-mix(in srgb,var(--green) 30%,var(--chip))}
+.contrib i.l2,.contrib-key i.l2{background:color-mix(in srgb,var(--green) 55%,var(--chip))}
+.contrib i.l3,.contrib-key i.l3{background:color-mix(in srgb,var(--green) 80%,var(--chip))}
+.contrib i.l4,.contrib-key i.l4{background:var(--green)}
 @media (max-width:1000px){
   .skills{grid-template-columns:minmax(0,1fr)}
   .fut-wrap{position:relative;top:0}
