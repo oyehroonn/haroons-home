@@ -3,6 +3,7 @@ import Hero from './hero/Hero'
 import Wallet from './wallet/Wallet'
 import Skills from './skills/Skills'
 import Sandbox from './sandbox/Sandbox'
+import RepoCity from './city/RepoCity'
 import Studio from './studio/Studio'
 import Report from './visit/Report'
 import TapOut from './visit/TapOut'
@@ -29,6 +30,7 @@ function Nav() {
         </a>
         <a className="l" href="#journey">Journey</a>
         <a className="l" href="#skills">Skills</a>
+        <a className="l" href="#city">City</a>
         <a className="l" href="#sandbox">Sandbox</a>
         <a className="l" href="#studio">Studio</a>
         <a className="l" href="#contact" data-cta="Nav · contact">Contact</a>
@@ -64,6 +66,7 @@ export default function App() {
         <Hero />
         <Wallet />
         <Skills />
+        <RepoCity />
         <Sandbox />
         <Studio />
         <Report />
