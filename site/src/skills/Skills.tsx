@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { seeded } from '../lib/util'
+import Fit from './Fit'
+import { getContrib, type Day } from '../lib/contrib'
 import './skills.css'
 
 const STATS: [string, number, string][] = [
@@ -27,21 +28,8 @@ const CAREER: [string, string][] = [
   ['Countries lived', '4'],
 ]
 
-type Day = { date: string; count: number; level: number }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-
-function fallbackYear(): Day[] {
-  const r = seeded(11)
-  const out: Day[] = []
-  const d = new Date()
-  d.setDate(d.getDate() - 364)
-  for (let i = 0; i < 365; i++, d.setDate(d.getDate() + 1)) {
-    const v = r()
-    out.push({ date: d.toISOString().slice(0, 10), count: 0, level: v > 0.85 ? 4 : v > 0.68 ? 3 : v > 0.5 ? 2 : v > 0.32 ? 1 : 0 })
-  }
-  return out
-}
 
 /** Full-year graph laid out like GitHub's: columns are weeks, rows Sun–Sat. */
 function Contributions() {
@@ -49,16 +37,11 @@ function Contributions() {
   const [live, setLive] = useState(false)
   useEffect(() => {
     let dead = false
-    fetch('https://github-contributions-api.jogruber.de/v4/oyehroonn?y=last')
-      .then(r => (r.ok ? r.json() : Promise.reject()))
-      .then(d => {
-        if (dead) return
-        setDays(d.contributions)
-        setLive(true)
-      })
-      .catch(() => {
-        if (!dead) setDays(fallbackYear())
-      })
+    getContrib().then(r => {
+      if (dead) return
+      setDays(r.days)
+      setLive(r.live)
+    })
     return () => {
       dead = true
     }
@@ -233,6 +216,7 @@ export default function Skills() {
         </div>
       </div>
       <Contributions />
+      <Fit />
     </section>
   )
 }

@@ -111,3 +111,4 @@ footer.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;f
 footer.foot button{border:0;background:none;padding:0;color:var(--accent);cursor:pointer;font-size:12px}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+footer.foot .agent-note{flex-basis:100%;max-width:90ch;line-height:1.55;color:var(--faint)}

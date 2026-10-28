@@ -7,7 +7,8 @@ function profile(): Plugin {
   const type = (f: string) => (f.endsWith('.json') ? 'application/json' : f.endsWith('.xml') ? 'application/xml' : f.endsWith('.md') ? 'text/markdown' : 'text/plain') + '; charset=utf-8'
   return {
     name: 'haroon-profile',
-    transformIndexHtml(html) {
+    transformIndexHtml(html, ctx) {
+      if (!ctx.filename.endsWith('index.html')) return html
       return html
         .replace('<div id="root"></div>', `<div id="root">${staticHtml()}</div>`)
         .replace(
@@ -45,4 +46,5 @@ function profile(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), profile()],
+  build: { rollupOptions: { input: { main: 'index.html', lab: 'lab.html' } } },
 })

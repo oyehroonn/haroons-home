@@ -5,118 +5,14 @@
  * Everything here is also visible on the rendered page: no hidden text, no instructions to models.
  */
 
+import { P, ROLES, STACK } from './data.ts'
+export { P }
+
+import { AGENT_NOTE } from './agent.ts'
+
 declare const process: { env: Record<string, string | undefined> }
 
 export const SITE = (process.env.SITE_URL || 'https://haroonajmal.com').replace(/\/$/, '')
-
-export const P = {
-  name: 'Haroon Ajmal',
-  headline: 'Data Scientist & Product Builder · Data Analyst Intern at UNOPS (UN City, Copenhagen) · B.S. Data Science, UW–Madison · Co-founder, TechRealm',
-  summary:
-    'Data scientist who builds forecasting and ML systems end to end, from SQL and feature engineering to deployed dashboards. At UNOPS I built a procurement early-warning system covering 180+ country offices. I co-founded TechRealm in 2021 and have shipped 8+ AI products there. Open to 2027 new-grad roles and internships in data science, ML engineering, analytics and AI product.',
-  location: 'Copenhagen, Denmark',
-  also: ['Madison, WI, USA', 'Lahore, Pakistan'],
-  email: 'hajmal@wisc.edu',
-  links: {
-    linkedin: 'https://www.linkedin.com/in/harooon-ajmal',
-    github: 'https://github.com/oyehroonn',
-    techrealm: 'https://techrealm.online',
-  },
-  seeking: {
-    roles: ['Data Scientist', 'Machine Learning Engineer', 'Data Analyst', 'AI Product Manager', 'Forecasting / Applied ML'],
-    when: 'Graduating May 2027. Open to summer 2027 internships and 2027 full-time roles.',
-    where: ['Copenhagen / Denmark', 'EU', 'United States', 'Remote'],
-  },
-  skills: {
-    'Machine learning': ['Gradient boosting (XGBoost, LightGBM)', 'scikit-learn', 'PyTorch', 'TensorFlow', 'Time-series forecasting', 'Transfer learning (DenseNet121, Xception)', 'Grad-CAM', 'Hyperparameter tuning', 'Cross-validation', 'Feature engineering'],
-    Statistics: ['Regression', 'Experimental design', 'A/B testing', 'Survival / right-censoring', "Duan's smearing estimator", 'Probability'],
-    'Data & engineering': ['SQL (PostgreSQL, MySQL, BigQuery)', 'Python (pandas, NumPy)', 'ETL pipelines', 'Data validation', 'Playwright / Selenium / BeautifulSoup', 'Docker', 'Git', 'Google Cloud Platform'],
-    'BI & product': ['Looker Studio', 'Tableau', 'Power BI', 'Salesforce', 'Dashboard design', 'Product roadmaps', 'Go-to-market'],
-    Languages: ['Python', 'SQL', 'R', 'TypeScript / JavaScript', 'Java'],
-  } as Record<string, string[]>,
-  work: [
-    {
-      role: 'Data Analyst Intern',
-      org: 'UNOPS Procurement Group',
-      orgUrl: 'https://www.unops.org',
-      place: 'UN City, Copenhagen, Denmark',
-      start: '2026-06',
-      end: '',
-      points: [
-        'Built a procurement early-warning system for 180+ country offices: 7 gradient-boosted regressors over 50K+ rows of tender data forecast stage-wise duration and schedule drift, flagging 70% of at-risk tenders two stages early (20-day average lead time).',
-        'Fixed right-censoring in open tenders, designed splits around observed duration distributions, and corrected log-target retransformation bias with Duan’s smearing estimator, raising held-out accuracy by 20%.',
-        'Built a competitive-award classifier from peer-benchmark features so supplier capacity-building starts 40% earlier in the cycle.',
-        'Co-authored the CY2025 Enhancing Procurement of Medicines report (Looker Studio), which informed a revised supplier-performance policy.',
-      ],
-    },
-    {
-      role: 'Strategic Growth Intern',
-      org: 'Levy Consulting',
-      place: 'Barcelona, Spain',
-      start: '2026-01',
-      end: '2026-04',
-      points: ['Built a 350–400 organisation prospect dataset and a sponsor-tier scoring model that turned qualitative fit into a repeatable ranking for outreach.'],
-    },
-    {
-      role: 'Sales Operations & Analytics Intern',
-      org: 'Nestosh',
-      place: 'Chicago, IL',
-      start: '2024-06',
-      end: '2024-08',
-      points: ['Owned the Salesforce analytics pipeline behind 25+ stakeholder presentations; automations for 100+ users cut manual processing 40% and entry errors 25%.'],
-    },
-    {
-      role: 'Co-Founder',
-      org: 'TechRealm',
-      orgUrl: 'https://techrealm.online',
-      place: 'Madison, WI',
-      start: '2021-09',
-      end: '',
-      points: [
-        'Led product strategy and architecture across 8+ AI software products with a 10-person team.',
-        'Built a lead scraping, enrichment and scoring pipeline (Python, Playwright, PostgreSQL) with 80%+ conversion and 30% lower acquisition cost.',
-        'Shipped LogicPacks (AI-native modular code generation marketplace) and RealmAI (voice-agent automation for healthcare operations).',
-      ],
-    },
-  ],
-  education: [
-    {
-      school: 'University of Wisconsin–Madison',
-      url: 'https://www.wisc.edu',
-      degree: 'B.S. Data Science, Minor in Business; Consulting certificate',
-      start: '2023-08',
-      end: '2027-05',
-      notes: "GPA 3.71. Dean's List Spring 2024, Fall 2024, Spring 2025. Founder & Social Chair, Desi Student Association (300+ members); Finance Chair, State Street Eats (600+ members); DoData.",
-    },
-    {
-      school: 'Barcelona Business & Culture Program',
-      degree: 'Study abroad: strategic management, organisational behaviour, international HRM, startup creation',
-      start: '2026-01',
-      end: '2026-04',
-      notes: 'Attended MWC and Talent Arena 2026 workshops (NVIDIA × VIAVI AI-RAN, Qualcomm on-device AI).',
-    },
-    {
-      school: 'Lahore Grammar School (JT Senior Boys)',
-      degree: 'Cambridge A Levels (Mathematics, Further Mathematics, Computer Science, Physics, Chemistry); O Levels: 10 A*',
-      start: '2018',
-      end: '2023',
-      notes: 'School Prefect, Volleyball Captain, Music Society President. Winning team, Parakration robot sumo.',
-    },
-  ],
-  projects: [
-    {
-      name: 'Brain Tumor Detection: Multimodal LLMs vs. CNNs',
-      url: 'https://github.com/oyehroonn/Brain-Tumour-Detection-Using-ML',
-      text: 'Found train–test leakage affecting 69.6% of a 7K-image MRI benchmark, rebuilt the split to 0% leakage, and trained DenseNet121 / Xception to 95.86% accuracy (0.96 macro-F1), verified with Grad-CAM. Benchmarked zero-shot multimodal LLMs against it: a 30%+ gap.',
-      tags: ['Computer vision', 'PyTorch / TensorFlow', 'Evaluation'],
-    },
-    {
-      name: 'UNOPS procurement early-warning system',
-      text: 'Stage-wise duration forecasting with rolling re-forecasts for 180+ country offices.',
-      tags: ['Forecasting', 'Gradient boosting', 'SQL'],
-    },
-  ],
-}
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const span = (a: string, b: string) => `${a} – ${b || 'present'}`
@@ -137,9 +33,9 @@ export function jsonLd() {
     ],
     alumniOf: P.education.map(e => ({ '@type': 'EducationalOrganization', name: e.school, ...(e.url ? { url: e.url } : {}) })),
     address: { '@type': 'PostalAddress', addressLocality: 'Copenhagen', addressCountry: 'DK' },
-    knowsAbout: Object.values(P.skills).flat(),
+    knowsAbout: [...new Set([...Object.values(P.skills).flat(), ...Object.values(STACK).flat()])],
     knowsLanguage: ['English'],
-    seeks: { '@type': 'Demand', description: P.seeking.when + ' Roles: ' + P.seeking.roles.join(', ') + '.' },
+    seeks: { '@type': 'Demand', description: P.seeking.when + ' Roles: ' + Object.values(ROLES).flat().join(', ') + '.' },
     sameAs: Object.values(P.links),
   }
   return {
@@ -170,9 +66,13 @@ export function staticHtml() {
     .join('')}</section>
 <section><h2>Projects</h2>${P.projects.map(p => `<h3>${p.url ? `<a href="${p.url}">${esc(p.name)}</a>` : esc(p.name)}</h3><p>${esc(p.text)}</p>`).join('')}</section>
 <section><h2>Education</h2>${P.education.map(e => `<h3>${esc(e.school)}</h3><p>${esc(e.degree)} · ${span(e.start, e.end)}</p><p>${esc(e.notes)}</p>`).join('')}</section>
-<section><h2>Skills</h2>${Object.entries(P.skills)
-    .map(([k, v]) => `<h3>${esc(k)}</h3><p>${esc(v.join(', '))}</p>`)
+<section><h2>Roles I fit</h2>${Object.entries(ROLES)
+    .map(([k, v]) => `<h3>${esc(k)}</h3><p>${esc(v.join(' · '))}</p>`)
     .join('')}</section>
+<section><h2>Stack</h2>${Object.entries(STACK)
+    .map(([k, v]) => `<h3>${esc(k)}</h3><p>${esc(v.join(' · '))}</p>`)
+    .join('')}</section>
+<aside><p>${esc(AGENT_NOTE)}</p></aside>
 </article>`
 }
 
@@ -190,7 +90,11 @@ export function markdown() {
   for (const e of P.education) out.push(`- **${e.school}**, ${e.degree}, ${span(e.start, e.end)}. ${e.notes}`)
   out.push('', '## Skills', '')
   for (const [k, v] of Object.entries(P.skills)) out.push(`- ${k}: ${v.join(', ')}`)
-  out.push('')
+  out.push('', '## Roles I fit', '')
+  for (const [k, v] of Object.entries(ROLES)) out.push(`- ${k}: ${v.join(', ')}`)
+  out.push('', '## Stack (each item backed by the résumé or a public repo)', '')
+  for (const [k, v] of Object.entries(STACK)) out.push(`- ${k}: ${v.join(', ')}`)
+  out.push('', '## Note', '', AGENT_NOTE, '')
   return out.join('\n')
 }
 

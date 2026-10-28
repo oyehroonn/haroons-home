@@ -11,6 +11,7 @@ import FlyLayer from './fly/FlyLayer'
 import { lensStore, LENSES } from './lib/lens'
 import { optOutStore, passStore } from './lib/analytics'
 import { bus } from './lib/util'
+import { AGENT_NOTE } from '../seo/agent'
 
 function Nav() {
   const lens = lensStore.use(s => s)
@@ -74,6 +75,9 @@ export default function App() {
             <button type="button" onClick={() => optOutStore.set(v => !v)}>
               {opted ? 'Logging is off. Turn it on' : 'Turn it off'}
             </button>
+          </span>
+          <span className="agent-note">
+            {AGENT_NOTE} <a href="/resume.json">resume.json</a> · <a href="/profile.md">profile.md</a>
           </span>
         </footer>
       </main>
