@@ -1,0 +1,2253 @@
+{
+ "user": "oyehroonn",
+ "fetched": "2026-10-28",
+ "repos": [
+  {
+   "name": "Agentic_Go_HIGH_Level_System",
+   "url": "https://github.com/oyehroonn/Agentic_Go_HIGH_Level_System",
+   "homepage": "",
+   "description": "",
+   "topics": [],
+   "language": "TypeScript",
+   "languages": {
+    "TypeScript": 68829
+   },
+   "created": "2026-06-12",
+   "pushed": "2026-10-28",
+   "stars": 0,
+   "sizeKb": 62,
+   "commits": 8,
+   "files": 38,
+   "floors": [
+    {
+     "name": "src",
+     "files": 24,
+     "bytes": 59721
+    },
+    {
+     "name": "/",
+     "files": 9,
+     "bytes": 85327
+    },
+    {
+     "name": "tests",
+     "files": 3,
+     "bytes": 5915
+    },
+    {
+     "name": "docs",
+     "files": 1,
+     "bytes": 23897
+    },
+    {
+     "name": "scripts",
+     "files": 1,
+     "bytes": 2999
+    }
+   ],
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "recent": [
+    {
+     "sha": "054b1ce",
+     "msg": "ghl setup",
+     "date": "2026-10-28"
+    },
+    {
+     "sha": "af3e397",
+     "msg": "all tools added",
+     "date": "2026-06-12"
+    },
+    {
+     "sha": "0d48635",
+     "msg": "system prompt",
+     "date": "2026-06-12"
+    },
+    {
+     "sha": "eed8257",
+     "msg": "risk policies and client services",
+     "date": "2026-06-12"
+    },
+    {
+     "sha": "142dfc1",
+     "msg": "tool registry",
+     "date": "2026-06-12"
+    },
+    {
+     "sha": "47eca0b",
+     "msg": "repo config",
+     "date": "2026-06-12"
+    }
+   ],
+   "readme": {
+    "summary": "An AI control plane that operates a single GoHighLevel (GHL) location through reasoning and approved tools — not by clicking the UI. You give it a natural-language goal; Claude plans the work, runs safe steps autonomously, stages risky steps for one-click human approval, and logs everything to an append-only audit trail.",
+    "headings": [
+     "GHL ClaudeBot",
+     "Architecture (control plane, not a clicker bot)",
+     "Requirements",
+     "Setup (  | Run the agent toward a goal |",
+     "Demo flows",
+     "Phase-1 tools",
+     "Project layout",
+     "Verified GHL endpoints",
+     "Safety guarantee"
+    ]
+   }
+  },
+  {
+   "name": "vpo-3d-shopping-mall",
+   "url": "https://github.com/oyehroonn/vpo-3d-shopping-mall",
+   "homepage": "",
+   "description": "",
+   "topics": [],
+   "language": "TypeScript",
+   "languages": {
+    "TypeScript": 392957,
+    "HTML": 196249,
+    "Python": 23518,
+    "CSS": 18088,
+    "JavaScript": 5072
+   },
+   "created": "2026-02-06",
+   "pushed": "2026-10-27",
+   "stars": 0,
+   "sizeKb": 209671,
+   "commits": 246,
+   "files": 823,
+   "floors": [
+    {
+     "name": "public",
+     "files": 694,
+     "bytes": 338079745
+    },
+    {
+     "name": "src",
+     "files": 102,
+     "bytes": 1704909
+    },
+    {
+     "name": "/",
+     "files": 15,
+     "bytes": 567614
+    },
+    {
+     "name": "server",
+     "files": 5,
+     "bytes": 12558
+    },
+    {
+     "name": "docs",
+     "files": 4,
+     "bytes": 4971701
+    },
+    {
+     "name": "scripts",
+     "files": 2,
+     "bytes": 15205
+    },
+    {
+     "name": "PROPRIETARY-LICENSE",
+     "files": 1,
+     "bytes": 680
+    }
+   ],
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    13,
+    39,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    24,
+    43,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    18,
+    9,
+    0,
+    1
+   ],
+   "recent": [
+    {
+     "sha": "bf10b0a",
+     "msg": "waitlisting",
+     "date": "2026-10-27"
+    },
+    {
+     "sha": "08aea85",
+     "msg": "server side fixes",
+     "date": "2026-10-14"
+    },
+    {
+     "sha": "8ef84d5",
+     "msg": "update waitlist",
+     "date": "2026-10-14"
+    },
+    {
+     "sha": "5194d76",
+     "msg": "server config",
+     "date": "2026-10-14"
+    },
+    {
+     "sha": "a90b24b",
+     "msg": "waiting list",
+     "date": "2026-10-14"
+    },
+    {
+     "sha": "af6835f",
+     "msg": "designing 2nd frame",
+     "date": "2026-10-11"
+    }
+   ],
+   "readme": {
+    "summary": "A navigable store demo is coming soon in the next version.",
+    "headings": [
+     "VPO — Virtual Premium Outlets",
+     "Your friends. Your favourite stores. Considerably less airfare.",
+     "Somewhere along the way, online shopping lost the shopping.",
+     "Same couch. Different city.",
+     "Bring your friends. Especially the opinionated ones.",
+     "A shopping street should have people in it.",
+     "Dress yourself. Then dress yourself again.",
+     "Have a store? You already have the setting.",
+     "The experience we’re building",
+     "We’re opening a new kind of shopping destination."
+    ]
+   }
+  },
+  {
+   "name": "AI-NL-TO-Refined-Gaussian-Splats",
+   "url": "https://github.com/oyehroonn/AI-NL-TO-Refined-Gaussian-Splats",
+   "homepage": "",
+   "description": "",
+   "topics": [],
+   "language": "Swift",
+   "languages": {
+    "Swift": 478241,
+    "Python": 462857
+   },
+   "created": "2026-04-13",
+   "pushed": "2026-10-27",
+   "stars": 0,
+   "sizeKb": 2604,
+   "commits": 113,
+   "files": 130,
+   "floors": [
+    {
+     "name": "ar_capture_to_splat",
+     "files": 80,
+     "bytes": 680187
+    },
+    {
+     "name": "upload_to_splat",
+     "files": 43,
+     "bytes": 318260
+    },
+    {
+     "name": "/",
+     "files": 4,
+     "bytes": 17864
+    },
+    {
+     "name": "pipeline",
+     "files": 3,
+     "bytes": 49631
+    }
+   ],
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    23,
+    4,
+    31,
+    43,
+    11,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "recent": [
+    {
+     "sha": "e1f5edb",
+     "msg": "ar capture pipeline",
+     "date": "2026-10-27"
+    },
+    {
+     "sha": "611e094",
+     "msg": "renderer fix",
+     "date": "2026-05-14"
+    },
+    {
+     "sha": "753fdb3",
+     "msg": "fly/walk toggle",
+     "date": "2026-05-14"
+    },
+    {
+     "sha": "3807616",
+     "msg": "fly mode added",
+     "date": "2026-05-14"
+    },
+    {
+     "sha": "cc38672",
+     "msg": "minor wrapper fixes",
+     "date": "2026-05-14"
+    },
+    {
+     "sha": "ea53cfa",
+     "msg": "added atlas render path",
+     "date": "2026-05-14"
+    }
+   ],
+   "readme": {
+    "summary": "A two-pipeline system for turning the real world into editable, AI-aware Gaussian splats — from a video on your laptop, or from a live AR capture on your iPhone, with a roadmap to natural-language scene editing.",
+    "headings": [
+     "AI-NL-TO-Refined-Gaussian-Splats",
+     "What this is",
+     "Why it's different",
+     "Two pipelines, one output",
+     "🖥️  Pipeline A — uploadtosplat/ (video on laptop)",
+     "📱 Pipeline B — arcapturetosplat/ (live phone capture)",
+     "Quick start (Pipeline A — video → splat)",
+     "Prerequisites",
+     "Setup (one-time, macOS)",
+     "Run a video → splat job"
+    ]
+   }
+  },
+  {
+   "name": "digital-software-hub",
+   "url": "https://github.com/oyehroonn/digital-software-hub",
+   "homepage": "",
+   "description": "",
+   "topics": [],
+   "language": "TypeScript",
+   "languages": {
+    "TypeScript": 3632873,
+    "HTML": 2552811,
+    "CSS": 2349692,
+    "JavaScript": 335541,
+    "Python": 193832,
+    "Rust": 4071
+   },
+   "created": "2026-02-12",
+   "pushed": "2026-09-30",
+   "stars": 0,
+   "sizeKb": 199600,
+   "commits": 253,
+   "files": 2516,
+   "floors": [
+    {
+     "name": "public",
+     "files": 738,
+     "bytes": 91796169
+    },
+    {
+     "name": "digitech",
+     "files": 621,
+     "bytes": 43047600
+    },
+    {
+     "name": "dsm-marketing",
+     "files": 328,
+     "bytes": 63066594
+    },
+    {
+     "name": "admin-app",
+     "files": 238,
+     "bytes": 8280748
+    },
+    {
+     "name": "3dstuff",
+     "files": 170,
+     "bytes": 38294838
+    },
+    {
+     "name": "src",
+     "files": 156,
+     "bytes": 1955069
+    },
+    {
+     "name": "DSMAILABPAGES",
+     "files": 155,
+     "bytes": 14132291
+    },
+    {
+     "name": "dsm-chat-widget-ai",
+     "files": 82,
+     "bytes": 549229
+    }
+   ],
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    19,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    77,
+    30,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    66,
+    23,
+    0,
+    0,
+    0,
+    0
+   ],
+   "recent": [
+    {
+     "sha": "c8bac23",
+     "msg": "Remove unused text-heavy card image (replaced by cleaner crops)",
+     "date": "2026-09-30"
+    },
+    {
+     "sha": "f48f83b",
+     "msg": "Add Autodesk Arnold swirl crop for Track C Finance & Healthcare banner",
+     "date": "2026-09-30"
+    },
+    {
+     "sha": "587e053",
+     "msg": "Refine banner image crop: waleed-ai-genuine-trust.webp (remove baked text, isolate clean v",
+     "date": "2026-09-30"
+    },
+    {
+     "sha": "92e0ba9",
+     "msg": "Refine banner image crop: waleed-ai-trusted-clients.webp (remove baked text, isolate clean",
+     "date": "2026-09-30"
+    },
+    {
+     "sha": "34d579a",
+     "msg": "Refine banner image crop: waleed-ai-productivity-suite.webp (remove baked text, isolate cl",
+     "date": "2026-09-30"
+    },
+    {
+     "sha": "2fecf74",
+     "msg": "Refine banner image crop: waleed-ai-licensing-simplified.webp (remove baked text, isolate ",
+     "date": "2026-09-30"
+    }
+   ],
+   "readme": {
+    "summary": "Luxury software licensing concierge. The premium destination for genuine software licensing. Official Microsoft, Adobe & Autodesk partner.",
+    "headings": [
+     "DSM — Digital Software Market",
+     "Tech stack",
+     "Getting started",
+     "Prerequisites",
+     "Run locally",
+     "Build for production",
+     "Other scripts"
+    ]
+   }
+  },
+  {
+   "name": "preserve_my_world_3D_AI",
+   "url": "https://github.com/oyehroonn/preserve_my_world_3D_AI",
+   "homepage": "",
+   "description": "",
+   "topics": [],
+   "language": "HTML",
+   "languages": {
+    "HTML": 708848
+   },
+   "created": "2026-05-19",
+   "pushed": "2026-05-19",
+   "stars": 0,
+   "sizeKb": 510,
+   "commits": 3,
+   "files": 3,
+   "floors": [
+    {
+     "name": "/",
+     "files": 3,
+     "bytes": 733524
+    }
+   ],
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "recent": [
+    {
+     "sha": "d4ab190",
+     "msg": "readme added",
+     "date": "2026-05-19"
+    },
+    {
+     "sha": "c685d06",
+     "msg": "our pitch",
+     "date": "2026-05-19"
+    },
+    {
+     "sha": "448dd1c",
+     "msg": "Initial commit",
+     "date": "2026-05-19"
+    }
+   ],
+   "readme": {
+    "summary": "Phone footage in. Walkable world out. A homegrown Pakistani pipeline that turns ordinary smartphone video into a navigable 3D place you can step back into.",
+    "headings": [
+     "preserve my world — 3D AI",
+     "What this document is",
+     "1. The problem (one more time, because it matters)",
+     "What we're not going to build",
+     "2. The solution (the short version)",
+     "3. Why Gaussian Splatting (and where NeRFs still earn their keep)",
+     "4. The end-to-end pipeline",
+     "5. The Capture Guidance Layer (the part we're most excited to build)",
+     "What it will watch for",
+     "Auto-stop"
+    ]
+   }
+  },
+  {
+   "name": "Free-E-Book-Editor",
+   "url": "https://github.com/oyehroonn/Free-E-Book-Editor",
+   "homepage": "",
+   "description": "",
+   "topics": [],
+   "language": "TypeScript",
+   "languages": {
+    "TypeScript": 280132,
+    "Python": 50596,
+    "CSS": 6747,
+    "JavaScript": 82
+   },
+   "created": "2026-04-16",
+   "pushed": "2026-04-19",
+   "stars": 0,
+   "sizeKb": 977,
+   "commits": 30,
+   "files": 85,
+   "floors": [
+    {
+     "name": "src",
+     "files": 67,
+     "bytes": 281434
+    },
+    {
+     "name": "/",
+     "files": 13,
+     "bytes": 764221
+    },
+    {
+     "name": "backend",
+     "files": 3,
+     "bytes": 50637
+    },
+    {
+     "name": "assets",
+     "files": 1,
+     "bytes": 247267
+    },
+    {
+     "name": "data",
+     "files": 1,
+     "bytes": 0
+    }
+   ],
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    22,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "recent": [
+    {
+     "sha": "ada6d64",
+     "msg": "Merge branch 'main' of https://github.com/oyehroonn/Free-E-Book-Editor",
+     "date": "2026-04-19"
+    },
+    {
+     "sha": "8643eaf",
+     "msg": "smal fixes",
+     "date": "2026-04-19"
+    },
+    {
+     "sha": "b1a381f",
+     "msg": "Merge pull request #20 from oyehroonn/codex/final-integrated-readme",
+     "date": "2026-04-16"
+    },
+    {
+     "sha": "22c1b76",
+     "msg": "Restore hero emphasis and add README assets",
+     "date": "2026-04-16"
+    },
+    {
+     "sha": "df7eaac",
+     "msg": "Add location-aware UI localization",
+     "date": "2026-04-16"
+    },
+    {
+     "sha": "c772adc",
+     "msg": "Improve dashboard navigation and accessibility",
+     "date": "2026-04-16"
+    }
+   ],
+   "readme": {
+    "summary": "Folio is a flipbook publishing app built with Next.js and FastAPI. It lets users create draft flipbooks, edit them in a block-based ebook editor, publish them publicly when ready, and share them through public reader links.",
+    "headings": [
+     "Folio",
+     "Stack",
+     "Current Product Surface",
+     "Important MVP Notes",
+     "Local Development",
+     "Data Layout",
+     "Assets",
+     "Locale Detection",
+     "Repository Notes"
+    ]
+   }
+  },
+  {
+   "name": "cyber-hunt-ai",
+   "url": "https://github.com/oyehroonn/cyber-hunt-ai",
+   "homepage": "",
+   "description": "",
+   "topics": [],
+   "language": "JavaScript",
+   "languages": {
+    "JavaScript": 10073019,
+    "HTML": 2335590,
+    "Python": 1256932,
+    "Jinja": 4359
+   },
+   "created": "2026-03-15",
+   "pushed": "2026-03-26",
+   "stars": 0,
+   "sizeKb": 30531,
+   "commits": 10,
+   "files": 1068,
+   "floors": [
+    {
+     "name": "cyberAI",
+     "files": 793,
+     "bytes": 8594792
+    },
+    {
+     "name": "outputs",
+     "files": 262,
+     "bytes": 62304952
+    },
+    {
+     "name": "docs",
+     "files": 7,
+     "bytes": 179301
+    },
+    {
+     "name": "/",
+     "files": 5,
+     "bytes": 28545
+    },
+    {
+     "name": "config",
+     "files": 1,
+     "bytes": 818
+    }
+   ],
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "recent": [
+    {
+     "sha": "5e8373f",
+     "msg": "agentic pentesting",
+     "date": "2026-03-26"
+    },
+    {
+     "sha": "55518f1",
+     "msg": "rag base implemented",
+     "date": "2026-03-25"
+    },
+    {
+     "sha": "5d213d9",
+     "msg": "testing",
+     "date": "2026-03-24"
+    },
+    {
+     "sha": "5a01a0f",
+     "msg": "outputs",
+     "date": "2026-03-19"
+    },
+    {
+     "sha": "7646d5b",
+     "msg": "state flow crawl and priority scorer added",
+     "date": "2026-03-18"
+    },
+    {
+     "sha": "05741ef",
+     "msg": "added detailed readme",
+     "date": "2026-03-16"
+    }
+   ],
+   "readme": {
+    "summary": "An end-to-end, automated web application security assessment framework.",
+    "headings": [
+     "Cyber Hunt AI",
+     "High-Level Architecture",
+     "ASRTS / enterprise hooks (recon)",
+     "End-to-end data flow (concise)",
+     "Project Layout",
+     "Data Model Overview",
+     "Configuration (config.py)",
+     "Utilities (utils/)",
+     "Reconnaissance Pipeline (recon/)",
+     "Planning Phase (planning/)"
+    ]
+   }
+  },
+  {
+   "name": "cyber-knowledge-rag",
+   "url": "https://github.com/oyehroonn/cyber-knowledge-rag",
+   "homepage": "",
+   "description": "",
+   "topics": [],
+   "language": "Python",
+   "languages": {
+    "Python": 272729
+   },
+   "created": "2026-03-16",
+   "pushed": "2026-03-25",
+   "stars": 0,
+   "sizeKb": 89,
+   "commits": 4,
+   "files": 32,
+   "floors": [
+    {
+     "name": "llm",
+     "files": 29,
+     "bytes": 305381
+    },
+    {
+     "name": "/",
+     "files": 3,
+     "bytes": 1343
+    }
+   ],
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "recent": [
+    {
+     "sha": "1c7c6c2",
+     "msg": "Create requirements_rag.txt",
+     "date": "2026-03-25"
+    },
+    {
+     "sha": "8426196",
+     "msg": "vector score made and llm rag pipeline tested",
+     "date": "2026-03-16"
+    },
+    {
+     "sha": "db383cb",
+     "msg": "Add RAG pipeline: llm package, scrapers, processor, vector store, requirements",
+     "date": "2026-03-16"
+    },
+    {
+     "sha": "df3f31c",
+     "msg": "Initial commit: RAG pipeline repo",
+     "date": "2026-03-16"
+    }
+   ],
+   "readme": {
+    "summary": "",
+    "headings": []
+   }
+  },
+  {
+   "name": "finance-hack-autonomous-trading-bot",
+   "url": "https://github.com/oyehroonn/finance-hack-autonomous-trading-bot",
+   "homepage": "",
+   "description": "",
+   "topics": [],
+   "language": "Python",
+   "languages": {
+    "Python": 73408933,
+    "C": 906286,
+    "Cython": 250447,
+    "C++": 227236,
+    "TypeScript": 115551,
+    "Fortran": 33225,
+    "JavaScript": 31207,
+    "CSS": 23123,
+    "SCSS": 21409,
+    "HTML": 15929,
+    "Go Template": 10600,
+    "PowerShell": 8786,
+    "XSLT": 8510,
+    "Shell": 5226,
+    "Meson": 2531,
+    "Dockerfile": 260,
+    "Smarty": 127
+   },
+   "created": "2026-03-19",
+   "pushed": "2026-03-19",
+   "stars": 0,
+   "sizeKb": 82605,
+   "commits": 5,
+   "files": 12469,
+   "floors": [
+    {
+     "name": "polymarket_bot",
+     "files": 12411,
+     "bytes": 297163781
+    },
+    {
+     "name": "frontend",
+     "files": 35,
+     "bytes": 311466
+    },
+    {
+     "name": "/",
+     "files": 15,
+     "bytes": 72686
+    },
+    {
+     "name": "finance_prediction_market",
+     "files": 4,
+     "bytes": 3514
+    },
+    {
+     "name": "tests",
+     "files": 2,
+     "bytes": 1578
+    },
+    {
+     "name": "data",
+     "files": 1,
+     "bytes": 24576
+    },
+    {
+     "name": "logs",
+     "files": 1,
+     "bytes": 60848
+    }
+   ],
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "recent": [
+    {
+     "sha": "51a583e",
+     "msg": "redundancy fixes",
+     "date": "2026-03-19"
+    },
+    {
+     "sha": "888e349",
+     "msg": "frontend built",
+     "date": "2026-03-19"
+    },
+    {
+     "sha": "f0cebd2",
+     "msg": "feature implementation",
+     "date": "2026-03-19"
+    },
+    {
+     "sha": "1a3596d",
+     "msg": "files added",
+     "date": "2026-03-19"
+    },
+    {
+     "sha": "ec6ce46",
+     "msg": "Initial commit",
+     "date": "2026-03-19"
+    }
+   ],
+   "readme": {
+    "summary": "Python orchestrator for intra-market pair-cost (“Gabagool”) style logic on Polymarket, optional Kalshi hooks, SQLite logging, risk controls, and a React + Vite dashboard that talks to a FastAPI server embedded in the bot process.",
+    "headings": [
+     "Polymarket / Kalshi research & trading stack",
+     "Repository layout",
+     "How it runs (runtime model)",
+     "Backend HTTP API (current)",
+     "Configuration highlights",
+     "Prerequisites",
+     "One script: install & run",
+     "Tests",
+     "Git / secrets",
+     "Strategy intuition (pair cost)"
+    ]
+   }
+  },
+  {
+   "name": "hack-finance-bot",
+   "url": "https://github.com/oyehroonn/hack-finance-bot",
+   "homepage": "",
+   "description": "",
+   "topics": [],
+   "language": "Python",
+   "languages": {
+    "Python": 30587
+   },
+   "created": "2026-03-19",
+   "pushed": "2026-03-19",
+   "stars": 0,
+   "sizeKb": 11,
+   "commits": 1,
+   "files": 18,
+   "floors": [
+    {
+     "name": "/",
+     "files": 8,
+     "bytes": 16712
+    },
+    {
+     "name": "core",
+     "files": 4,
+     "bytes": 5773
+    },
+    {
+     "name": "data",
+     "files": 4,
+     "bytes": 6858
+    },
+    {
+     "name": "dashboard",
+     "files": 2,
+     "bytes": 2582
+    }
+   ],
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "recent": [
+    {
+     "sha": "7ef0f4a",
+     "msg": "Initial commit",
+     "date": "2026-03-19"
+    }
+   ],
+   "readme": {
+    "summary": "A cryptocurrency trading bot with automated decision-making and position tracking capabilities.",
+    "headings": [
+     "Hack Finance Bot",
+     "Features",
+     "Setup",
+     "Project Structure",
+     "Live Demo"
+    ]
+   }
+  },
+  {
+   "name": "sell-scope-open-src",
+   "url": "https://github.com/oyehroonn/sell-scope-open-src",
+   "homepage": "",
+   "description": "",
+   "topics": [],
+   "language": "Python",
+   "languages": {
+    "Python": 679840,
+    "TypeScript": 408964,
+    "JavaScript": 9500,
+    "CSS": 7424,
+    "HTML": 2548,
+    "Dockerfile": 2063
+   },
+   "created": "2026-03-12",
+   "pushed": "2026-03-14",
+   "stars": 0,
+   "sizeKb": 552,
+   "commits": 8,
+   "files": 155,
+   "floors": [
+    {
+     "name": "apps",
+     "files": 121,
+     "bytes": 980396
+    },
+    {
+     "name": "scraper",
+     "files": 15,
+     "bytes": 305825
+    },
+    {
+     "name": "/",
+     "files": 11,
+     "bytes": 223408
+    },
+    {
+     "name": "extensions",
+     "files": 7,
+     "bytes": 16394
+    },
+    {
+     "name": "docs",
+     "files": 1,
+     "bytes": 3319
+    }
+   ],
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "recent": [
+    {
+     "sha": "bf62875",
+     "msg": "scraper heatmaps and niches",
+     "date": "2026-03-14"
+    },
+    {
+     "sha": "bcfea48",
+     "msg": "analyzer and scraper completed",
+     "date": "2026-03-13"
+    },
+    {
+     "sha": "eaeca40",
+     "msg": "deep analyzer added",
+     "date": "2026-03-13"
+    },
+    {
+     "sha": "d69d254",
+     "msg": "shanges",
+     "date": "2026-03-13"
+    },
+    {
+     "sha": "877a135",
+     "msg": "insights section + keyword research",
+     "date": "2026-03-13"
+    },
+    {
+     "sha": "2369334",
+     "msg": "adobe scraper written",
+     "date": "2026-03-13"
+    }
+   ],
+   "readme": {
+    "summary": "The Bloomberg Terminal for Stock Contributors",
+    "headings": [
+     "SellScope",
+     "Features",
+     "Core Intelligence",
+     "Automation",
+     "Analytics",
+     "Tech Stack",
+     "Quick Start",
+     "Prerequisites",
+     "Development Setup",
+     "Docker (Full Stack)"
+    ]
+   }
+  },
+  {
+   "name": "Hack-Fin_quantum-trading-bot",
+   "url": "https://github.com/oyehroonn/Hack-Fin_quantum-trading-bot",
+   "homepage": "",
+   "description": "",
+   "topics": [],
+   "language": "Python",
+   "languages": {
+    "Python": 626214,
+    "JavaScript": 72862,
+    "CSS": 20145,
+    "Shell": 8143,
+    "Makefile": 387,
+    "HTML": 307
+   },
+   "created": "2026-01-29",
+   "pushed": "2026-03-09",
+   "stars": 0,
+   "sizeKb": 652,
+   "commits": 12,
+   "files": 161,
+   "floors": [
+    {
+     "name": "api",
+     "files": 18,
+     "bytes": 90567
+    },
+    {
+     "name": "data",
+     "files": 17,
+     "bytes": 1071844
+    },
+    {
+     "name": "/",
+     "files": 16,
+     "bytes": 75031
+    },
+    {
+     "name": "frontend",
+     "files": 14,
+     "bytes": 176619
+    },
+    {
+     "name": "models",
+     "files": 14,
+     "bytes": 60043
+    },
+    {
+     "name": "tests",
+     "files": 13,
+     "bytes": 54514
+    },
+    {
+     "name": "backtest",
+     "files": 10,
+     "bytes": 51283
+    },
+    {
+     "name": "bot",
+     "files": 9,
+     "bytes": 67495
+    }
+   ],
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    5,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "recent": [
+    {
+     "sha": "55b8e3a",
+     "msg": "data query",
+     "date": "2026-03-09"
+    },
+    {
+     "sha": "c767a76",
+     "msg": "trading tests",
+     "date": "2026-02-18"
+    },
+    {
+     "sha": "4959c4f",
+     "msg": "data fix",
+     "date": "2026-02-18"
+    },
+    {
+     "sha": "eb8052a",
+     "msg": "Short Position and Leverage Handling",
+     "date": "2026-02-18"
+    },
+    {
+     "sha": "bf9e65d",
+     "msg": "candlestick graph + live websocket binance",
+     "date": "2026-02-17"
+    },
+    {
+     "sha": "6f0bf06",
+     "msg": "V2 system update",
+     "date": "2026-02-17"
+    }
+   ],
+   "readme": {
+    "summary": "",
+    "headings": [
+     "Hack-Finquantum-trading-bot"
+    ]
+   }
+  },
+  {
+   "name": "AI-Software-Defined-Radio",
+   "url": "https://github.com/oyehroonn/AI-Software-Defined-Radio",
+   "homepage": "",
+   "description": "",
+   "topics": [],
+   "language": "Python",
+   "languages": {
+    "Python": 364879,
+    "TypeScript": 24831,
+    "JavaScript": 14579,
+    "HTML": 10690,
+    "Makefile": 2997,
+    "Edge": 1013,
+    "CSS": 492
+   },
+   "created": "2026-02-20",
+   "pushed": "2026-03-09",
+   "stars": 0,
+   "sizeKb": 7348,
+   "commits": 7,
+   "files": 137,
+   "floors": [
+    {
+     "name": "web",
+     "files": 31,
+     "bytes": 7665896
+    },
+    {
+     "name": "edge",
+     "files": 28,
+     "bytes": 209222
+    },
+    {
+     "name": "cloud",
+     "files": 21,
+     "bytes": 134222
+    },
+    {
+     "name": "deploy",
+     "files": 12,
+     "bytes": 33167
+    },
+    {
+     "name": "/",
+     "files": 10,
+     "bytes": 50664
+    },
+    {
+     "name": "docker",
+     "files": 9,
+     "bytes": 14223
+    },
+    {
+     "name": "shared",
+     "files": 9,
+     "bytes": 41699
+    },
+    {
+     "name": "tests",
+     "files": 7,
+     "bytes": 37327
+    }
+   ],
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    2,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "recent": [
+    {
+     "sha": "7384286",
+     "msg": "added images",
+     "date": "2026-03-09"
+    },
+    {
+     "sha": "644b387",
+     "msg": "created 3d ui",
+     "date": "2026-03-05"
+    },
+    {
+     "sha": "32b579b",
+     "msg": "OAuth 2 + OpenSky Live Data Integration",
+     "date": "2026-02-23"
+    },
+    {
+     "sha": "fc1ed9b",
+     "msg": "updated readme",
+     "date": "2026-02-22"
+    },
+    {
+     "sha": "6888d4d",
+     "msg": "completed setup",
+     "date": "2026-02-20"
+    },
+    {
+     "sha": "9cdf59e",
+     "msg": "core sdr model defined",
+     "date": "2026-02-20"
+    }
+   ],
+   "readme": {
+    "summary": "AeroSentry AI is a comprehensive Software-Defined Radio (SDR) based aviation surveillance system that monitors ADS-B signals for anomalies, detects potential spoofing attacks, captures ATC voice communications, and provides AI-powered analysis of airspace security.",
+    "headings": [
+     "AeroSentry AI - Aviation Security Monitoring System",
+     "Table of Contents",
+     "System Overview",
+     "Key Capabilities",
+     "Architecture",
+     "Edge Node Architecture",
+     "Cloud Services Architecture",
+     "Data Flow",
+     "Message Processing Flow",
+     "PHY-Layer Analysis Flow"
+    ]
+   }
+  },
+  {
+   "name": "Brain-Tumour-Detection-Using-ML",
+   "url": "https://github.com/oyehroonn/Brain-Tumour-Detection-Using-ML",
+   "homepage": "",
+   "description": "",
+   "topics": [],
+   "language": "HTML",
+   "languages": {
+    "HTML": 9698204,
+    "Python": 592324,
+    "Shell": 4544
+   },
+   "created": "2026-02-20",
+   "pushed": "2026-02-24",
+   "stars": 0,
+   "sizeKb": 1245817,
+   "commits": 6,
+   "files": 21197,
+   "floors": [
+    {
+     "name": "oncosense",
+     "files": 21195,
+     "bytes": 1333647111
+    },
+    {
+     "name": "/",
+     "files": 2,
+     "bytes": 8262
+    }
+   ],
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "recent": [
+    {
+     "sha": "3b7809c",
+     "msg": "testting data 93 %",
+     "date": "2026-02-24"
+    },
+    {
+     "sha": "88b6e60",
+     "msg": "accuracy 91 % achieved",
+     "date": "2026-02-23"
+    },
+    {
+     "sha": "3d61d6d",
+     "msg": "Model Validation Experiments",
+     "date": "2026-02-23"
+    },
+    {
+     "sha": "fe7a334",
+     "msg": "updated readme",
+     "date": "2026-02-22"
+    },
+    {
+     "sha": "901e487",
+     "msg": "79 % Achieved",
+     "date": "2026-02-20"
+    },
+    {
+     "sha": "f313dc7",
+     "msg": "Initial commit",
+     "date": "2026-02-20"
+    }
+   ],
+   "readme": {
+    "summary": "",
+    "headings": []
+   }
+  },
+  {
+   "name": "Sage-Offline_AI-Voice-Tutor",
+   "url": "https://github.com/oyehroonn/Sage-Offline_AI-Voice-Tutor",
+   "homepage": "",
+   "description": "",
+   "topics": [],
+   "language": "Python",
+   "languages": {
+    "Python": 289914,
+    "CSS": 10723,
+    "JavaScript": 7683,
+    "HTML": 5305
+   },
+   "created": "2026-02-20",
+   "pushed": "2026-02-22",
+   "stars": 0,
+   "sizeKb": 284,
+   "commits": 3,
+   "files": 131,
+   "floors": [
+    {
+     "name": "src",
+     "files": 91,
+     "bytes": 553796
+    },
+    {
+     "name": "data",
+     "files": 16,
+     "bytes": 120282
+    },
+    {
+     "name": "tests",
+     "files": 12,
+     "bytes": 85835
+    },
+    {
+     "name": "/",
+     "files": 6,
+     "bytes": 107863
+    },
+    {
+     "name": "ui",
+     "files": 3,
+     "bytes": 23711
+    },
+    {
+     "name": "tools",
+     "files": 2,
+     "bytes": 4558
+    },
+    {
+     "name": "config",
+     "files": 1,
+     "bytes": 720
+    }
+   ],
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "recent": [
+    {
+     "sha": "ff3258c",
+     "msg": "Updated Readme",
+     "date": "2026-02-22"
+    },
+    {
+     "sha": "a233e21",
+     "msg": "Set up the project with LLM working",
+     "date": "2026-02-20"
+    },
+    {
+     "sha": "500fbe5",
+     "msg": "Initial commit",
+     "date": "2026-02-20"
+    }
+   ],
+   "readme": {
+    "summary": "An offline-first, AI-powered tutoring system designed for Grade 7 Math (Basic Algebra) in Pakistan. The system communicates in Roman Urdu mixed with English and uses intelligent teaching methodologies to help students learn effectively.",
+    "headings": [
+     "Sage Node Tutor",
+     "Table of Contents",
+     "System Overview",
+     "What is Sage Node Tutor?",
+     "Target Use Case",
+     "Quick Start",
+     "Prerequisites",
+     "Installation",
+     "Access the System",
+     "Test the API"
+    ]
+   }
+  },
+  {
+   "name": "oyehroonn.github.io",
+   "url": "https://github.com/oyehroonn/oyehroonn.github.io",
+   "homepage": "",
+   "description": "",
+   "topics": [],
+   "language": "HTML",
+   "languages": {
+    "HTML": 6829,
+    "CSS": 1220
+   },
+   "created": "2024-02-13",
+   "pushed": "2024-03-15",
+   "stars": 0,
+   "sizeKb": 272,
+   "commits": 15,
+   "files": 10,
+   "floors": [
+    {
+     "name": "/",
+     "files": 10,
+     "bytes": 282514
+    }
+   ],
+   "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "recent": [
+    {
+     "sha": "706e742",
+     "msg": "Rename globe.png to globe.jpg",
+     "date": "2024-03-15"
+    },
+    {
+     "sha": "7df8850",
+     "msg": "Rename globe.jpg to globe.png",
+     "date": "2024-03-15"
+    },
+    {
+     "sha": "c0da188",
+     "msg": "Add files via upload",
+     "date": "2024-03-15"
+    },
+    {
+     "sha": "d807a63",
+     "msg": "Create styles.css",
+     "date": "2024-03-08"
+    },
+    {
+     "sha": "bd983ba",
+     "msg": "Add files via upload",
+     "date": "2024-03-08"
+    },
+    {
+     "sha": "fedee4c",
+     "msg": "Add files via upload",
+     "date": "2024-03-08"
+    }
+   ],
+   "readme": {
+    "summary": "",
+    "headings": []
+   }
+  }
+ ]
+}
