@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { useEffect, useMemo, useRef, type MutableRefObject } from 'react'
+import { memo, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
-import { CameraControls, Edges, Environment, Grid, Html, Lightformer } from '@react-three/drei'
+import { CameraControls, Edges, Environment, Grid, Html, Lightformer, PerformanceMonitor } from '@react-three/drei'
 import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing'
 import { CITY, SNAPSHOT, cityStore, replayDate, type Building } from './layout'
 import { getContrib, type Day } from '../lib/contrib'
@@ -131,7 +131,10 @@ function Crane({ h }: { h: number }) {
   )
 }
 
+const TALL = new Set([...CITY.buildings].sort((a, b) => b.h - a.h).slice(0, 4).map(b => b.id))
+
 function BuildingMesh({ b, prog, blueprint, showTags }: { b: Building; prog: MutableRefObject<number>; blueprint: boolean; showTags: boolean }) {
+  const tagOn = cityStore.use(s => (s.sel ? s.sel === b.id : s.hover === b.id || (TALL.has(b.id) && s.replay == null)))
   const g = useRef<THREE.Group>(null)
   const tex = useWindowTexture(b.order * 97 + 13)
   const n = CITY.buildings.length
@@ -176,8 +179,8 @@ function BuildingMesh({ b, prog, blueprint, showTags }: { b: Building; prog: Mut
         )}
         {b.crane && <Crane h={b.h} />}
       </group>
-      {showTags && (
-        <Html position={[0, b.h + (b.crane ? 4.4 : 2.8), 0]} center distanceFactor={46} zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
+      {showTags && tagOn && (
+        <Html position={[0, b.h + (b.crane ? 4.4 : 2.8), 0]} center distanceFactor={46} zIndexRange={[2, 0]} style={{ pointerEvents: 'none' }}>
           <span className="rc-tag" style={{ ['--c' as any]: b.color }}>
             {b.repo.name}
           </span>
@@ -189,7 +192,8 @@ function BuildingMesh({ b, prog, blueprint, showTags }: { b: Building; prog: Mut
 
 /* ---------- district plates, roads with data packets, the contribution boulevard ---------- */
 
-function Plates({ blueprint, showTags }: { blueprint: boolean; showTags: boolean }) {
+function Plates({ blueprint, showTags: tags }: { blueprint: boolean; showTags: boolean }) {
+  const showTags = cityStore.use(s => tags && !s.sel)
   return (
     <>
       {CITY.plates.map(p => (
@@ -200,7 +204,7 @@ function Plates({ blueprint, showTags }: { blueprint: boolean; showTags: boolean
             <Edges color={p.district.color} lineWidth={1.4} />
           </mesh>
           {showTags && (
-            <Html position={[-(p.w - 0.8) / 2, 0.2, (p.d - 0.8) / 2]} zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
+            <Html position={[-(p.w - 0.8) / 2, 0.2, (p.d - 0.8) / 2]} zIndexRange={[1, 0]} style={{ pointerEvents: 'none' }}>
               <span className="rc-district" style={{ ['--c' as any]: p.district.color }}>
                 {p.district.name}
               </span>
@@ -304,7 +308,7 @@ function Boulevard() {
 const K = [
   { p: [0, 50, BLVD_Z + 0.01], t: [0, 0, BLVD_Z] },
   { p: [0, 38, BLVD_Z + 34], t: [0, 2, 6] },
-  { p: [-46, 27, 54], t: [0, 5, 0] },
+  { p: [-60, 40, 72], t: [0, 9, 0] },
 ]
 const lerp3 = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t) as [number, number, number]
 
@@ -338,7 +342,14 @@ function Rig({ prog, open }: { prog: MutableRefObject<number>; open: boolean }) 
         const tgt = new THREE.Vector3(b.x, b.h * 0.55, b.z)
         const dir = new THREE.Vector3().subVectors(c.camera.position, tgt).setY(0).normalize()
         const dist = (b.h * 0.9 + 16) * far
-        c.setLookAt(tgt.x + dir.x * dist, b.h * 0.75 + 8, tgt.z + dir.z * dist, tgt.x, tgt.y, tgt.z, true)
+        const pos = new THREE.Vector3(tgt.x + dir.x * dist, b.h * 0.75 + 8, tgt.z + dir.z * dist)
+        if (innerWidth > 820) {
+          // slide the view so the building sits left of the README panel
+          const right = new THREE.Vector3(dir.z, 0, -dir.x).multiplyScalar(dist * 0.24)
+          tgt.add(right)
+          pos.add(right)
+        }
+        c.setLookAt(pos.x, pos.y, pos.z, tgt.x, tgt.y, tgt.z, true)
       }),
       bus.on('city:district', (id: string) => {
         const p = CITY.plates.find(x => x.district.id === id)
@@ -375,16 +386,29 @@ function Rig({ prog, open }: { prog: MutableRefObject<number>; open: boolean }) 
 
 /* ---------- scene ---------- */
 
-export default function CityScene({ prog, open, blueprint, active }: { prog: MutableRefObject<number>; open: boolean; blueprint: boolean; active: boolean }) {
+/** Compile every shader and draw one frame as soon as the scene mounts, so arriving at the section never hitches. */
+function Warm() {
+  const { gl, scene, camera, advance } = useThree()
+  useEffect(() => {
+    gl.compile(scene, camera)
+    advance(performance.now())
+  }, [gl, scene, camera, advance])
+  return null
+}
+
+function CityScene({ prog, open, blueprint, active }: { prog: MutableRefObject<number>; open: boolean; blueprint: boolean; active: boolean }) {
+  const [dpr, setDpr] = useState(Math.min(1.6, devicePixelRatio || 1))
   return (
     <Canvas
       frameloop={active ? 'always' : 'never'}
-      dpr={[1, 1.75]}
+      dpr={dpr}
       camera={{ position: K[0].p as [number, number, number], fov: 38, near: 0.5, far: 600 }}
       gl={{ antialias: false, powerPreference: 'high-performance' }}
       style={{ touchAction: 'pan-y' }}
       onPointerMissed={() => bus.emit('city:select', null)}
     >
+      <PerformanceMonitor onDecline={() => setDpr(1)} />
+      <Warm />
       <color attach="background" args={[blueprint ? '#061226' : BG]} />
       <fog attach="fog" args={[blueprint ? '#061226' : BG, 70, 190]} />
       <ambientLight intensity={0.25} />
@@ -421,3 +445,5 @@ export default function CityScene({ prog, open, blueprint, active }: { prog: Mut
     </Canvas>
   )
 }
+
+export default memo(CityScene)

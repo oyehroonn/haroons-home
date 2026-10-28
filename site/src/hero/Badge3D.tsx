@@ -176,9 +176,9 @@ function Band({ spec, anchor, start }: { spec: BadgeSpec; anchor: [number, numbe
   )
 }
 
-export default function Badge3D({ cards }: { cards: BadgeSpec[] }) {
+export default function Badge3D({ cards, active = true }: { cards: BadgeSpec[]; active?: boolean }) {
   return (
-    <Canvas camera={{ position: [0, 0, 13], fov: 21 }} dpr={[1, 2]} gl={{ alpha: true, antialias: true }} style={{ touchAction: 'pan-y' }}>
+    <Canvas frameloop={active ? 'always' : 'never'} camera={{ position: [0, 0, 13], fov: 21 }} dpr={[1, 2]} gl={{ alpha: true, antialias: true }} style={{ touchAction: 'pan-y' }}>
       <ambientLight intensity={Math.PI * 0.55} />
       <Physics interpolate gravity={[0, -40, 0]} timeStep={1 / 60}>
         {cards.map((c, i) => (

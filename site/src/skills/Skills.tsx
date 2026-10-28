@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import Fit from './Fit'
 import { getContrib, type Day } from '../lib/contrib'
 import './skills.css'
 
@@ -216,7 +215,6 @@ export default function Skills() {
         </div>
       </div>
       <Contributions />
-      <Fit />
     </section>
   )
 }

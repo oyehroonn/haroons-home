@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import Reel from './Reel'
 import { seeded } from '../lib/util'
 import { studio, QUEUE, tableX, type Item } from './store'
 import './studio.css'
@@ -246,6 +247,7 @@ export default function Studio() {
           <p className="lede">The board holds what I’m working on. New notes land on the desk, and the fly reads each one, carries it up and pins it wherever there’s room.</p>
         </div>
       </div>
+      <Reel />
       <div className="board-frame">
         <div className="board" id="board" ref={boardRef}>
           <svg className="strings" viewBox="0 0 1000 562.5" preserveAspectRatio="none" aria-hidden="true">

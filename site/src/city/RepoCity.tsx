@@ -13,8 +13,9 @@ function Panel({ b }: { b: Building }) {
   const floor = cityStore.use(s => s.floor)
   const r = b.repo
   const rd = readmeFor(r)
-  const langs = Object.entries(r.languages as unknown as Record<string, number>).sort((a, b) => b[1] - a[1])
-  const lt = langs.reduce((s, [, v]) => s + v, 0) || 1
+  const all = Object.entries(r.languages as unknown as Record<string, number>).sort((a, b) => b[1] - a[1])
+  const lt = all.reduce((s, [, v]) => s + v, 0) || 1
+  const langs = all.filter(([, v]) => v / lt >= 0.01)
   const wk = r.weekly.length ? r.weekly : Array(52).fill(0)
   const wmax = Math.max(1, ...wk)
   const H = 150,
@@ -156,14 +157,18 @@ export default function RepoCity() {
   const st = cityStore.use(s => s)
   const open = st.open || reduceMotion
 
-  // mount the scene a screen early; render frames only while visible
+  // fetch the scene early, mount it ~2 screens ahead (it warms up off screen), render only near the viewport
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) setMount(true)
-      setActive(e.isIntersecting)
-    }, { rootMargin: '600px 0px' })
-    io.observe(sec.current!)
-    return () => io.disconnect()
+    const early = setTimeout(() => import('./CityScene'), 2500)
+    const near = new IntersectionObserver(([e]) => e.isIntersecting && setMount(true), { rootMargin: '1600px 0px' })
+    const vis = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '250px 0px' })
+    near.observe(sec.current!)
+    vis.observe(sec.current!)
+    return () => {
+      clearTimeout(early)
+      near.disconnect()
+      vis.disconnect()
+    }
   }, [])
 
   useEffect(() => {

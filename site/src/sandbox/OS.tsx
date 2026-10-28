@@ -285,10 +285,19 @@ export default function OS({ live }: { live: boolean }) {
   useEffect(() => {
     if (!live || booted.current) return
     booted.current = true
-    setTimeout(() => {
+    // rendering the PDF blocks the main thread briefly, so wait until scrolling pauses and the browser is idle
+    let t = 0
+    const boot = () => {
+      removeEventListener('scroll', later)
       openApp('preview', 'resume', 'Haroon Ajmal – Resume.pdf')
       notify('Welcome. This machine is live: drag, rename, open anything.', 'HaroonOS')
-    }, 500)
+    }
+    const later = () => {
+      clearTimeout(t)
+      t = window.setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(boot, { timeout: 1500 }) : boot()), 450)
+    }
+    addEventListener('scroll', later, { passive: true })
+    later()
   }, [live])
   useEffect(() => bus.on('os:menu', (m: any) => setMenu(m)), [])
 

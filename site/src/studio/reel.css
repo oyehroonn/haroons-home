@@ -1,0 +1,16 @@
+/* Clips pegged to a line above the corkboard. reel- prefixed. */
+.reel{position:relative;width:min(calc(100vw - 32px),1560px);margin:0 auto 18px}
+.reel-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;overscroll-behavior-x:contain}
+.reel-track{position:relative;min-width:100%;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}
+.reel-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.reel-line path{fill:none;stroke:#9B7A55;stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 3px 2px rgba(0,0,0,.18))}
+.reel-hook{position:absolute;top:22px;width:12px;height:16px;border:2.5px solid #B8A07A;border-radius:0 0 8px 8px;border-top:0}
+.reel-hook::before{content:"";position:absolute;left:50%;top:-9px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E8D7B5,#8C7350)}
+.reel-hook.l{left:0}.reel-hook.r{right:0}
+.reel-card{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform;background:#FBFAF6;padding:10px 10px 0;box-shadow:0 1px 1px rgba(0,0,0,.08),0 14px 26px -12px rgba(20,25,40,.45);cursor:grab;touch-action:pan-y;contain:layout paint}
+.reel-card.held{cursor:grabbing;box-shadow:0 2px 2px rgba(0,0,0,.08),0 30px 44px -16px rgba(20,25,40,.55)}
+.reel-peg{position:absolute;left:50%;top:-12px;width:12px;height:30px;margin-left:-6px;border-radius:2px;background:linear-gradient(90deg,#C9A57A,#E6CBA4 45%,#B88F60);box-shadow:0 2px 3px rgba(0,0,0,.3);z-index:2}
+.reel-peg::after{content:"";position:absolute;left:1px;right:1px;top:13px;height:2px;background:#8C9AA8;border-radius:1px}
+.reel-photo{width:180px;height:180px;overflow:hidden;background:#1B1E24}
+.reel-photo canvas{display:block;width:100%;height:100%;background-size:cover;background-position:center;pointer-events:none}
+.reel-cap{font:600 21px/1 var(--f-hand);color:#2A2F38;text-align:center;padding:13px 0 0;white-space:nowrap}

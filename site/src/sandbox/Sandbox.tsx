@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
-import OS from './OS'
+import { memo, useEffect, useRef, useState } from 'react'
+import OSBase from './OS'
 import { reduceMotion } from '../lib/util'
 import { track } from '../lib/analytics'
 import './sandbox.css'
 
 /** A thin laptop, lid closed, that opens as you scroll and becomes a working machine. */
+const OS = memo(OSBase)
+
 export default function Sandbox() {
   const sec = useRef<HTMLElement>(null)
   const [p, setP] = useState(reduceMotion ? 1 : 0)

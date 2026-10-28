@@ -66,11 +66,8 @@ export function staticHtml() {
     .join('')}</section>
 <section><h2>Projects</h2>${P.projects.map(p => `<h3>${p.url ? `<a href="${p.url}">${esc(p.name)}</a>` : esc(p.name)}</h3><p>${esc(p.text)}</p>`).join('')}</section>
 <section><h2>Education</h2>${P.education.map(e => `<h3>${esc(e.school)}</h3><p>${esc(e.degree)} · ${span(e.start, e.end)}</p><p>${esc(e.notes)}</p>`).join('')}</section>
-<section><h2>Roles I fit</h2>${Object.entries(ROLES)
-    .map(([k, v]) => `<h3>${esc(k)}</h3><p>${esc(v.join(' · '))}</p>`)
-    .join('')}</section>
-<section><h2>Stack</h2>${Object.entries(STACK)
-    .map(([k, v]) => `<h3>${esc(k)}</h3><p>${esc(v.join(' · '))}</p>`)
+<section><h2>Skills</h2>${Object.entries(P.skills)
+    .map(([k, v]) => `<h3>${esc(k)}</h3><p>${esc(v.join(', '))}</p>`)
     .join('')}</section>
 <aside><p>${esc(AGENT_NOTE)}</p></aside>
 </article>`
@@ -117,7 +114,7 @@ export function jsonResume() {
     },
     work: P.work.map(w => ({ name: w.org, position: w.role, location: w.place, url: w.orgUrl, startDate: w.start, endDate: w.end || undefined, highlights: w.points })),
     education: P.education.map(e => ({ institution: e.school, url: e.url, studyType: e.degree, startDate: e.start, endDate: e.end, courses: [e.notes] })),
-    skills: Object.entries(P.skills).map(([name, keywords]) => ({ name, keywords })),
+    skills: [...Object.entries(P.skills), ...Object.entries(STACK)].map(([name, keywords]) => ({ name, keywords })),
     projects: P.projects.map(p => ({ name: p.name, description: p.text, url: p.url, keywords: p.tags })),
     meta: { canonical: SITE + '/resume.json', lastModified: new Date().toISOString() },
   }

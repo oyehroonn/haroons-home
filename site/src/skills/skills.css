@@ -59,9 +59,3 @@
   .career{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:560px){.traits{grid-template-columns:minmax(0,1fr)}.fut{transform:scale(.92)}}
-.fit-card{margin-top:16px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px}
-.fit-col{display:flex;flex-direction:column;gap:12px;min-width:0}
-.fit-group h3{font-size:12.5px;font-weight:700;margin-bottom:6px}
-.fit-group p{display:flex;flex-wrap:wrap;gap:5px}
-.fit-stack{display:block!important;font-size:12px;color:var(--body);line-height:1.7}
-@media (max-width:860px){.fit-card{grid-template-columns:minmax(0,1fr)}}

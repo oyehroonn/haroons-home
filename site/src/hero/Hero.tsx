@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { passStore } from '../lib/analytics'
 import { lensStore } from '../lib/lens'
 import { bus } from '../lib/util'
@@ -128,6 +128,14 @@ function Dots() {
 }
 
 export default function Hero() {
+  // the badge only simulates and renders while it's on screen
+  const badgeBox = useRef<HTMLDivElement>(null)
+  const [badgeOn, setBadgeOn] = useState(true)
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setBadgeOn(e.isIntersecting), { rootMargin: '120px 0px' })
+    io.observe(badgeBox.current!)
+    return () => io.disconnect()
+  }, [])
   const pass = passStore.use(s => s)
   const lens = lensStore.use(s => s)
   const cards = useMemo<BadgeSpec[]>(() => {
@@ -205,9 +213,9 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div className="hero-r">
+      <div className="hero-r" ref={badgeBox}>
         <Suspense fallback={<div className="badge-loading">Loading badge…</div>}>
-          <Badge3D cards={cards} />
+          <Badge3D cards={cards} active={badgeOn} />
         </Suspense>
         <div className="hint">
           <kbd>click</kbd>flip<kbd>drag</kbd>swing

@@ -10,11 +10,13 @@ Started 2026-10-28. Rough working notes: come back here for the agenda, what's d
 - [x] Static, crawler-readable profile baked into the HTML (AI crawlers don't run JavaScript)
 - [x] JSON-LD `ProfilePage` + `Person` structured data
 - [x] `/llms.txt`, `/profile.md`, `/resume.json` (JSON Resume), `/sitemap.xml`, `robots.txt` that welcomes AI crawlers
-- [x] Visible "Roles I fit" + "Stack" card under the GitHub graph (all the analyst title variants live here)
+- [x] Roles and stack lists: taken off the visible page (2026-10-28 at Haroon's request); they live only in the machine-readable layer (JSON-LD `seeks`/`knowsAbout`, `/profile.md`, `/llms.txt`, `/resume.json`). Not as hidden text: that's what Google penalises.
 - [x] Visible note for recruiters and AI agents in the footer
 - [x] GitHub graph: full year, full width, live stats
 - [x] Video lab test page (`/lab.html`), so you can pick the video approach you like
 - [x] 3D Repo City section
+- [x] Polaroid clothesline with looping UN City clips in the Studio (drag/throw physics; add clips in `site/src/studio/Reel.tsx` → `REEL`, encode squares into `site/public/reel/`)
+- [x] Scroll performance pass: badge pauses off-screen, city preloads + warms up early, sandbox/city no longer re-render per scroll, résumé opens when scrolling pauses, reel videos painted into canvases (2+ playing <video> elements halve Chrome's frame rate)
 
 ### To do: you
 - [ ] Pick a domain with your name, then set `SITE_URL` when deploying
