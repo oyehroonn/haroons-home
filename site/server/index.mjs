@@ -188,7 +188,7 @@ async function api(req, res, url) {
 
 function serveFile(req, res, file, stat, extra = {}) {
   const type = MIME[extname(file).toLowerCase()] || 'application/octet-stream'
-  const headers = { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Cache-Control': file.includes(`${sep}assets${sep}`) ? 'public, max-age=31536000, immutable' : 'public, max-age=300', ...extra }
+  const headers = { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Cache-Control': file.includes(`${sep}assets${sep}`) ? 'public, max-age=31536000, immutable' : type.startsWith('text/html') ? 'no-cache' : 'public, max-age=300', ...extra }
   const encodes = /\bgzip\b/.test(String(req.headers['accept-encoding'])) && GZIP.test(type)
   if (encodes) {
     res.writeHead(200, { ...headers, 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' })

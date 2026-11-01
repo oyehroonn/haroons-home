@@ -18,6 +18,8 @@ Started 2026-10-28. Rough working notes: come back here for the agenda, what's d
 - [x] Polaroid clothesline with looping UN City clips in the Studio (drag/throw physics; add clips in `site/src/studio/Reel.tsx` → `REEL`, encode squares into `site/public/reel/`)
 - [x] Scroll performance pass: badge pauses off-screen, city preloads + warms up early, sandbox/city no longer re-render per scroll, résumé opens when scrolling pauses, reel videos painted into canvases (2+ playing <video> elements halve Chrome's frame rate)
 
+- [x] Entry gate (tour or static), handwritten `/static/` page, private `/terminal` analytics on the home server (2026-11-01). The public visit report and visitor-pass modal are gone.
+
 ### To do: you
 - [ ] Pick a domain with your name, then set `SITE_URL` when deploying
 - [ ] After deploying: check your host/CDN isn't blocking AI crawlers

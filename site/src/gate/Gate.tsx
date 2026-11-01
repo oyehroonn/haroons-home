@@ -118,7 +118,7 @@ export default function Gate({ onPreload, onEnter, onGone }: { onPreload: () => 
                       </button>
                     ))}
                   </div>
-                  <p className="gt-dim gt-keys">PRESS 1 OR 2</p>
+                  <p className="gt-dim gt-keys gt-menu-keys">PRESS 1 OR 2</p>
                 </div>
               )}
               {(step === 'name' || step === 'org') && (

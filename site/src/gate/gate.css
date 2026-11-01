@@ -1,5 +1,5 @@
 /* entry gate: a 1960s console drawn in the site's blues, then the glass pass */
-.gt{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));overflow:auto;background:radial-gradient(90% 80% at 50% 38%,#10203F 0%,#080D1A 55%,#04060C 100%);color:#D6E6FF}
+.gt{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));overflow:auto;background:radial-gradient(90% 80% at 50% 38%,#10203F 0%,#080D1A 55%,#04060C 100%);color:#D6E6FF}
 .gt-set{width:min(760px,100%);display:flex;flex-direction:column;background:linear-gradient(170deg,#262D3C,#141924 60%,#0E121B);border-radius:34px;padding:clamp(14px,3vw,30px) clamp(14px,3vw,30px) 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.6),0 60px 120px -40px rgba(47,95,208,.5),0 40px 70px -30px #000}
 .gt-crt{position:relative;aspect-ratio:4/3;max-height:calc(100svh - 150px);min-height:400px;width:100%;border-radius:36px/30px;overflow:hidden;background:#061029;box-shadow:inset 0 0 0 2px #05070D,inset 0 0 70px 16px rgba(0,0,0,.7),0 0 0 7px #0A0D14;animation:gtOn .7s cubic-bezier(.2,.9,.3,1) both;transform-origin:center}
 .gt-crt::before{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(214,230,255,.045) 0 1px,transparent 1px 3px)}
@@ -53,5 +53,7 @@
 .gt-pass-org{margin-top:3px;font-size:13.5px;color:var(--muted)}
 .gt-pass-foot{display:flex;justify-content:space-between;margin-top:18px;padding-top:11px;border-top:1px solid var(--line);font:500 11.5px var(--f-mono);color:var(--muted)}
 .gt-enter{min-width:132px;justify-content:center;animation:gtDawn .5s .75s both}
+@media (max-width:640px){.gt-crt{aspect-ratio:auto;height:min(540px,calc(100svh - 120px));border-radius:26px/22px}.gt-set{border-radius:26px}}
+@media (hover:none){.gt-menu-keys{display:none}}
 @media (max-height:560px){.gt-crt{min-height:300px}.gt-opt small{display:none}}
 @media (prefers-reduced-motion:reduce){.gt-crt,.gt-crt::after,.gt-cursor,.gt-pass,.gt-sweep{animation:none}.gt-print p,.gt-print pre{animation-duration:.01s;animation-delay:0s}}
