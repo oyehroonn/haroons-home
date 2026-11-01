@@ -39,7 +39,7 @@ export function openDb(file) {
       id TEXT PRIMARY KEY, visitor TEXT NOT NULL, started_at INTEGER NOT NULL, last_at INTEGER NOT NULL,
       human INTEGER NOT NULL DEFAULT 0, bot TEXT, view TEXT, views INTEGER NOT NULL DEFAULT 0,
       name TEXT, org TEXT, pass_no TEXT, ua TEXT, device TEXT, browser TEXT, os TEXT, lang TEXT, tz TEXT,
-      country TEXT, ref TEXT, ref_host TEXT, entry TEXT, path TEXT, screen TEXT, viewport TEXT, returning INTEGER DEFAULT 0,
+      country TEXT, ref TEXT, ref_host TEXT, entry TEXT, path TEXT, screen TEXT, viewport TEXT, repeat_visit INTEGER DEFAULT 0,
       section TEXT, depth INTEGER NOT NULL DEFAULT 0, active_ms INTEGER NOT NULL DEFAULT 0, clicks INTEGER NOT NULL DEFAULT 0, load_ms INTEGER
     );
     CREATE INDEX IF NOT EXISTS sessions_started ON sessions(started_at);
@@ -67,7 +67,7 @@ export function openDb(file) {
     touch: db.prepare(`UPDATE sessions SET last_at=?, section=COALESCE(?,section) WHERE id=?`),
     who: db.prepare(`UPDATE sessions SET name=?, org=?, pass_no=? WHERE id=?`),
     view: db.prepare(`UPDATE sessions SET views=views+1, path=?, view=COALESCE(?,view), entry=COALESCE(entry,?), ref=COALESCE(ref,?), ref_host=COALESCE(ref_host,?),
-      lang=?, tz=?, screen=?, viewport=?, returning=MAX(returning,?), bot=COALESCE(bot,?) WHERE id=?`),
+      lang=?, tz=?, screen=?, viewport=?, repeat_visit=MAX(repeat_visit,?), bot=COALESCE(bot,?) WHERE id=?`),
     human: db.prepare(`UPDATE sessions SET human=1 WHERE id=?`),
     choice: db.prepare(`UPDATE sessions SET view=? WHERE id=?`),
     depth: db.prepare(`UPDATE sessions SET depth=MAX(depth,?) WHERE id=?`),
@@ -163,7 +163,7 @@ export function openDb(file) {
     const rank = col => all(`SELECT COALESCE(${col},'Unknown') k, COUNT(*) n FROM sessions s WHERE ${W} GROUP BY 1 ORDER BY n DESC LIMIT 8`)
     const bucket = hourly ? `strftime('%Y-%m-%dT%H:00',started_at/1000,'unixepoch')` : `strftime('%Y-%m-%d',started_at/1000,'unixepoch')`
     const kpis = one(`SELECT COUNT(*) visits, COALESCE(SUM(views),0) views, COUNT(DISTINCT visitor) visitors, COALESCE(AVG(active_ms),0) avg_active,
-      COALESCE(SUM(active_ms<10000),0) bounced, COALESCE(SUM(returning),0) returning, COALESCE(SUM(name IS NOT NULL),0) named,
+      COALESCE(SUM(active_ms<10000),0) bounced, COALESCE(SUM(repeat_visit),0) repeats, COALESCE(SUM(name IS NOT NULL),0) named,
       COALESCE(SUM(view='tour'),0) tour, COALESCE(SUM(view='static'),0) static, COALESCE(AVG(depth),0) avg_depth, COALESCE(SUM(clicks),0) clicks, AVG(load_ms) avg_load
       FROM sessions s WHERE ${W}`)
     const filtered = one(`SELECT COUNT(*) n FROM sessions s WHERE s.started_at>=${from} AND NOT (${HUMAN})`).n
@@ -201,7 +201,7 @@ export function openDb(file) {
     }
   }
 
-  const SESSION_COLS = `id,visitor,started_at,last_at,human,bot,view,views,name,org,pass_no,device,browser,os,lang,tz,country,ref_host,entry,path,screen,section,depth,active_ms,clicks,load_ms,returning`
+  const SESSION_COLS = `id,visitor,started_at,last_at,human,bot,view,views,name,org,pass_no,device,browser,os,lang,tz,country,ref_host,entry,path,screen,section,depth,active_ms,clicks,load_ms,repeat_visit`
 
   return {
     ingest,

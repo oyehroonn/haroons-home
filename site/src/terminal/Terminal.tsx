@@ -153,7 +153,7 @@ function Overview({ d }: { d: Summary }) {
     <>
       <div className="tm-stats">
         <Stat label="Human visits" value={k.visits} sub={`${k.views} page views`} />
-        <Stat label="People" value={k.visitors} sub={`${pct(k.returning, k.visits)} returning`} />
+        <Stat label="People" value={k.visitors} sub={`${pct(k.repeats, k.visits)} returning`} />
         <Stat label="Engaged time" value={dur(k.avg_active)} sub={`${pct(k.bounced, k.visits)} left under 10s`} />
         <Stat label="Scroll depth" value={Math.round(k.avg_depth) + '%'} sub={`${k.clicks} clicks`} />
         <Stat label="Passes with a name" value={k.named} sub={`${k.tour} tour · ${k.static} static`} />
