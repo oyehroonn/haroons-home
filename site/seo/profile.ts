@@ -123,12 +123,12 @@ export function jsonResume() {
 export function robots() {
   // explicitly welcome search and AI crawlers; this is a page meant to be found
   const bots = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'CCBot', 'LinkedInBot', 'DuckAssistBot', 'meta-externalagent']
-  return [...bots.map(b => `User-agent: ${b}\nAllow: /\n`), 'User-agent: *\nAllow: /\nDisallow: /api/\n', `Sitemap: ${SITE}/sitemap.xml`, ''].join('\n')
+  return [...bots.map(b => `User-agent: ${b}\nAllow: /\n`), 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /terminal\n', `Sitemap: ${SITE}/sitemap.xml`, ''].join('\n')
 }
 
 export function sitemap() {
   const d = new Date().toISOString().slice(0, 10)
-  const urls = ['/', '/profile.md', '/resume.json', '/docs/Haroon-Ajmal-Resume.pdf']
+  const urls = ['/', '/static/', '/profile.md', '/resume.json', '/docs/Haroon-Ajmal-Resume.pdf']
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join('\n')}\n</urlset>\n`
 }
 

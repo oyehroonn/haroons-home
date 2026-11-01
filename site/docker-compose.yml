@@ -1,0 +1,15 @@
+services:
+  site:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      TERMINAL_PASSWORD_HASH: ${TERMINAL_PASSWORD_HASH:?run the hash command in DEPLOY.md first}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+    volumes:
+      - analytics:/data
+
+volumes:
+  analytics:

@@ -46,5 +46,6 @@ function profile(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), profile()],
-  build: { rollupOptions: { input: { main: 'index.html', lab: 'lab.html' } } },
+  server: { proxy: { '/api': 'http://localhost:8787' } },
+  build: { rollupOptions: { input: { main: 'index.html', lab: 'lab.html', terminal: 'terminal.html' } } },
 })

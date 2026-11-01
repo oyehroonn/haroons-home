@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { flush, local, passStore, t0, track } from '../lib/analytics'
-import { bus } from '../lib/util'
 import { os } from '../sandbox/os-store'
 import './visit.css'
 
@@ -63,11 +62,6 @@ export default function TapOut() {
           <button type="button" className="btn primary" onClick={tap} data-cta="Contact · tap out">
             {state === 'done' ? 'Signed out' : pass ? 'Tap my visitor pass' : 'Tap out'}
           </button>
-          {!pass && (
-            <button type="button" className="btn ghost" onClick={() => bus.emit('pass:open')}>
-              Get a pass first
-            </button>
-          )}
         </div>
         <div className="outterm" aria-live="polite">
           {lines.map((l, i) => (

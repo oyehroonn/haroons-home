@@ -1,0 +1,57 @@
+/* entry gate: a 1960s console drawn in the site's blues, then the glass pass */
+.gt{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));overflow:auto;background:radial-gradient(90% 80% at 50% 38%,#10203F 0%,#080D1A 55%,#04060C 100%);color:#D6E6FF}
+.gt-set{width:min(760px,100%);display:flex;flex-direction:column;background:linear-gradient(170deg,#262D3C,#141924 60%,#0E121B);border-radius:34px;padding:clamp(14px,3vw,30px) clamp(14px,3vw,30px) 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.6),0 60px 120px -40px rgba(47,95,208,.5),0 40px 70px -30px #000}
+.gt-crt{position:relative;aspect-ratio:4/3;max-height:calc(100svh - 150px);min-height:400px;width:100%;border-radius:36px/30px;overflow:hidden;background:#061029;box-shadow:inset 0 0 0 2px #05070D,inset 0 0 70px 16px rgba(0,0,0,.7),0 0 0 7px #0A0D14;animation:gtOn .7s cubic-bezier(.2,.9,.3,1) both;transform-origin:center}
+.gt-crt::before{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(214,230,255,.045) 0 1px,transparent 1px 3px)}
+.gt-crt::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(120% 95% at 50% 45%,transparent 55%,rgba(2,5,14,.75) 100%),linear-gradient(115deg,rgba(255,255,255,.06),transparent 32%);animation:gtFlick 5s steps(40) infinite}
+.gt-off{animation:gtOffAnim .5s cubic-bezier(.6,0,.9,.4) forwards}
+@keyframes gtOn{0%{transform:scale(1,.004);filter:brightness(6)}55%{transform:scale(1,.02);filter:brightness(4)}100%{transform:none;filter:none}}
+@keyframes gtOffAnim{55%{transform:scale(1,.006);filter:brightness(5)}100%{transform:scale(0,.006);filter:brightness(8);opacity:.6}}
+@keyframes gtFlick{0%,100%{opacity:1}47%{opacity:.93}48%{opacity:1}72%{opacity:.96}}
+.gt-screen{position:absolute;inset:0;display:flex;font-family:'VT323',var(--f-mono);color:#BBD2FF;text-shadow:0 0 7px rgba(125,165,255,.75),0 0 22px rgba(70,120,240,.4);padding:clamp(22px,6%,54px) clamp(22px,7%,64px)}
+.gt-page{display:flex;flex-direction:column;gap:clamp(14px,3vh,24px);width:100%;min-height:0}
+.gt-dim{margin:0;font-size:clamp(17px,2.2vw,21px);letter-spacing:.08em;color:#7E9FE4}
+.gt-title{margin:0;font-weight:400;font-size:clamp(38px,6.6vw,68px);line-height:1;letter-spacing:.02em;color:#E3EDFF}
+.gt-cursor{display:inline-block;width:.46em;height:.82em;margin-left:.16em;background:currentColor;vertical-align:-.04em;animation:gtBlink 1.06s steps(1) infinite}
+@keyframes gtBlink{50%{opacity:0}}
+.gt-opts{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.gt-opt{display:flex;align-items:center;gap:16px;width:100%;padding:12px 14px;border:1px solid rgba(157,184,245,.32);border-radius:4px;background:none;font:inherit;color:inherit;text-shadow:inherit;text-align:left;cursor:pointer}
+.gt-opt b{display:block;font-weight:400;font-size:clamp(25px,3.7vw,36px);line-height:1.05;letter-spacing:.03em}
+.gt-opt small{display:block;font-size:clamp(16px,2vw,20px);line-height:1.15;color:#7E9FE4;letter-spacing:.02em}
+.gt-num{flex:none;display:grid;place-items:center;width:1.6em;height:1.6em;font-size:clamp(22px,3vw,28px);border:1px solid currentColor;border-radius:3px}
+.gt-opt.on{background:#BBD2FF;border-color:#BBD2FF;color:#071433;text-shadow:none;box-shadow:0 0 26px rgba(125,165,255,.55)}
+.gt-opt.on small{color:#1E3A7C}
+.gt-opt:focus-visible{outline:2px solid #E3EDFF;outline-offset:3px}
+.gt-keys{font-size:clamp(15px,1.9vw,18px)}
+.gt-ask{display:block}
+.gt-input{display:flex;align-items:center;gap:12px;padding-bottom:8px;border-bottom:1px solid rgba(157,184,245,.5);font-size:clamp(32px,5vw,52px);color:#E3EDFF}
+.gt-input input{flex:1;min-width:0;border:0;outline:0;padding:0;background:none;font:inherit;color:inherit;text-shadow:inherit;caret-color:#E3EDFF;text-transform:uppercase}
+.gt-go{align-self:flex-start;margin-top:auto;padding:8px 18px;border:0;border-radius:4px;background:#BBD2FF;color:#071433;font:inherit;font-size:clamp(23px,3.2vw,30px);letter-spacing:.03em;cursor:pointer;box-shadow:0 0 22px rgba(125,165,255,.5)}
+.gt-print{justify-content:center;font-size:clamp(25px,3.8vw,38px)}
+.gt-print p{margin:0;opacity:0;animation:gtLine .01s steps(1) forwards}
+.gt-print p:nth-child(2){animation-delay:.42s}
+.gt-print p:nth-child(3){animation-delay:.9s}
+.gt-print pre{margin:0;font:inherit;line-height:1;white-space:pre;opacity:0;animation:gtLine .01s steps(1) .45s forwards}
+@keyframes gtLine{to{opacity:1}}
+.gt-plate{display:flex;align-items:center;gap:10px;padding:13px 8px 0;font:500 11.5px var(--f-ui);color:#8A95A9}
+.gt-plate p{margin:0;flex:1;text-align:right}
+.gt-plate button{border:0;padding:0;background:none;font:inherit;color:#9DB8F5;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.gt-knob{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#55607A,#1A1F2C 70%);box-shadow:0 1px 3px #000,inset 0 1px 0 rgba(255,255,255,.2)}
+.gt-led{flex:none;width:7px;height:7px;border-radius:50%;background:#7DA5FF;box-shadow:0 0 9px #5B85E8}
+
+.gt-scene{background:var(--bg);animation:gtDawn .5s ease both;transition:opacity .6s ease}
+.gt-scene::before{content:'';position:fixed;inset:0;background:radial-gradient(44% 46% at 74% 16%,var(--blob-a),transparent 72%),radial-gradient(38% 42% at 18% 80%,var(--blob-b),transparent 72%);opacity:.5}
+.gt-leaving{opacity:0;pointer-events:none}
+@keyframes gtDawn{from{opacity:0}}
+.gt-passwrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;perspective:1100px}
+.gt-pass{position:relative;width:min(380px,calc(100vw - 48px));aspect-ratio:1.586;padding:22px 24px;display:flex;flex-direction:column;overflow:hidden;color:var(--fg);border-radius:22px;background:var(--glass-2);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border:1px solid var(--glass-brd);box-shadow:inset 0 1px 0 var(--glass-hi),0 40px 70px -30px rgba(20,35,80,.45);animation:gtPass 1s cubic-bezier(.16,1,.3,1) both}
+@keyframes gtPass{from{transform:translateY(46px) rotateX(38deg) scale(.9);opacity:0}}
+.gt-sweep{position:absolute;inset:-40% -30%;background:linear-gradient(105deg,transparent 42%,rgba(91,133,232,.34) 50%,transparent 58%);animation:gtSweep 1.5s .3s ease-out both;pointer-events:none}
+@keyframes gtSweep{from{transform:translateX(-62%)}to{transform:translateX(62%)}}
+.gt-pass-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--muted)}
+.gt-pass-name{margin-top:auto;font-size:clamp(25px,6.4vw,32px);font-weight:600;line-height:1.1;letter-spacing:-.025em;overflow-wrap:anywhere}
+.gt-pass-org{margin-top:3px;font-size:13.5px;color:var(--muted)}
+.gt-pass-foot{display:flex;justify-content:space-between;margin-top:18px;padding-top:11px;border-top:1px solid var(--line);font:500 11.5px var(--f-mono);color:var(--muted)}
+.gt-enter{min-width:132px;justify-content:center;animation:gtDawn .5s .75s both}
+@media (max-height:560px){.gt-crt{min-height:300px}.gt-opt small{display:none}}
+@media (prefers-reduced-motion:reduce){.gt-crt,.gt-crt::after,.gt-cursor,.gt-pass,.gt-sweep{animation:none}.gt-print p,.gt-print pre{animation-duration:.01s;animation-delay:0s}}

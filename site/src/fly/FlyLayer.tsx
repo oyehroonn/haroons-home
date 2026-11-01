@@ -119,7 +119,6 @@ export default function FlyLayer() {
           return `Tidied the dock (${el.getAttribute('aria-label')})`
         },
       },
-      { id: 'report', w: 2, label: 'Updating your visit report', find: () => (inView(document.getElementById('reportKpis')) ? document.getElementById('reportKpis') : null), at: top, work: 55, done: () => (bus.emit('report:refresh'), 'Refreshed your visit report') },
     ]
 
     const pick = () => {

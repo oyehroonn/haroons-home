@@ -1,7 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { passStore } from '../lib/analytics'
-import { lensStore } from '../lib/lens'
-import { bus } from '../lib/util'
 import type { BadgeSpec } from './textures'
 import './hero.css'
 
@@ -17,11 +15,7 @@ const STAFF: BadgeSpec = {
   band: { bg: '#18315A', fg: '#D6E6FF', text: 'UNOPS  ·  HAROON AJMAL  ·  DATA  ·  ' },
 }
 
-const BIO = [
-  'I build forecasting systems at the UN. Right now that’s an early-warning model that flags at-risk tenders across 180+ country offices two stages before they slip. Data Science at UW–Madison.',
-  'I take projects from a vague brief to something people use every week: scoped, staffed, shipped and measured. Ten-person teams, directors as stakeholders, deadlines that don’t move.',
-  'I co-founded TechRealm during my A Levels. Since then: 8+ AI products, a ten-person team, and a lead engine that converts at 80%.',
-]
+const BIO = 'I build forecasting systems at the UN. Right now that’s an early-warning model that flags at-risk tenders across 180+ country offices two stages before they slip. Data Science at UW–Madison.'
 
 function Dots() {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -137,7 +131,6 @@ export default function Hero() {
     return () => io.disconnect()
   }, [])
   const pass = passStore.use(s => s)
-  const lens = lensStore.use(s => s)
   const cards = useMemo<BadgeSpec[]>(() => {
     const list = [STAFF]
     if (pass)
@@ -150,7 +143,7 @@ export default function Hero() {
         role: 'VISITOR',
         no: pass.no,
         issued: new Date(pass.issued).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase(),
-        band: { bg: '#FF7A2F', fg: '#1A1D24', text: 'VISITOR  ·  GUEST  ·  ' },
+        band: { bg: '#2F5FD0', fg: '#EAF0FD', text: 'VISITOR  ·  GUEST  ·  ' },
       })
     return list
   }, [pass])
@@ -167,15 +160,13 @@ export default function Hero() {
             <br />
             <em>Deployed in Copenhagen.</em>
           </h1>
-          <p className="hero-bio" key={lens}>
-            {BIO[lens]}
-          </p>
+          <p className="hero-bio">{BIO}</p>
           <div className="ctas">
-            <button type="button" className="btn primary" data-cta="Hero · visitor pass" onClick={() => bus.emit('pass:open')}>
-              {pass ? 'Your pass is hanging →' : 'Get a visitor pass'}
-            </button>
-            <a href="#sandbox" className="btn" data-cta="Hero · sandbox">
+            <a href="#sandbox" className="btn primary" data-cta="Hero · sandbox">
               Open the sandbox
+            </a>
+            <a href="#contact" className="btn" data-cta="Hero · contact">
+              Get in touch
             </a>
           </div>
         </div>
@@ -213,7 +204,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div className="hero-r" ref={badgeBox}>
+      <div className="hero-r" ref={badgeBox} data-track="3D badge">
         <Suspense fallback={<div className="badge-loading">Loading badge…</div>}>
           <Badge3D cards={cards} active={badgeOn} />
         </Suspense>

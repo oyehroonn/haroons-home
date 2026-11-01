@@ -209,12 +209,12 @@ function drawVisitorFront(g: CanvasRenderingContext2D, s: BadgeSpec) {
   bg.addColorStop(1, '#101318')
   g.fillStyle = bg
   g.fillRect(0, 0, W, H)
-  g.fillStyle = '#FF7A2F'
+  g.fillStyle = '#2F5FD0'
   g.fillRect(0, 150, W, 190)
   g.fillStyle = 'rgba(8,10,14,.6)'
   rr(g, W / 2 - 92, 52, 184, 34, 17)
   g.fill()
-  g.fillStyle = '#14161B'
+  g.fillStyle = '#F4F6FA'
   g.textAlign = 'center'
   g.font = '800 132px Manrope'
   ;(g as any).letterSpacing = '18px'
@@ -242,7 +242,7 @@ function drawVisitorFront(g: CanvasRenderingContext2D, s: BadgeSpec) {
   g.fillText(s.org ? s.org.slice(0, 30) : 'Guest of Haroon Ajmal', W / 2, 966)
   g.font = '700 34px "JetBrains Mono"'
   ;(g as any).letterSpacing = '10px'
-  g.fillStyle = '#FF7A2F'
+  g.fillStyle = '#86A8F7'
   g.fillText('CLEARANCE: CURIOUS', W / 2 + 5, 1070)
   ;(g as any).letterSpacing = '0px'
   g.fillStyle = 'rgba(255,255,255,.15)'
