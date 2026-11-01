@@ -50,6 +50,10 @@ export default function Gate({ onPreload, onEnter, onGone }: { onPreload: () => 
     if (passStore.get()) build('', '', true)
     else setStep('name')
   }
+  // the static page links straight here with ?view=tour
+  useEffect(() => {
+    if (startAt() === 'name') tour()
+  }, [])
   const plain = async () => {
     remember('static')
     setStep('ticket')

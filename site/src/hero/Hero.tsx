@@ -154,9 +154,9 @@ export default function Hero() {
         <Dots />
         <div className="hero-copy">
           <h1>
-            Built in Lahore.
+            Built in Lahore.{' '}
             <br />
-            Trained in Madison.
+            Trained in Madison.{' '}
             <br />
             <em>Deployed in Copenhagen.</em>
           </h1>

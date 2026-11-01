@@ -251,7 +251,8 @@ function Live({ active, feed }: { active: Session[]; feed: Feed[] }) {
 
 function Heat({ d }: { d: Summary }) {
   const [mode, setMode] = useState<'ms' | 'clicks'>('ms')
-  const sections = [...new Set(d.heat.map(h => h.section))].sort((a, b) => d.heat.filter(h => h.section === b).reduce((n, h) => n + h.ms, 0) - d.heat.filter(h => h.section === a).reduce((n, h) => n + h.ms, 0))
+  const total = (s: string) => d.heat.filter(h => h.section === s).reduce((n, h) => n + h[mode], 0)
+  const sections = [...new Set(d.heat.map(h => h.section))].filter(s => total(s) > 0).sort((a, b) => total(b) - total(a))
   const mx = Math.max(1, ...d.heat.map(h => h[mode]))
   return (
     <section className="tm-card tm-wide">
@@ -263,7 +264,7 @@ function Heat({ d }: { d: Summary }) {
         </div>
       </div>
       <p className="tm-hint">Each tile is one section of the page, stretched to the same shape.</p>
-      {!sections.length && <p className="tm-empty">No cursor data yet.</p>}
+      {!sections.length && <p className="tm-empty">{mode === 'ms' ? 'No cursor data yet.' : 'No clicks yet.'}</p>}
       <div className="tm-heats">
         {sections.map(s => (
           <figure key={s}>
