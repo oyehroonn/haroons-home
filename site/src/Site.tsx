@@ -8,7 +8,7 @@ import Studio from './studio/Studio'
 import TapOut from './visit/TapOut'
 import FlyLayer from './fly/FlyLayer'
 import { optOutStore, watchSections } from './lib/analytics'
-import { AGENT_NOTE } from '../seo/agent'
+import { watchReveals, attachMagnets, parallaxHaze } from './lib/reveal'
 
 function Nav() {
   return (
@@ -34,7 +34,15 @@ export default function Site() {
   useEffect(() => {
     watchSections()
     const t = setTimeout(watchSections, 1500)
-    return () => clearTimeout(t)
+    const stopReveals = watchReveals()
+    const stopMagnets = attachMagnets()
+    const stopHaze = parallaxHaze()
+    return () => {
+      clearTimeout(t)
+      stopReveals()
+      stopMagnets()
+      stopHaze()
+    }
   }, [])
   return (
     <>
@@ -53,15 +61,14 @@ export default function Site() {
         <Studio />
         <TapOut />
         <footer className="foot">
-          <span>Haroon Ajmal · Built in Lahore, trained in Madison, deployed in Copenhagen. <a href="/static/">Static version</a></span>
           <span>
-            This site logs how it’s used: pages, clicks, scrolling and cursor position. Anonymous unless you put your name on a pass.{' '}
+            Haroon Ajmal · Lahore → Madison → Copenhagen. <a href="/static/">Text version</a>
+          </span>
+          <span>
+            Visits are logged, anonymously.{' '}
             <button type="button" onClick={() => optOutStore.set(v => !v)}>
               {opted ? 'Logging is off. Turn it on' : 'Turn it off'}
             </button>
-          </span>
-          <span className="agent-note">
-            {AGENT_NOTE} <a href="/resume.json">resume.json</a> · <a href="/profile.md">profile.md</a>
           </span>
         </footer>
       </main>

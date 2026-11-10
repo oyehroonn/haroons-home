@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { getContrib, type Day } from '../lib/contrib'
+import { reduceMotion } from '../lib/util'
 import './skills.css'
 
 const STATS: [string, number, string][] = [
@@ -143,12 +144,36 @@ export default function Skills() {
     el.style.setProperty('--rx', '0deg')
     el.style.setProperty('--ry', '0deg')
   }
+  // while nobody is hovering, the card turns slowly with the page scroll
+  useEffect(() => {
+    if (reduceMotion) return
+    let hovering = false
+    const el = ref.current!
+    const over = () => (hovering = true)
+    const out = () => (hovering = false)
+    const onScroll = () => {
+      if (hovering) return
+      const box = el.getBoundingClientRect()
+      const centre = (box.top + box.height / 2) / innerHeight - 0.5
+      el.style.setProperty('--ry', `${(-centre * 28).toFixed(2)}deg`)
+      el.style.setProperty('--rx', `${(centre * 6).toFixed(2)}deg`)
+    }
+    el.addEventListener('pointerenter', over)
+    el.addEventListener('pointerleave', out)
+    addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => {
+      el.removeEventListener('pointerenter', over)
+      el.removeEventListener('pointerleave', out)
+      removeEventListener('scroll', onScroll)
+    }
+  }, [])
   return (
     <section id="skills" aria-labelledby="skills-h">
-      <div className="sec-head">
+      <div className="sec-head" data-reveal>
         <span className="eyebrow">Skills</span>
         <h2 className="title" id="skills-h">
-          The player card. Ratings are self-assessed, and the evidence is next to each one.
+          The player card.
         </h2>
       </div>
       <div className="skills">
@@ -181,9 +206,9 @@ export default function Skills() {
           </div>
         </div>
         <div className="skills-r">
-          <div className="card evidence" data-solid>
-            <span className="eyebrow">{hot === null ? 'Hover a stat for the evidence' : STATS[hot][0]}</span>
-            <p>{hot === null ? 'Each rating links to where I actually used it.' : STATS[hot][2]}</p>
+          <div className="card evidence" data-solid data-reveal>
+            <span className="eyebrow">{hot === null ? 'Hover a stat' : STATS[hot][0]}</span>
+            <p>{hot === null ? 'Self-rated. Each one says where it was earned.' : STATS[hot][2]}</p>
             <div className="bars-list">
               {STATS.map(([k, v], i) => (
                 <div key={k} className={'bl' + (hot === i ? ' on' : '')}>
@@ -198,13 +223,13 @@ export default function Skills() {
           </div>
           <div className="career">
             {CAREER.map(([k, v]) => (
-              <div key={k} className="card cs" data-solid>
+              <div key={k} className="card cs" data-solid data-reveal>
                 <b>{v}</b>
                 <span>{k}</span>
               </div>
             ))}
           </div>
-          <div className="card traits" data-solid>
+          <div className="card traits" data-solid data-reveal>
             {TRAITS.map(([k, v]) => (
               <div key={k} className="tr-row">
                 <span className="eyebrow">{k}</span>

@@ -38,9 +38,9 @@ export default function Sandbox() {
     <section id="sandbox" ref={sec} className={'sandbox bleed' + (open ? ' is-open' : '')} aria-labelledby="sb-h">
       <div className="sb-sticky">
         <div className="sb-copy" style={{ opacity: open ? 0.9 : 1 - e * 0.15 }}>
-          <span className="eyebrow">Live sandbox</span>
-          <h2 id="sb-h">A small test machine. Use it directly.</h2>
-          <p className="sb-sub">{open ? 'It’s running. Your cursor is the fly in here.' : 'Scroll to open the lid.'}</p>
+          <span className="eyebrow">Live</span>
+          <h2 id="sb-h">Two tools I built. Try them.</h2>
+          <p className="sb-sub">{open ? 'Forecast Lab and Site X-ray are in the dock.' : 'Scroll to open the lid.'}</p>
         </div>
         <div className="mb-stage">
           <div className="mb-scene" style={open ? undefined : { transform: `translateY(calc(var(--H) * ${(-0.95 * (1 - e)).toFixed(3)})) rotateX(${tilt}deg)` }}>
