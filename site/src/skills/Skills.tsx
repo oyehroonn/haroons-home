@@ -154,7 +154,7 @@ export default function Skills() {
     const onScroll = () => {
       if (hovering) return
       const box = el.getBoundingClientRect()
-      const centre = (box.top + box.height / 2) / innerHeight - 0.5
+      const centre = Math.max(-0.6, Math.min(0.6, (box.top + box.height / 2) / innerHeight - 0.5))
       el.style.setProperty('--ry', `${(-centre * 28).toFixed(2)}deg`)
       el.style.setProperty('--rx', `${(centre * 6).toFixed(2)}deg`)
     }

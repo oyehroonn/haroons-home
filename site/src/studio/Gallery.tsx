@@ -56,7 +56,7 @@ export default function Gallery() {
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
       if (!visible) return
-      let target = reduceMotion ? 0 : motion.hover ? BASE_SPEED * 0.2 : BASE_SPEED
+      const target = reduceMotion ? 0 : motion.hover ? BASE_SPEED * 0.2 : BASE_SPEED
       if (!motion.held) {
         if (Math.abs(drag.velocity) > 1) {
           motion.speed = -drag.velocity
@@ -136,7 +136,10 @@ export default function Gallery() {
       return { video, play }
     })
     const clipWatcher = new IntersectionObserver(([entry]) => {
-      for (const p of players) entry.isIntersecting ? p.play() : p.video.pause()
+      for (const p of players) {
+        if (entry.isIntersecting) p.play()
+        else p.video.pause()
+      }
     }, { threshold: 0.05 })
     clipWatcher.observe(host)
 

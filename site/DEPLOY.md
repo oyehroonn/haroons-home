@@ -55,6 +55,17 @@ location / {
 | `COOKIE_SECURE` | `0` | Force the Secure flag on the login cookie |
 | `RETENTION_DAYS` | `365` | Older visits are deleted |
 | `DB_FILE` | `data/analytics.db` | SQLite location |
+| `UPLOAD_DIR` | next to `DB_FILE`, in `uploads/` | Photos added from the terminal |
 | `PORT` | `8787` | Listen port |
 
-Back up the `analytics` volume. Your own browsing is excluded while you are logged in to the terminal.
+Back up the `analytics` volume: it holds the visit log, the work-board notes and the uploaded photos. Your own browsing is excluded while you are logged in to the terminal.
+
+## The work board
+
+`/terminal` has a **studio** tab. Photos added there hang on the line above the board (JPEG, PNG, WebP or GIF, checked by their bytes, under 10 MB). Notes have three places: on the board, on the desk for the fly to carry up, or put away. The public site reads them from `/api/studio` and falls back to the built-in set when the server is not there.
+
+Writes need the login cookie **and** an `X-Requested-With: terminal` header, so a form on another site cannot post as you. For a second lock, put `/terminal` and `/api/terminal/` behind Cloudflare Access or Tailscale at the proxy.
+
+## Site X-ray
+
+`POST /api/xray` fetches one public page for the sandbox tool. It refuses private and link-local addresses (after DNS), non-standard ports, and anything over 2 MB or slower than 12 seconds. Twelve requests a minute per visitor, ninety overall, and reports are cached for ten minutes.

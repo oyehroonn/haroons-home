@@ -17,7 +17,7 @@
   background:radial-gradient(70% 50% at 30% 30%,rgba(255,255,255,.55),transparent 60%),linear-gradient(180deg,#DCE0E6,#AEB5C0);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6),inset 0 -6px 14px rgba(0,0,0,.18)}
 .mb-lid-back .bars{transform:scale(2.4);opacity:.55}
 .mb-lid-back .bars i{background:#8E96A3!important}
-.mb-deck{position:absolute;left:0;right:0;top:100%;height:calc(var(--H) * .72);transform-origin:50% 0;transform:rotateX(-90deg) translateZ(-6px);border-radius:0 0 18px 18px;transition:opacity .4s;
+.mb-deck{pointer-events:none;position:absolute;left:0;right:0;top:100%;height:calc(var(--H) * .72);transform-origin:50% 0;transform:rotateX(-90deg) translateZ(-6px);border-radius:0 0 18px 18px;transition:opacity .4s;
   background:radial-gradient(60% 40% at 50% 85%,#C9CED6,transparent 70%),linear-gradient(180deg,#C3C9D2,#DADEE4)}
 .mb-deck::before{content:"";position:absolute;left:7%;right:7%;top:6%;height:44%;border-radius:10px;background:repeating-linear-gradient(90deg,#20242B 0 5.4%,#2D323A 5.4% 5.9%),#20242B;opacity:.92;box-shadow:inset 0 0 0 4px #A9B0BA}
 .mb-deck::after{content:"";position:absolute;left:31%;right:31%;top:58%;height:34%;border-radius:12px;background:linear-gradient(#CDD2D9,#C2C8D0);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
