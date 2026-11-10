@@ -1,0 +1,12 @@
+# Photos and videos never go to GitHub. They stay on this machine and are copied to the server by hand.
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.heic
+*.mp4
+*.mov
+assets/photos/
+site/public/lab/
+.DS_Store
