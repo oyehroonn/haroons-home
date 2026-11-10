@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Ajmal;Haroon;;;
+FN:Haroon Ajmal
+TITLE:Data Analyst Intern, UNOPS
+ORG:UNOPS Procurement Group
+EMAIL;TYPE=INTERNET:hajmal@wisc.edu
+URL:https://www.linkedin.com/in/harooon-ajmal
+URL;TYPE=GitHub:https://github.com/oyehroonn
+ADR;TYPE=WORK:;;UN City;Copenhagen;;;Denmark
+NOTE:Built in Lahore. Trained in Madison. Deployed in Copenhagen.
+END:VCARD

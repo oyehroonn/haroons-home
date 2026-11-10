@@ -18,6 +18,7 @@
     "meshline": "^3.3.1",
     "pdfjs-dist": "^4.10.38",
     "postprocessing": "^6.38.0",
+    "qrcode-generator": "^1.4.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "three": "^0.180.0"

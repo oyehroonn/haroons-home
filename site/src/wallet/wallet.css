@@ -1,8 +1,10 @@
 .journey-grid{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:48px;align-items:start}
 .detail{position:sticky;top:96px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .big{position:relative;width:min(100%,540px);aspect-ratio:1.586;border:0;padding:0;background:none;cursor:pointer;perspective:1400px;text-align:left}
-.big-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.2,.4,1)}
-.big.flipped .big-in{transform:rotateY(180deg)}
+.big-in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .9s cubic-bezier(.3,1.2,.4,1)}
+.big.flipped .big-in{transform:rotateX(var(--tx,0deg)) rotateY(calc(180deg + var(--ty,0deg)))}
+.flip-tag{position:absolute;right:14px;bottom:-14px;display:inline-flex;align-items:center;gap:5px;font:600 11px var(--f-ui);color:var(--chip-fg);padding:5px 10px;border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-brd);box-shadow:var(--shadow);animation:tagBob 2.4s ease-in-out infinite}
+.flip-tag svg{color:var(--accent)}
 .big .jc-face,.big .jc-back{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px}
 .big .jc-face{padding:24px 26px}
 .big .jc-face h4{font-size:30px}

@@ -14,8 +14,12 @@
 .hero-r{position:relative;min-height:640px}
 .hero-r canvas{position:absolute!important;inset:0}
 .badge-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font:500 12px var(--f-mono)}
-.hint{position:absolute;left:16px;bottom:16px;z-index:2;font:600 11.5px var(--f-ui);color:var(--chip-fg);padding:7px 12px;border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-brd);display:flex;gap:8px;align-items:center;pointer-events:none}
-.hint kbd{font:600 10px var(--f-mono);padding:2px 6px;border-radius:5px;background:var(--chip);color:var(--chip-fg)}
+.badge-tag{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:600 11.5px var(--f-ui);color:var(--chip-fg);padding:6px 11px;border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-brd);box-shadow:var(--shadow);transition:opacity .5s,transform .5s;animation:tagBob 2.4s ease-in-out infinite}
+.badge-tag svg{color:var(--accent)}
+.badge-tag.gone{opacity:0;transform:translateY(6px);animation:none}
+@keyframes tagBob{50%{transform:translateY(-3px)}}
+.hero h1 .rise{display:inline-block;animation:riseIn .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * .09s)}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}}
 @media (max-width:860px){
   .hero{grid-template-columns:minmax(0,1fr)}
   .hero-l{border-right:0;border-bottom:1px solid var(--line);padding:34px 22px 28px}

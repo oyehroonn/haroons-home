@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { bus, clamp, hhmm, inView, reduceMotion, rnd, tok } from '../lib/util'
 import { track } from '../lib/analytics'
-import { freeSpot, pinToBoard, studio, takeFromTable, QUEUE } from '../studio/store'
+import { freeSpot, pinToBoard, takeFromTable, type QueueNote } from '../studio/store'
 import { buildVpo } from '../wallet/vpo'
 import { notify, os } from '../sandbox/os-store'
 import { flyLog } from './log'
 import './fly.css'
 
-type Task = { id: string; w: number; label: string; find: () => Element | null | undefined; at: (el: Element) => { x: number; y: number }; work: number; done: (el: Element) => string | { carry: (typeof QUEUE)[number] } | void }
+type Task = { id: string; w: number; label: string; find: () => Element | null | undefined; at: (el: Element) => { x: number; y: number }; work: number; done: (el: Element) => string | { carry: QueueNote } | void }
 
 const top = (el: Element) => {
   const r = el.getBoundingClientRect()
@@ -35,9 +35,6 @@ function fixTypo(el: HTMLElement) {
 export default function FlyLayer() {
   const cv = useRef<HTMLCanvasElement>(null)
   const lidEl = useRef<HTMLDivElement>(null)
-  const [ticker, setTicker] = useState('On duty.')
-  const [inJar, setInJar] = useState(false)
-  const api = useRef<{ recall: () => void; release: () => void }>({ recall: () => {}, release: () => {} })
 
   useEffect(() => {
     const c = cv.current!,
@@ -54,12 +51,12 @@ export default function FlyLayer() {
     }
     size()
     addEventListener('resize', size)
+    // what the fly is doing goes to its log; nothing on screen announces it
     const say = (t: string, log = false) => {
-      setTicker(t)
       if (log) flyLog.add(t)
     }
 
-    const f = { x: innerWidth * 0.62, y: -30, vx: 0, vy: 3, h: Math.PI / 2, state: 'free' as 'free' | 'jar' | 'home' | 'stun' | 'cursor', prev: 'free' as any, stun: 0, task: null as Task | null, el: null as Element | null, phase: '', work: 0, cool: 160, wander: 0, carry: null as null | (typeof QUEUE)[number], dest: null as null | { x: number; y: number }, goal: null as null | { x: number; y: number }, goalT: 0, lost: 0 }
+    const f = { x: innerWidth * 0.62, y: -30, vx: 0, vy: 3, h: Math.PI / 2, state: 'free' as 'free' | 'jar' | 'home' | 'stun' | 'cursor', prev: 'free' as any, stun: 0, task: null as Task | null, el: null as Element | null, phase: '', work: 0, cool: 160, wander: 0, carry: null as null | QueueNote, dest: null as null | { x: number; y: number }, goal: null as null | { x: number; y: number }, goalT: 0, lost: 0 }
     let frame = 0,
       zaps = 0,
       sparks: { x: number; y: number; ex: number; ey: number; life: number }[] = []
@@ -137,7 +134,6 @@ export default function FlyLayer() {
       f.task = null
       f.el = null
       f.cool = 70 + Math.random() * 110
-      setTimeout(() => !f.task && f.state === 'free' && setTicker('Looking for the next job…'), 2000)
     }
     const seek = (tx: number, ty: number, max: number, k = 0.09) => {
       const dx = tx - f.x,
@@ -407,24 +403,7 @@ export default function FlyLayer() {
       f.vy = -7
       f.state = 'free'
       f.cool = 60
-      setInJar(false)
       say(why, true)
-    }
-    function recall() {
-      f.carry = null
-      f.task = null
-      f.state = 'home'
-      say('Heading back to the jar')
-      track('fly_recall')
-    }
-    api.current = {
-      recall,
-      release: () => {
-        if (f.state === 'jar') {
-          L.mode = 'parked'
-          release('Released. Back to work.')
-        }
-      },
     }
 
     // cursor mode inside the sandbox
@@ -513,7 +492,6 @@ export default function FlyLayer() {
         if (!r || r.bottom < -40 || r.top > H + 40) {
           f.state = 'jar'
           L.mode = 'onjar'
-          setInJar(true)
           say('Back in the jar.', true)
           return
         }
@@ -524,7 +502,6 @@ export default function FlyLayer() {
         if (d < 14) {
           f.state = 'jar'
           L.mode = 'onjar'
-          setInJar(true)
           say('Back in the jar. Lid on.', true)
         }
         return
@@ -747,20 +724,6 @@ export default function FlyLayer() {
       <canvas ref={cv} className="fly-canvas" aria-hidden="true" />
       <div className="phys">
         <div ref={lidEl} className="lid" role="button" tabIndex={0} aria-label="Jar lid. Drag it anywhere and let go to drop it." />
-      </div>
-      <div className="ticker" role="status">
-        <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true">
-          <ellipse cx="7" cy="5" rx="6" ry="3" fill="var(--accent-3)" opacity=".8" />
-          <ellipse cx="7" cy="11" rx="6" ry="3" fill="var(--accent-3)" opacity=".8" />
-          <ellipse cx="11" cy="8" rx="7" ry="3.6" fill="var(--fg)" />
-          <circle cx="18" cy="8" r="3" fill="var(--fg)" />
-          <circle cx="19" cy="6.5" r="1.3" fill="#C2413A" />
-          <circle cx="19" cy="9.5" r="1.3" fill="#C2413A" />
-        </svg>
-        <span>{ticker}</span>
-        <button type="button" onClick={() => (inJar ? api.current.release() : api.current.recall())}>
-          {inJar ? 'Let it out' : 'Back in the jar'}
-        </button>
       </div>
     </>
   )

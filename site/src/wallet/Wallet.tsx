@@ -116,6 +116,19 @@ export default function Wallet() {
 
   const OFF = compact ? 46 : 54
   const c = CARDS[sel]
+  // the big card leans toward the cursor, a few degrees, and settles back when it leaves
+  const tilt = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (reduceMotion || e.pointerType !== 'mouse') return
+    const box = e.currentTarget.getBoundingClientRect()
+    const x = (e.clientX - box.left) / box.width - 0.5
+    const y = (e.clientY - box.top) / box.height - 0.5
+    e.currentTarget.style.setProperty('--tx', `${-y * 10}deg`)
+    e.currentTarget.style.setProperty('--ty', `${x * 12}deg`)
+  }
+  const untilt = (e: React.PointerEvent<HTMLButtonElement>) => {
+    e.currentTarget.style.setProperty('--tx', '0deg')
+    e.currentTarget.style.setProperty('--ty', '0deg')
+  }
   const pick = (i: number) => {
     setSel(i)
     setFlipped(false)
@@ -125,26 +138,31 @@ export default function Wallet() {
   return (
     <section id="journey" ref={sec} className="journey" aria-labelledby="journey-h">
       <div className="journey-sticky">
-        <div className="sec-head">
-          <span className="eyebrow">The wallet · 2018 → now</span>
+        <div className="sec-head" data-reveal>
+          <span className="eyebrow">2018 → now</span>
           <h2 className="title" id="journey-h">
-            Every stop on the way here has a card. Scroll and they come out in order.
+            The wallet.
           </h2>
         </div>
         <div className="journey-grid">
           <div className="detail">
-            <button type="button" className={'big' + (flipped ? ' flipped' : '')} onClick={() => setFlipped(f => !f)} aria-label={`${c.title}. Press to flip.`}>
+            <button type="button" className={'big' + (flipped ? ' flipped' : '')} onClick={() => setFlipped(f => !f)} onPointerMove={tilt} onPointerLeave={untilt} aria-label={`${c.title}. Press to flip.`}>
               <div className="big-in">
                 <CardFace c={c} />
                 <CardBack c={c} />
               </div>
+              <span className="flip-tag" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24">
+                  <path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                  <path d="M18 2v5h-5M6 22v-5h5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {flipped ? 'flip back' : 'flip me'}
+              </span>
             </button>
             <div className="detail-meta">
               <span className="chip blue">{c.when}</span>
               <span className="chip">{c.place}</span>
-              <span className="note-ex">{flipped ? 'Tap the card to see the front' : 'Tap the card to flip it'}</span>
             </div>
-            {c.confirm && <p className="note-ex confirm">Haroon to confirm: {c.confirm}.</p>}
           </div>
           <div className="stack" ref={stackRef} style={{ height: OFF * CARDS.length + (compact ? 190 : 214) }}>
             {CARDS.map((card, i) => (

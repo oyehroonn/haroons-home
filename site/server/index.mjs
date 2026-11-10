@@ -12,12 +12,15 @@ import { fileURLToPath } from 'node:url'
 import { createGzip } from 'node:zlib'
 import { promisify } from 'node:util'
 import { openDb } from './db.mjs'
+import { openStudio } from './studio.mjs'
+import { xray } from './xray.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const env = process.env
 const PORT = +(env.PORT || 8787)
 const DIST = resolve(env.DIST_DIR || join(here, '..', 'dist'))
 const DB_FILE = env.DB_FILE || join(here, '..', 'data', 'analytics.db')
+const UPLOAD_DIR = resolve(env.UPLOAD_DIR || join(dirname(DB_FILE), 'uploads'))
 const RETENTION_DAYS = +(env.RETENTION_DAYS || 365)
 const TRUST_PROXY = env.TRUST_PROXY === '1'
 const PASSWORD_HASH = env.TERMINAL_PASSWORD_HASH || ''
@@ -39,6 +42,7 @@ if (process.argv.includes('--hash-password')) {
 }
 
 const db = openDb(DB_FILE)
+const studio = openStudio(DB_FILE, UPLOAD_DIR)
 db.prune(RETENTION_DAYS)
 setInterval(() => db.prune(RETENTION_DAYS), 6 * 3600 * 1000).unref()
 
@@ -124,6 +128,68 @@ async function login(req, res) {
 const RANGES = { '24h': 86400000, '7d': 7 * 86400000, '30d': 30 * 86400000, all: 0 }
 const range = url => RANGES[url.searchParams.get('range')] ?? RANGES['7d']
 
+async function readJson(req, max) {
+  try {
+    return JSON.parse(await readBody(req, max))
+  } catch {
+    return null
+  }
+}
+
+/* Site X-ray: one page fetched and described. Reports are kept for ten minutes so repeats are free. */
+const XRAY_TTL = 10 * 60 * 1000
+const xrayCache = new Map()
+async function xrayRoute(req, res) {
+  if (req.method !== 'POST') return json(res, 405)
+  const ip = clientIp(req)
+  if (limited('xray:' + ip, 12, 60000) || limited('xray:all', 90, 60000)) return json(res, 429, { error: 'Slow down a little. Try again in a minute.' })
+  const body = await readJson(req, 4096)
+  const target = String(body?.url || '').trim()
+  if (!target) return json(res, 400, { error: 'Give me a web address.' })
+  const key = target.toLowerCase()
+  const cached = xrayCache.get(key)
+  if (cached && cached.at > Date.now() - XRAY_TTL) return json(res, 200, { ...cached.report, cached: true })
+  try {
+    const report = await xray(target)
+    xrayCache.set(key, { at: Date.now(), report })
+    if (xrayCache.size > 200) xrayCache.delete(xrayCache.keys().next().value)
+    return json(res, 200, report)
+  } catch (err) {
+    return json(res, 422, { error: err.message || 'Could not read that page.' })
+  }
+}
+
+/* The work board, edited from the terminal. */
+async function studioRoute(req, res, route) {
+  const parts = route.split('/')
+  const kind = parts[1]
+  const id = parts[2] ? decodeURIComponent(parts[2]) : null
+  const action = parts[3] || null
+  const reply = result => (result && result.error ? json(res, 400, result) : json(res, 200, result))
+  if (kind === 'notes') {
+    if (req.method === 'GET') return json(res, 200, studio.allNotes())
+    if (req.method === 'POST' && !id) return reply(studio.addNote((await readJson(req, 16384)) || {}))
+    if (req.method === 'PUT' && id) return reply(studio.editNote(id, (await readJson(req, 16384)) || {}))
+    if (req.method === 'POST' && id && action === 'move') {
+      const body = (await readJson(req, 1024)) || {}
+      return reply(studio.moveNote(id, body.place, body.pos))
+    }
+    if (req.method === 'DELETE' && id) return reply(studio.removeNote(id))
+  }
+  if (kind === 'photos') {
+    if (req.method === 'GET') return json(res, 200, studio.allPhotos())
+    if (req.method === 'POST' && !id) {
+      const body = await readJson(req, 15 * 1024 * 1024)
+      if (!body || typeof body.data !== 'string') return json(res, 400, { error: 'No image in the upload.' })
+      return reply(studio.addPhoto(Buffer.from(body.data.replace(/^data:[^,]*,/, ''), 'base64'), body.caption))
+    }
+    if (req.method === 'PUT' && id) return reply(studio.editPhoto(id, ((await readJson(req, 4096)) || {}).caption))
+    if (req.method === 'POST' && id && action === 'move') return reply(studio.movePhoto(id, ((await readJson(req, 1024)) || {}).pos))
+    if (req.method === 'DELETE' && id) return reply(studio.removePhoto(id))
+  }
+  json(res, 404)
+}
+
 /* live stream: a snapshot every three seconds to whoever has the terminal open */
 const streams = new Set()
 let feed = []
@@ -160,14 +226,19 @@ async function api(req, res, url) {
     return json(res, 204)
   }
   if (p === '/api/login' && req.method === 'POST') return login(req, res)
+  if (p === '/api/studio' && req.method === 'GET') return json(res, 200, studio.publicView(), { 'Cache-Control': 'public, max-age=60' })
+  if (p === '/api/xray') return xrayRoute(req, res)
   if (!p.startsWith('/api/terminal/')) return json(res, 404)
   if (!authed(req)) return json(res, 401, { error: 'unauthorised' })
+  // writes must come from the terminal page itself, not from a form on another site
+  if (req.method !== 'GET' && req.headers['x-requested-with'] !== 'terminal') return json(res, 403, { error: 'forbidden' })
 
   const route = p.slice('/api/terminal/'.length)
   if (route === 'logout' && req.method === 'POST') {
     db.dropToken(tokenHash(cookies(req)[COOKIE]))
     return json(res, 200, { ok: true }, { 'Set-Cookie': `${COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0` })
   }
+  if (route.startsWith('studio/')) return studioRoute(req, res, route)
   if (req.method !== 'GET') return json(res, 405)
   if (route === 'summary') return json(res, 200, db.summary(range(url)))
   if (route === 'sessions') return json(res, 200, db.sessions(range(url)))
@@ -235,6 +306,21 @@ function page(req, res, url) {
   if (path === '/terminal' || path === '/terminal/' || path === '/terminal.html') {
     const file = join(DIST, 'terminal.html')
     return serveFile(req, res, file, statSync(file), TERMINAL_HEADERS)
+  }
+  // uploaded photos: the name is generated by us, so anything else is refused outright
+  if (path.startsWith('/u/')) {
+    const name = path.slice(3)
+    if (!/^[0-9a-f]{12}\.(jpg|png|webp|gif)$/.test(name)) {
+      res.writeHead(404)
+      return res.end()
+    }
+    const file = join(UPLOAD_DIR, name)
+    try {
+      return serveFile(req, res, file, statSync(file), { 'Content-Disposition': 'inline', 'Cache-Control': 'public, max-age=86400' })
+    } catch {
+      res.writeHead(404)
+      return res.end()
+    }
   }
   const file = normalize(join(DIST, path))
   if (file !== DIST && !file.startsWith(DIST + sep)) {

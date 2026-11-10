@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { passStore } from '../lib/analytics'
+import { reduceMotion } from '../lib/util'
 import type { BadgeSpec } from './textures'
 import './hero.css'
 
@@ -15,7 +16,7 @@ const STAFF: BadgeSpec = {
   band: { bg: '#18315A', fg: '#D6E6FF', text: 'UNOPS  ·  HAROON AJMAL  ·  DATA  ·  ' },
 }
 
-const BIO = 'I build forecasting systems at the UN. Right now that’s an early-warning model that flags at-risk tenders across 180+ country offices two stages before they slip. Data Science at UW–Madison.'
+const BIO = 'Forecasting systems at the UN: tenders across 180+ country offices, flagged before they slip. Data Science at UW–Madison.'
 
 function Dots() {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -121,6 +122,33 @@ function Dots() {
   return <canvas ref={ref} className="hero-dots" aria-hidden="true" />
 }
 
+/** Counts a number up from zero the first time it scrolls into view. */
+function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
+  const el = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    const node = el.current!
+    if (reduceMotion) {
+      node.textContent = to + suffix
+      return
+    }
+    const watcher = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      watcher.disconnect()
+      const started = performance.now()
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - started) / 1100)
+        const eased = 1 - Math.pow(1 - t, 3)
+        node.textContent = Math.round(to * eased) + suffix
+        if (t < 1) requestAnimationFrame(tick)
+      }
+      requestAnimationFrame(tick)
+    })
+    watcher.observe(node)
+    return () => watcher.disconnect()
+  }, [to, suffix])
+  return <span ref={el}>0{suffix}</span>
+}
+
 export default function Hero() {
   // the badge only simulates and renders while it's on screen
   const badgeBox = useRef<HTMLDivElement>(null)
@@ -154,11 +182,11 @@ export default function Hero() {
         <Dots />
         <div className="hero-copy">
           <h1>
-            Built in Lahore.{' '}
+            <span className="rise" style={{ ['--i' as string]: 0 }}>Built in Lahore.</span>{' '}
             <br />
-            Trained in Madison.{' '}
+            <span className="rise" style={{ ['--i' as string]: 1 }}>Trained in Madison.</span>{' '}
             <br />
-            <em>Deployed in Copenhagen.</em>
+            <em className="rise" style={{ ['--i' as string]: 2 }}>Deployed in Copenhagen.</em>
           </h1>
           <p className="hero-bio">{BIO}</p>
           <div className="ctas">
@@ -171,9 +199,9 @@ export default function Hero() {
           </div>
         </div>
         <div className="kpis" id="kpis">
-          <div className="kpi" data-solid>
+          <div className="kpi" data-solid data-reveal style={{ ['--d' as string]: '.1s' }}>
             <div className="v">
-              12
+              <Counter to={12} />
               <svg width="54" height="22" viewBox="0 0 54 22" aria-hidden="true">
                 <g fill="var(--accent-3)">
                   <rect x="0" y="12" width="2.5" height="10" rx="1" />
@@ -192,15 +220,18 @@ export default function Hero() {
             </div>
             <div className="l">Projects completed</div>
           </div>
-          <div className="kpi" data-solid>
+          <div className="kpi" data-solid data-reveal style={{ ['--d' as string]: '.2s' }}>
             <div className="v">
-              8+<span className="chip green" data-fly-chip>shipped</span>
+              <Counter to={8} suffix="+" />
+              <span className="chip green" data-fly-chip>shipped</span>
             </div>
             <div className="l">AI products at TechRealm</div>
           </div>
-          <div className="kpi" data-solid>
-            <div className="v">180+</div>
-            <div className="l">UN country offices my models cover</div>
+          <div className="kpi" data-solid data-reveal style={{ ['--d' as string]: '.3s' }}>
+            <div className="v">
+              <Counter to={180} suffix="+" />
+            </div>
+            <div className="l">UN country offices covered</div>
           </div>
         </div>
       </div>
@@ -208,9 +239,6 @@ export default function Hero() {
         <Suspense fallback={<div className="badge-loading">Loading badge…</div>}>
           <Badge3D cards={cards} active={badgeOn} />
         </Suspense>
-        <div className="hint">
-          <kbd>click</kbd>flip<kbd>drag</kbd>swing
-        </div>
       </div>
     </section>
   )

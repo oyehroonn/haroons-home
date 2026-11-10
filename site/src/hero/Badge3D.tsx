@@ -2,9 +2,9 @@ import * as THREE from 'three'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, extend, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { BallCollider, CuboidCollider, Physics, RigidBody, useRopeJoint, useSphericalJoint, type RapierRigidBody } from '@react-three/rapier'
-import { Environment, Lightformer } from '@react-three/drei'
+import { Environment, Html, Lightformer } from '@react-three/drei'
 import { MeshLineGeometry, MeshLineMaterial } from 'meshline'
-import { makeBadgeTextures, makeBandTexture, type BadgeSpec } from './textures'
+import { H as TEX_H, QR_BOX, W as TEX_W, badgeQr, makeBadgeTextures, makeBandTexture, qrModuleColour, type BadgeSpec } from './textures'
 import { track } from '../lib/analytics'
 
 extend({ MeshLineGeometry, MeshLineMaterial })
@@ -17,6 +17,64 @@ declare module '@react-three/fiber' {
 
 const CW = 1.6,
   CH = 2.25
+
+// how fast the page is scrolling, shared with every card so a scroll gives the lanyard a nudge
+const scrollPush = { v: 0 }
+if (typeof window !== 'undefined') {
+  let lastY = window.scrollY
+  addEventListener(
+    'scroll',
+    () => {
+      scrollPush.v += (window.scrollY - lastY) * 0.002
+      lastY = window.scrollY
+    },
+    { passive: true },
+  )
+}
+
+/** The QR on the back, raised off the card as a field of small iridescent blocks. They rise when the card turns. */
+function QrBlocks({ shown }: { shown: boolean }) {
+  const mesh = useRef<THREE.InstancedMesh>(null!)
+  const rise = useRef(0)
+  const { count, dark } = badgeQr()
+  const cells = useMemo(() => {
+    const quiet = 4
+    const cellPx = QR_BOX.size / (count + quiet * 2)
+    const list: { x: number; y: number; colour: THREE.Color }[] = []
+    for (let row = 0; row < count; row++)
+      for (let col = 0; col < count; col++) {
+        if (!dark[row][col]) continue
+        const px = QR_BOX.x + (quiet + col + 0.5) * cellPx
+        const py = QR_BOX.y + (quiet + row + 0.5) * cellPx
+        list.push({ x: (px / TEX_W - 0.5) * CW, y: (0.5 - py / TEX_H) * CH, colour: new THREE.Color(qrModuleColour(row, col, count)) })
+      }
+    return { list, size: (cellPx / TEX_W) * CW * 0.86 }
+  }, [count, dark])
+  const dummy = useMemo(() => new THREE.Object3D(), [])
+  useEffect(() => {
+    cells.list.forEach((cell, i) => mesh.current.setColorAt(i, cell.colour))
+    mesh.current.instanceColor!.needsUpdate = true
+  }, [cells])
+  useFrame((_, delta) => {
+    const target = shown ? 1 : 0
+    if (Math.abs(rise.current - target) < 0.002) return
+    rise.current += (target - rise.current) * Math.min(1, delta * 6)
+    const height = 0.03 * rise.current + 0.001
+    cells.list.forEach((cell, i) => {
+      dummy.position.set(cell.x, cell.y, height / 2)
+      dummy.scale.set(1, 1, height / 0.03)
+      dummy.updateMatrix()
+      mesh.current.setMatrixAt(i, dummy.matrix)
+    })
+    mesh.current.instanceMatrix.needsUpdate = true
+  })
+  return (
+    <instancedMesh ref={mesh} args={[undefined, undefined, cells.list.length]} frustumCulled={false}>
+      <boxGeometry args={[cells.size, cells.size, 0.03]} />
+      <meshPhysicalMaterial metalness={0.55} roughness={0.28} clearcoat={1} clearcoatRoughness={0.15} iridescence={0.7} iridescenceIOR={1.4} iridescenceThicknessRange={[150, 500]} />
+    </instancedMesh>
+  )
+}
 
 function useCardGeometry() {
   return useMemo(() => {
@@ -61,6 +119,8 @@ function Band({ spec, anchor, start }: { spec: BadgeSpec; anchor: [number, numbe
   const [dragged, drag] = useState<false | THREE.Vector3>(false)
   const [hovered, hover] = useState(false)
   const flip = useRef({ target: 0, down: null as null | { x: number; y: number; t: number } })
+  const [showingBack, setShowingBack] = useState(false)
+  const [flippedOnce, setFlippedOnce] = useState(false)
   const tex = useMemo(() => makeBadgeTextures(spec), [spec])
   const bandTex = useMemo(() => makeBandTexture(spec.band), [spec.band])
   const { body, face } = useCardGeometry()
@@ -105,6 +165,11 @@ function Band({ spec, anchor, start }: { spec: BadgeSpec; anchor: [number, numbe
     const yaw = Math.atan2(2 * (q.w * q.y + q.x * q.z), 1 - 2 * (q.y * q.y + q.x * q.x))
     const err = Math.atan2(Math.sin(yaw - flip.current.target), Math.cos(yaw - flip.current.target))
     card.current.setAngvel({ x: ang.x, y: ang.y - Math.sin(err / 2) * 0.3, z: ang.z }, true)
+    // scrolling the page swings the card sideways, as if the whole thing were on your chest
+    if (Math.abs(scrollPush.v) > 0.001 && !dragged) {
+      card.current.applyImpulse({ x: Math.max(-0.5, Math.min(0.5, scrollPush.v)) * (start > 0 ? -1 : 1), y: 0, z: 0 }, true)
+      scrollPush.v *= 0.5
+    }
   })
 
   curve.curveType = 'chordal'
@@ -121,6 +186,8 @@ function Band({ spec, anchor, start }: { spec: BadgeSpec; anchor: [number, numbe
     flip.current.down = null
     if (d && Math.hypot(e.nativeEvent.clientX - d.x, e.nativeEvent.clientY - d.y) < 6 && performance.now() - d.t < 450) {
       flip.current.target = flip.current.target === 0 ? Math.PI : 0
+      setShowingBack(flip.current.target !== 0)
+      setFlippedOnce(true)
       const a = card.current.angvel()
       card.current.setAngvel({ x: a.x, y: a.y + 7, z: a.z }, true)
       track('badge_flip', { card: spec.id })
@@ -152,6 +219,20 @@ function Band({ spec, anchor, start }: { spec: BadgeSpec; anchor: [number, numbe
             <mesh geometry={face} position={[0, 0, -0.0156]} rotation={[0, Math.PI, 0]}>
               <meshPhysicalMaterial map={tex.back} clearcoat={1} clearcoatRoughness={0.2} roughness={0.45} />
             </mesh>
+            {spec.kind === 'staff' && (
+              <group position={[0, 0, -0.0156]} rotation={[0, Math.PI, 0]}>
+                <QrBlocks shown={showingBack} />
+              </group>
+            )}
+            <Html position={[0, -CH / 2 - 0.3, 0]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
+              <span className={'badge-tag' + (flippedOnce || dragged ? ' gone' : '')}>
+                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                  <path d="M18 2v5h-5M6 22v-5h5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {spec.kind === 'staff' ? 'flip me' : 'visitor rules'}
+              </span>
+            </Html>
             {/* swivel clip */}
             <mesh position={[0, CH / 2 + 0.06, 0]}>
               <boxGeometry args={[0.34, 0.2, 0.045]} />

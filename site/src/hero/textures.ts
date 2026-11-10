@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import qrcode from 'qrcode-generator'
 import { loadImg } from '../lib/util'
 
 export type BadgeSpec = {
@@ -153,6 +154,78 @@ async function drawStaffFront(g: CanvasRenderingContext2D, s: BadgeSpec) {
   g.restore()
 }
 
+/* The QR on the back of the badge. One matrix shared by the flat texture and the raised cubes in 3D. */
+export const QR_BOX = { x: 212, y: 560, size: 600 }
+export const QR_LINK = () => (typeof location !== 'undefined' ? location.origin : 'https://haroonajmal.com') + '/hi'
+let qrCache: { count: number; dark: boolean[][] } | null = null
+export function badgeQr() {
+  if (qrCache) return qrCache
+  const code = qrcode(0, 'H')
+  code.addData(QR_LINK())
+  code.make()
+  const count = code.getModuleCount()
+  const dark: boolean[][] = []
+  for (let row = 0; row < count; row++) {
+    dark.push([])
+    for (let col = 0; col < count; col++) dark[row].push(code.isDark(row, col))
+  }
+  qrCache = { count, dark }
+  return qrCache
+}
+
+/** A module's colour: a holographic ramp across the diagonal, always dark enough to scan. */
+export function qrModuleColour(row: number, col: number, count: number) {
+  const t = (row + col) / (2 * count)
+  const stops = [
+    [15, 28, 70],
+    [44, 32, 120],
+    [11, 79, 110],
+    [20, 40, 90],
+  ]
+  const k = t * (stops.length - 1)
+  const a = stops[Math.floor(k)]
+  const b = stops[Math.min(stops.length - 1, Math.floor(k) + 1)]
+  const f = k - Math.floor(k)
+  return `rgb(${Math.round(a[0] + (b[0] - a[0]) * f)},${Math.round(a[1] + (b[1] - a[1]) * f)},${Math.round(a[2] + (b[2] - a[2]) * f)})`
+}
+
+function drawQr(g: CanvasRenderingContext2D) {
+  const { count, dark } = badgeQr()
+  const quiet = 4
+  const cell = QR_BOX.size / (count + quiet * 2)
+  const left = QR_BOX.x + quiet * cell
+  const top = QR_BOX.y + quiet * cell
+  g.save()
+  g.shadowColor = 'rgba(20,30,60,.25)'
+  g.shadowBlur = 40
+  g.shadowOffsetY = 14
+  g.fillStyle = '#FFFFFF'
+  rr(g, QR_BOX.x, QR_BOX.y, QR_BOX.size, QR_BOX.size, 36)
+  g.fill()
+  g.restore()
+  // faint tiles where modules are light, so the whole square reads as one surface
+  g.fillStyle = 'rgba(20,30,60,.045)'
+  for (let row = 0; row < count; row++)
+    for (let col = 0; col < count; col++)
+      if (!dark[row][col]) {
+        rr(g, left + col * cell + cell * 0.3, top + row * cell + cell * 0.3, cell * 0.4, cell * 0.4, cell * 0.12)
+        g.fill()
+      }
+  for (let row = 0; row < count; row++)
+    for (let col = 0; col < count; col++) {
+      if (!dark[row][col]) continue
+      const x = left + col * cell
+      const y = top + row * cell
+      g.fillStyle = qrModuleColour(row, col, count)
+      rr(g, x + cell * 0.04, y + cell * 0.04, cell * 0.92, cell * 0.92, cell * 0.22)
+      g.fill()
+      // a light edge on top-left, like the lit face of a small block
+      g.fillStyle = 'rgba(255,255,255,.16)'
+      rr(g, x + cell * 0.12, y + cell * 0.12, cell * 0.76, cell * 0.2, cell * 0.1)
+      g.fill()
+    }
+}
+
 function drawStaffBack(g: CanvasRenderingContext2D) {
   rr(g, 0, 0, W, H, R)
   g.save()
@@ -167,36 +240,18 @@ function drawStaffBack(g: CanvasRenderingContext2D) {
   g.fill()
   g.fillStyle = '#18202C'
   g.textAlign = 'left'
-  g.font = '800 58px Manrope'
-  g.fillText('IN CASE OF BAD DATA', 84, 200)
-  g.font = '500 36px Manrope'
-  g.fillStyle = '#2B3442'
-  let y = 290
-  for (const t of [
-    'Orders to refactor will be issued via code review, Slack, or by Haroon.',
-    'Follow the data, not the loudest person in the meeting.',
-    'Leave the spreadsheet via the nearest export route.',
-    'All columns are marked with types.',
-    'Go to the whiteboard and wait for a hypothesis.',
-  ])
-    y = wrap(g, t, 84, y, W - 168, 48) + 18
+  g.font = '800 76px Manrope'
+  wrap(g, 'Follow the data, not the loudest person.', 84, 250, W - 168, 86)
+  drawQr(g)
   g.textAlign = 'center'
-  g.font = '800 34px Manrope'
-  g.fillStyle = '#18202C'
-  g.fillText('In case of emergency run git revert HEAD', W / 2, y + 30)
-  g.fillText('or call Haroon at SELECT 112;', W / 2, y + 78)
-  g.fillStyle = 'rgba(20,30,60,.15)'
-  g.fillRect(84, y + 128, W - 168, 2)
-  g.textAlign = 'left'
-  g.fillStyle = '#18202C'
-  g.font = '600 46px Manrope'
-  wrap(g, '“All models are wrong, but some are useful.”', 84, y + 210, W - 168, 58)
-  g.font = '500 30px "JetBrains Mono"'
+  g.font = '700 30px "JetBrains Mono"'
   g.fillStyle = '#5F6673'
-  g.fillText('— George Box', 84, y + 340)
-  g.font = '500 24px "JetBrains Mono"'
-  g.fillStyle = '#6B717D'
-  wrap(g, 'PERSONAL PORTFOLIO PROP · NOT AN OFFICIAL UN CREDENTIAL · IF FOUND, RETURN TO THE NEAREST HIRING MANAGER', 84, H - 150, W - 168, 34)
+  ;(g as any).letterSpacing = '10px'
+  g.fillText('SCAN ME', W / 2 + 5, QR_BOX.y + QR_BOX.size + 70)
+  ;(g as any).letterSpacing = '0px'
+  g.font = '500 22px "JetBrains Mono"'
+  g.fillStyle = '#8A919D'
+  g.fillText('PORTFOLIO PROP · NOT A UN CREDENTIAL', W / 2, H - 92)
   g.restore()
 }
 

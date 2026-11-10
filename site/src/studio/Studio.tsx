@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import Reel from './Reel'
+import Gallery from './Gallery'
 import { seeded } from '../lib/util'
-import { studio, QUEUE, tableX, type Item } from './store'
+import { loadStudio, studio, tableX, type Item } from './store'
 import './studio.css'
 
 /** Torn-paper outline: a polygon with small random bites along every edge. */
@@ -197,6 +197,10 @@ export default function Studio() {
   const boardRef = useRef<HTMLDivElement>(null)
   const [lines, setLines] = useState<string>('')
 
+  useEffect(() => {
+    loadStudio()
+  }, [])
+
   // red string between related notes
   useEffect(() => {
     const el = boardRef.current!
@@ -211,9 +215,11 @@ export default function Studio() {
       const pairs = [
         ['ews', 'flow'],
         ['flow', 'acc'],
-        ['ews', 'kg'],
+        ['ews', 'drift'],
+        ['drift', 'kg'],
         ['brain', 'gradcam'],
         ['acc', 'duan'],
+        ['med', 'price'],
         ['med', 'cph'],
       ]
       const fresh = board.filter(b => b.fresh).map(b => b.id)
@@ -239,16 +245,15 @@ export default function Studio() {
   return (
     <section id="studio" className="studio bleed" aria-labelledby="studio-h">
       <div className="studio-head">
-        <div className="sec-head">
-          <span className="eyebrow">Live · the studio</span>
+        <div className="sec-head" data-reveal>
+          <span className="eyebrow">Live</span>
           <h2 className="title" id="studio-h">
-            My <span className="ty" data-ok="workstation" data-bad="workstaton">workstation</span>, and the board the fly keeps for me
+            The work <span className="ty" data-ok="board" data-bad="baord">board</span>.
           </h2>
-          <p className="lede">The board holds what I’m working on. New notes land on the desk, and the fly reads each one, carries it up and pins it wherever there’s room.</p>
         </div>
       </div>
-      <Reel />
-      <div className="board-frame">
+      <Gallery />
+      <div className="board-frame" data-reveal>
         <div className="board" id="board" ref={boardRef}>
           <svg className="strings" viewBox="0 0 1000 562.5" preserveAspectRatio="none" aria-hidden="true">
             <path d={lines} />
@@ -262,7 +267,7 @@ export default function Studio() {
       <div className="table">
         <div className="table-top">
           {table.map(t => {
-            const q = QUEUE[t.q]
+            const q = t.note
             return (
               <div key={t.id} className="t-item" style={{ left: tableX(t.slot) + '%', ['--rot' as any]: t.rot + 'deg' }} data-table-id={t.id}>
                 <div className={q.type === 'note' ? 'sticky' : q.type === 'index' ? 'index' : 'parch'} style={q.type === 'parch' ? { clipPath: torn(hash(t.id), 2.2) } : q.color ? { background: q.color } : undefined}>
