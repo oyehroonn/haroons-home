@@ -436,17 +436,17 @@ export function Terminal() {
     if (!v) return
     const [cmd, ...rest] = v.split(' ')
     const arg = rest.join(' ')
-    if (v === 'help') pr('whoami · ls · cat <file> · open <depth|sleep|split|camera|files|resume> · fly · sudo hire haroon · clear')
+    if (v === 'help') pr('whoami · ls · cat <file> · open <forecast|xray|depth|sleep|split|camera|files|resume> · fly · sudo hire haroon · clear')
     else if (v === 'whoami') await ascii()
     else if (v === 'ls') pr('Projects/  Photos/  Haroon Ajmal – Resume.pdf  Read me.txt')
     else if (cmd === 'cat') pr(arg.includes('read') ? 'Drag icons around. Top-right corner for Control Center. The fly is your cursor.' : 'cat: try “cat readme”')
     else if (cmd === 'open') {
-      const map: Record<string, () => void> = { depth: () => openApp('depth'), sleep: () => openApp('sleep'), split: () => openApp('split'), camera: () => openApp('camera'), files: () => openApp('finder', 'desktop', 'Desktop'), resume: () => openNode('resume') }
+      const map: Record<string, () => void> = { forecast: () => openApp('forecast'), xray: () => openApp('xray'), depth: () => openApp('depth'), sleep: () => openApp('sleep'), split: () => openApp('split'), camera: () => openApp('camera'), files: () => openApp('finder', 'desktop', 'Desktop'), resume: () => openNode('resume') }
       if (map[arg]) {
         map[arg]()
         pr('opening ' + arg + '…', 'g')
       } else pr('open: no such app: ' + arg)
-    } else if (v === 'fly') pr('fly: on duty. Ask the ticker at the bottom of the page what it’s doing.')
+    } else if (v === 'fly') pr('fly: on duty. It reads the notes on the desk and pins them to the board.')
     else if (v === 'sudo hire haroon') {
       pr('[sudo] password for recruiter: ********', 'm')
       pr('Permission granted. Opening contact…', 'g')
@@ -496,11 +496,23 @@ const IDEAS: [string, string, string, string][] = [
   ['Bike or Metro', 'B', '#5FA8E8', 'Copenhagen commute twin: time, cost, CO₂, rain risk.'],
   ['Inbox Weather', 'W', '#4A3C8C', 'Paste subject lines; get your week as a weather forecast.'],
 ]
+const BUILT: [string, string, string, string, () => void][] = [
+  ['Depth', 'D', '#5B6BD6', 'A photo as an orbitable point cloud.', () => openApp('depth')],
+  ['Can I Sleep Yet?', 'Z', '#3B2F7A', 'Caffeine half-life against your bedtime.', () => openApp('sleep')],
+  ['Fair Split', 'F', '#13824F', 'Split a bill without the argument.', () => openApp('split')],
+  ['Preview', 'R', '#6B717D', 'The résumé, rendered in here.', () => openNode('resume')],
+]
 export function Launchpad() {
   const [sel, setSel] = useState<number | null>(null)
   return (
     <div className="pad">
       <div className="pad-grid">
+        {BUILT.map(a => (
+          <button key={a[0]} type="button" onClick={a[4]} title={a[3]}>
+            <i style={{ background: `linear-gradient(160deg, ${a[2]}, color-mix(in srgb, ${a[2]} 60%, #000))` }}>{a[1]}</i>
+            <span>{a[0]}</span>
+          </button>
+        ))}
         {IDEAS.map((a, i) => (
           <button key={a[0]} type="button" aria-pressed={sel === i} onClick={() => setSel(i)}>
             <i style={{ background: `linear-gradient(160deg, ${a[2]}, color-mix(in srgb, ${a[2]} 60%, #000))` }}>{a[1]}</i>
@@ -509,9 +521,9 @@ export function Launchpad() {
         ))}
       </div>
       <div className="pad-side">
-        <span className="eyebrow">In the queue</span>
-        <h3>{sel === null ? 'Pick an app' : IDEAS[sel][0]}</h3>
-        <p>{sel === null ? 'The next apps I’d build for this machine. Each does one small real job in the browser and ships with its source.' : IDEAS[sel][3]}</p>
+        <span className="eyebrow">{sel === null ? 'Built, then ideas' : 'In the queue'}</span>
+        <h3>{sel === null ? 'Pick one' : IDEAS[sel][0]}</h3>
+        <p>{sel === null ? 'The first four open. The rest are next.' : IDEAS[sel][3]}</p>
       </div>
     </div>
   )
