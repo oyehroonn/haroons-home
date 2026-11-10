@@ -27,7 +27,7 @@ type Summary = {
 type Session = Record<string, any>
 type Feed = { session: string; at: number; type: string; label: string | null; section: string | null; flag: string | null }
 
-const TABS = ['overview', 'live', 'attention', 'sessions'] as const
+const TABS = ['overview', 'live', 'attention', 'sessions', 'studio'] as const
 type Tab = (typeof TABS)[number]
 const RANGES = ['24h', '7d', '30d', 'all']
 
@@ -45,6 +45,256 @@ async function get(path: string) {
   const r = await fetch('/api/terminal/' + path)
   if (r.status === 401) throw new Error('auth')
   return r.json()
+}
+
+/** Writes go with a marker header; the server refuses writes without it. */
+async function send(path: string, method: string, body?: unknown) {
+  const r = await fetch('/api/terminal/' + path, { method, headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'terminal' }, body: body === undefined ? undefined : JSON.stringify(body) })
+  const data = await r.json().catch(() => ({}))
+  if (!r.ok) throw new Error(data.error || 'That did not save.')
+  return data
+}
+
+type Note = { id: string; kind: 'parch' | 'note' | 'index'; title: string; lines: string[]; color: string | null; scrawl: string | null; place: 'board' | 'desk' | 'done'; pos: number }
+type Photo = { id: string; src: string; caption: string; pos: number }
+const KINDS: [Note['kind'], string][] = [
+  ['parch', 'Parchment'],
+  ['note', 'Sticky'],
+  ['index', 'Index card'],
+]
+const COLOURS = ['#FFE88A', '#FFB7C9', '#B9F0D2', '#BFE0FF']
+const PLACES: [Note['place'], string][] = [
+  ['board', 'On the board'],
+  ['desk', 'On the desk, for the fly'],
+  ['done', 'Put away'],
+]
+
+function NoteForm({ initial, onSave, onCancel }: { initial?: Note; onSave: (draft: Partial<Note>) => Promise<void>; onCancel: () => void }) {
+  const [kind, setKind] = useState<Note['kind']>(initial?.kind || 'parch')
+  const [title, setTitle] = useState(initial?.title || '')
+  const [lines, setLines] = useState(initial?.lines.join('\n') || '')
+  const [color, setColor] = useState(initial?.color || COLOURS[0])
+  const [scrawl, setScrawl] = useState(initial?.scrawl || '')
+  const [place, setPlace] = useState<Note['place']>(initial?.place || 'desk')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setBusy(true)
+    setError('')
+    try {
+      await onSave({ kind, title, lines: lines.split('\n'), color, scrawl, place })
+    } catch (err) {
+      setError((err as Error).message)
+    }
+    setBusy(false)
+  }
+  return (
+    <form className="tm-form" onSubmit={submit}>
+      <div className="tm-seg" role="group" aria-label="Kind">
+        {KINDS.map(([k, label]) => (
+          <button type="button" key={k} aria-pressed={kind === k} onClick={() => setKind(k)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <label>
+        Title
+        <input value={title} maxLength={60} onChange={e => setTitle(e.target.value)} autoFocus />
+      </label>
+      <label>
+        Lines, one per row (up to six)
+        <textarea value={lines} rows={4} onChange={e => setLines(e.target.value)} />
+      </label>
+      {kind === 'parch' && (
+        <label>
+          Handwritten scrawl (optional)
+          <input value={scrawl} maxLength={30} onChange={e => setScrawl(e.target.value)} />
+        </label>
+      )}
+      {kind === 'note' && (
+        <div className="tm-swatches" role="group" aria-label="Colour">
+          {COLOURS.map(c => (
+            <button type="button" key={c} style={{ background: c }} aria-pressed={color === c} aria-label={c} onClick={() => setColor(c)} />
+          ))}
+        </div>
+      )}
+      {!initial && (
+        <label>
+          Where
+          <select value={place} onChange={e => setPlace(e.target.value as Note['place'])}>
+            {PLACES.map(([p, label]) => (
+              <option key={p} value={p}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {error && <p className="tm-err">{error}</p>}
+      <div className="tm-row-btns">
+        <button type="submit" className="tm-btn" disabled={busy}>
+          {busy ? 'Saving' : 'Save'}
+        </button>
+        <button type="button" className="tm-link" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  )
+}
+
+/** The work board and the gallery, as I see them: three columns of notes, and the photos in order. */
+function Studio() {
+  const [notes, setNotes] = useState<Note[]>([])
+  const [photos, setPhotos] = useState<Photo[]>([])
+  const [editing, setEditing] = useState<string | 'new' | null>(null)
+  const [message, setMessage] = useState('')
+  const [caption, setCaption] = useState('')
+  const [uploading, setUploading] = useState(false)
+  const file = useRef<HTMLInputElement>(null)
+
+  const load = useCallback(() => {
+    get('studio/notes').then(setNotes).catch(() => {})
+    get('studio/photos').then(setPhotos).catch(() => {})
+  }, [])
+  useEffect(load, [load])
+
+  const say = (text: string) => {
+    setMessage(text)
+    setTimeout(() => setMessage(''), 3000)
+  }
+  const act = async (work: Promise<unknown>, done: string) => {
+    try {
+      await work
+      say(done)
+      load()
+    } catch (err) {
+      say((err as Error).message)
+    }
+  }
+
+  const upload = async () => {
+    const chosen = file.current?.files?.[0]
+    if (!chosen) return
+    setUploading(true)
+    const reader = new FileReader()
+    reader.onload = () => act(send('studio/photos', 'POST', { data: reader.result, caption }), 'Photo added to the line.').then(() => {
+      setUploading(false)
+      setCaption('')
+      if (file.current) file.current.value = ''
+    })
+    reader.readAsDataURL(chosen)
+  }
+
+  const column = (place: Note['place']) => notes.filter(n => n.place === place).sort((a, b) => a.pos - b.pos)
+  const move = (note: Note, place: Note['place'], pos: number) => act(send(`studio/notes/${note.id}/move`, 'POST', { place, pos }), 'Moved.')
+
+  return (
+    <>
+      {message && <p className="tm-toast" role="status">{message}</p>}
+      <section className="tm-card tm-wide">
+        <div className="tm-head">
+          <h3>Photos on the line</h3>
+          <span className="tm-hint">Shown left to right on the site, before the clips.</span>
+        </div>
+        <div className="tm-photos">
+          {photos.map((p, i) => (
+            <figure key={p.id}>
+              <img src={p.src} alt="" />
+              <input defaultValue={p.caption} placeholder="Caption" maxLength={60} onBlur={e => e.target.value !== p.caption && act(send(`studio/photos/${p.id}`, 'PUT', { caption: e.target.value }), 'Caption saved.')} />
+              <div className="tm-row-btns">
+                <button type="button" className="tm-link" disabled={i === 0} onClick={() => act(send(`studio/photos/${p.id}/move`, 'POST', { pos: i - 1 }), 'Moved.')}>
+                  ←
+                </button>
+                <button type="button" className="tm-link" disabled={i === photos.length - 1} onClick={() => act(send(`studio/photos/${p.id}/move`, 'POST', { pos: i + 1 }), 'Moved.')}>
+                  →
+                </button>
+                <button type="button" className="tm-link tm-danger" onClick={() => confirm('Remove this photo?') && act(send(`studio/photos/${p.id}`, 'DELETE'), 'Photo removed.')}>
+                  Remove
+                </button>
+              </div>
+            </figure>
+          ))}
+          <div className="tm-upload">
+            <input ref={file} type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Photo" />
+            <input value={caption} maxLength={60} placeholder="Caption, in handwriting" onChange={e => setCaption(e.target.value)} />
+            <button type="button" className="tm-btn" disabled={uploading} onClick={upload}>
+              {uploading ? 'Uploading' : 'Add photo'}
+            </button>
+            <span className="tm-hint">JPEG, PNG, WebP or GIF, under 10 MB. Square crops look best.</span>
+          </div>
+        </div>
+      </section>
+      <section className="tm-card tm-wide">
+        <div className="tm-head">
+          <h3>Notes</h3>
+          {editing === null && (
+            <button type="button" className="tm-btn" onClick={() => setEditing('new')}>
+              New note
+            </button>
+          )}
+        </div>
+        <p className="tm-hint">The board shows what is pinned. The desk is the queue: the fly reads the top note, carries it up and pins it. Put away keeps a note without showing it.</p>
+        {editing === 'new' && <NoteForm onSave={draft => act(send('studio/notes', 'POST', draft), 'Note added.').then(() => setEditing(null))} onCancel={() => setEditing(null)} />}
+        <div className="tm-columns">
+          {PLACES.map(([place, label]) => {
+            const list = column(place)
+            return (
+              <div key={place} className="tm-column">
+                <h4>
+                  {label} <small>{list.length}</small>
+                </h4>
+                {!list.length && <p className="tm-empty">Nothing here.</p>}
+                {list.map((note, i) =>
+                  editing === note.id ? (
+                    <NoteForm key={note.id} initial={note} onSave={draft => act(send(`studio/notes/${note.id}`, 'PUT', draft), 'Note saved.').then(() => setEditing(null))} onCancel={() => setEditing(null)} />
+                  ) : (
+                    <article key={note.id} className={'tm-note tm-note-' + note.kind} style={note.kind === 'note' && note.color ? { background: note.color, color: '#3B2A12' } : undefined}>
+                      <b>{note.title}</b>
+                      {note.lines.map((line, j) => (
+                        <span key={j}>{line}</span>
+                      ))}
+                      {note.scrawl && <em>{note.scrawl}</em>}
+                      <div className="tm-row-btns">
+                        <button type="button" className="tm-link" disabled={i === 0} onClick={() => move(note, place, i - 1)} aria-label="Move up">
+                          ↑
+                        </button>
+                        <button type="button" className="tm-link" disabled={i === list.length - 1} onClick={() => move(note, place, i + 1)} aria-label="Move down">
+                          ↓
+                        </button>
+                        {place !== 'board' && (
+                          <button type="button" className="tm-link" onClick={() => move(note, 'board', 0)}>
+                            Pin
+                          </button>
+                        )}
+                        {place !== 'desk' && (
+                          <button type="button" className="tm-link" onClick={() => move(note, 'desk', 0)}>
+                            To desk
+                          </button>
+                        )}
+                        {place !== 'done' && (
+                          <button type="button" className="tm-link" onClick={() => move(note, 'done', 0)}>
+                            Put away
+                          </button>
+                        )}
+                        <button type="button" className="tm-link" onClick={() => setEditing(note.id)}>
+                          Edit
+                        </button>
+                        <button type="button" className="tm-link tm-danger" onClick={() => confirm('Delete this note?') && act(send(`studio/notes/${note.id}`, 'DELETE'), 'Note deleted.')}>
+                          Delete
+                        </button>
+                      </div>
+                    </article>
+                  ),
+                )}
+              </div>
+            )
+          })}
+        </div>
+      </section>
+    </>
+  )
 }
 
 function Login({ onIn }: { onIn: () => void }) {
@@ -371,7 +621,7 @@ function Sessions({ range }: { range: string }) {
   )
 }
 
-const HELP = 'overview · live · attention · sessions · range 24h|7d|30d|all · export · refresh · logout'
+const HELP = 'overview · live · attention · sessions · studio · range 24h|7d|30d|all · export · refresh · logout'
 
 export default function Terminal() {
   const [state, setState] = useState<'checking' | 'out' | 'in'>('checking')
@@ -406,7 +656,7 @@ export default function Terminal() {
   }, [state, load])
 
   const logout = async () => {
-    await fetch('/api/terminal/logout', { method: 'POST' })
+    await fetch('/api/terminal/logout', { method: 'POST', headers: { 'X-Requested-With': 'terminal' } })
     setState('out')
   }
 
@@ -448,6 +698,7 @@ export default function Terminal() {
         {tab === 'live' && <Live active={active} feed={feed} />}
         {tab === 'attention' && data && <Attention d={data} />}
         {tab === 'sessions' && <Sessions range={range} />}
+        {tab === 'studio' && <Studio />}
       </main>
       <form className="tm-cmd" onSubmit={run}>
         {reply && <p>{reply}</p>}
