@@ -108,6 +108,23 @@ export function AppIcon({ app }: { app: AppId }) {
           <circle cx="46" cy="18" r="2.4" fill="#28C840" />
         </Squircle>
       )
+    case 'forecast':
+      return (
+        <Squircle id="fc" from="#5B85E8" to="#1F3D9C">
+          <path d="M14 44l9-11 8 6 9-15 10 9" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M40 24l10 9" fill="none" stroke="#fff" strokeOpacity=".45" strokeWidth="3" strokeLinecap="round" strokeDasharray="1 5" />
+          <circle cx="40" cy="24" r="3.4" fill="#FFE27A" />
+          <path d="M12 50h40" stroke="#fff" strokeOpacity=".35" strokeWidth="1.6" strokeLinecap="round" />
+        </Squircle>
+      )
+    case 'xray':
+      return (
+        <Squircle id="xr" from="#24D3C2" to="#0E6E7F">
+          <circle cx="29" cy="29" r="12" fill="none" stroke="#fff" strokeWidth="3.2" />
+          <path d="M38 38l11 11" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
+          <path d="M23 29h12M29 23v12" stroke="#fff" strokeOpacity=".7" strokeWidth="2" strokeLinecap="round" />
+        </Squircle>
+      )
     case 'launchpad':
       return (
         <Squircle id="la" from="#F2F4F8" to="#B9C0CC" light>

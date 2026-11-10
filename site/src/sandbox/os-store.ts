@@ -1,7 +1,7 @@
 import { createStore } from '../lib/util'
 import { local, track } from '../lib/analytics'
 
-export type AppId = 'finder' | 'preview' | 'text' | 'image' | 'depth' | 'sleep' | 'split' | 'terminal' | 'camera' | 'launchpad'
+export type AppId = 'finder' | 'preview' | 'text' | 'image' | 'depth' | 'sleep' | 'split' | 'terminal' | 'camera' | 'launchpad' | 'xray' | 'forecast'
 export type Node = { id: string; name: string; kind: 'folder' | 'pdf' | 'txt' | 'img'; children?: string[]; content?: string; src?: string }
 export type Win = { wid: string; app: AppId; title: string; x: number; y: number; w: number; h: number; z: number; min: boolean; max: boolean; arg?: string }
 export type Icon = { id: string; x: number; y: number }
@@ -17,6 +17,8 @@ export const APPS: Record<AppId, { title: string; w: number; h: number }> = {
   terminal: { title: 'Terminal', w: 560, h: 360 },
   camera: { title: 'Camera', w: 560, h: 470 },
   launchpad: { title: 'More apps', w: 640, h: 440 },
+  xray: { title: 'Site X-ray', w: 860, h: 560 },
+  forecast: { title: 'Forecast Lab', w: 880, h: 560 },
 }
 
 const FS: Record<string, Node> = {
@@ -29,7 +31,7 @@ const FS: Record<string, Node> = {
     name: 'Read me.txt',
     kind: 'txt',
     content:
-      'This is a real, running test machine.\n\nDrag icons around. Drop a file onto a folder to move it. Click a selected name to rename it. Right-click the desktop for a new folder.\n\nMove your cursor into the top-right corner for Control Center. The fly is your cursor in here.\n\nEverything resets when you reload. Nothing you do here leaves your browser, except the visit log described in the footer.',
+      'Two tools live here.\n\nForecast Lab: paste any series of numbers, get a fitted model, a forecast with bands, anomalies and a drift check. Runs in your browser.\n\nSite X-ray: paste a web address, get what the page says, how it is built and how it is served.\n\nThe rest is a desktop: drag, rename, right-click. The fly is your cursor in here. Everything resets on reload.',
   },
   'p-ews': {
     id: 'p-ews',

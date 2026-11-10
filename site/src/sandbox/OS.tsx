@@ -4,10 +4,12 @@ import { AppIcon, NodeIcon } from './icons'
 import { Finder, ImageView, PdfPreview, TextView } from './apps/Files'
 import Camera from './apps/Camera'
 import { Depth, Launchpad, Sleep, Split, Terminal } from './apps/Tools'
+import { Xray } from './apps/Xray'
+import { Forecast } from './apps/Forecast'
 import { bus } from '../lib/util'
 import { track } from '../lib/analytics'
 
-const DOCK: AppId[] = ['finder', 'preview', 'depth', 'sleep', 'split', 'camera', 'terminal', 'launchpad']
+const DOCK: AppId[] = ['finder', 'forecast', 'xray', 'terminal', 'camera', 'launchpad']
 
 function AppBody({ w }: { w: Win }) {
   switch (w.app) {
@@ -31,6 +33,10 @@ function AppBody({ w }: { w: Win }) {
       return <Camera />
     case 'launchpad':
       return <Launchpad />
+    case 'xray':
+      return <Xray />
+    case 'forecast':
+      return <Forecast />
   }
 }
 
@@ -285,12 +291,12 @@ export default function OS({ live }: { live: boolean }) {
   useEffect(() => {
     if (!live || booted.current) return
     booted.current = true
-    // rendering the PDF blocks the main thread briefly, so wait until scrolling pauses and the browser is idle
+    // the first window opens once scrolling pauses and the browser is idle, so the lid animation stays smooth
     let t = 0
     const boot = () => {
       removeEventListener('scroll', later)
-      openApp('preview', 'resume', 'Haroon Ajmal – Resume.pdf')
-      notify('Welcome. This machine is live: drag, rename, open anything.', 'HaroonOS')
+      openApp('forecast')
+      notify('Forecast Lab is fitting a model. Paste your own numbers when you like.', 'HaroonOS')
     }
     const later = () => {
       clearTimeout(t)
