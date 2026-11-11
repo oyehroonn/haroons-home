@@ -30,7 +30,7 @@ const hashPw = promisify(scrypt)
 
 if (process.argv.includes('--hash-password')) {
   const rl = createInterface({ input: process.stdin, output: process.stderr })
-  const pw = await rl.question('Password: ')
+  const pw = (await rl.question('Password: ')).trim()
   rl.close()
   if (pw.length < 12) {
     console.error('Use at least 12 characters.')
