@@ -35,10 +35,10 @@ export default function Sandbox() {
   const lid = 90 - 90 * e
   const tilt = 24 * (1 - e)
   return (
-    <section id="sandbox" ref={sec} className={'sandbox bleed' + (open ? ' is-open' : '')} aria-labelledby="sb-h">
+    <section tabIndex={-1} id="sandbox" ref={sec} className={'sandbox bleed' + (open ? ' is-open' : '')} aria-labelledby="sb-h">
       <div className="sb-sticky">
         <div className="sb-copy" style={{ opacity: open ? 0.9 : 1 - e * 0.15 }}>
-          <span className="eyebrow">Live</span>
+          <span className="eyebrow">04 / Built to be used</span>
           <h2 id="sb-h">Two tools I built. Try them.</h2>
           <p className="sb-sub">{open ? 'Forecast Lab and Site X-ray are in the dock.' : 'Scroll to open the lid.'}</p>
         </div>
