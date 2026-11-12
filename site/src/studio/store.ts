@@ -75,11 +75,12 @@ const widthFor = (kind: string) => (kind === 'note' ? 10 : kind === 'index' ? 13
 /** Puts the next queued note on a free spot of the desk. */
 export function spawn() {
   studio.set(s => {
-    if (!s.queue.length) return s
+    // Deal each note once; an exhausted queue leaves the remaining desk slots empty.
+    if (s.dealt >= s.queue.length) return s
     const used = new Set(s.table.map(t => t.slot))
     const slot = [0, 1, 2, 3].find(i => !used.has(i))
     if (slot === undefined) return s
-    const note = s.queue[s.dealt % s.queue.length]
+    const note = s.queue[s.dealt]
     const dealt = { id: 't' + s.dealt + '-' + note.id, slot, rot: (Math.random() - 0.5) * 14, note }
     return { ...s, dealt: s.dealt + 1, table: [...s.table, dealt] }
   })
@@ -141,15 +142,13 @@ export async function loadStudio() {
     studio.set(s => {
       const next = { ...s }
       if (view.board.length) next.board = [...DRAWINGS, ...placeServerNotes(view.board)]
-      if (view.desk.length) {
-        next.queue = view.desk.map(n => ({ id: n.id, type: n.kind, w: widthFor(n.kind), title: n.title, lines: n.lines, color: n.color || undefined, scrawl: n.scrawl || undefined }))
-        next.table = []
-        next.dealt = 0
-      }
+      next.queue = view.desk.map(n => ({ id: n.id, type: n.kind, w: widthFor(n.kind), title: n.title, lines: n.lines, color: n.color || undefined, scrawl: n.scrawl || undefined }))
+      next.table = []
+      next.dealt = 0
       if (view.photos.length) next.photos = [...view.photos, ...PHOTOS]
       return next
     })
-    if (view.desk.length) for (let i = 0; i < 3; i++) spawn()
+    for (let i = 0; i < 3; i++) spawn()
   } catch {
     // offline or dev server without the backend: defaults it is
   }

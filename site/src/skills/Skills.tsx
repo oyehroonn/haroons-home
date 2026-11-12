@@ -169,12 +169,13 @@ export default function Skills() {
     }
   }, [])
   return (
-    <section id="skills" aria-labelledby="skills-h">
+    <section tabIndex={-1} id="skills" aria-labelledby="skills-h">
       <div className="sec-head" data-reveal>
-        <span className="eyebrow">Skills</span>
+        <span className="eyebrow">02 / The toolkit</span>
         <h2 className="title" id="skills-h">
           The player card.
         </h2>
+          <p className="section-note">A mix of data science, engineering, and curiosity.</p>
       </div>
       <div className="skills">
         <div className="fut-wrap" onPointerMove={move} onPointerLeave={leave}>
