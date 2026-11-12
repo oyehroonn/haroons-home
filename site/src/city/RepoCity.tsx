@@ -230,7 +230,7 @@ export default function RepoCity() {
   const sel = st.sel ? byId.get(st.sel) : null
   const hov = st.hover && st.hover !== st.sel ? byId.get(st.hover) : null
   return (
-    <section id="city" ref={sec} className={'rc bleed' + (open ? ' is-open' : '')} aria-labelledby="rc-h">
+    <section tabIndex={-1} id="city" ref={sec} className={'rc bleed' + (open ? ' is-open' : '')} aria-labelledby="rc-h">
       <div className="rc-sticky">
         <div className="rc-canvas">
           {mount && (
@@ -241,7 +241,7 @@ export default function RepoCity() {
         </div>
 
         <div className="rc-copy" style={{ opacity: open ? 0 : Math.max(0, 1 - p * 2.2), transform: `translateY(${-p * 40}px)` }}>
-          <span className="eyebrow">Repo city</span>
+          <span className="eyebrow">03 / Work, in public</span>
           <h2 id="rc-h">Every repo, built to scale.</h2>
           <p>A year of commits is the ground plan. Scroll and the buildings go up.</p>
         </div>
