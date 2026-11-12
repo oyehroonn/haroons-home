@@ -136,13 +136,14 @@ export default function Wallet() {
   }
 
   return (
-    <section id="journey" ref={sec} className="journey" aria-labelledby="journey-h">
+    <section tabIndex={-1} id="journey" ref={sec} className="journey" aria-labelledby="journey-h">
       <div className="journey-sticky">
         <div className="sec-head" data-reveal>
-          <span className="eyebrow">2018 → now</span>
+          <span className="eyebrow">01 / The journey</span>
           <h2 className="title" id="journey-h">
             The wallet.
           </h2>
+          <p className="section-note">Places, people, and the work that shaped me.</p>
         </div>
         <div className="journey-grid">
           <div className="detail">

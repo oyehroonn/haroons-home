@@ -45,9 +45,9 @@ export default function TapOut() {
   }
 
   return (
-    <section id="contact" aria-labelledby="c-h">
+    <section tabIndex={-1} id="contact" aria-labelledby="c-h">
       <div className="sec-head" data-reveal>
-        <span className="eyebrow">Badge out</span>
+        <span className="eyebrow">06 / Before you go</span>
         <h2 className="title" id="c-h">
           {pass ? `Tap out, ${pass.name.split(' ')[0]}.` : 'Tap out.'}
         </h2>

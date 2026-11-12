@@ -243,10 +243,10 @@ export default function Studio() {
   }, [board])
 
   return (
-    <section id="studio" className="studio bleed" aria-labelledby="studio-h">
+    <section tabIndex={-1} id="studio" className="studio bleed" aria-labelledby="studio-h">
       <div className="studio-head">
         <div className="sec-head" data-reveal>
-          <span className="eyebrow">Live</span>
+          <span className="eyebrow">05 / In the studio</span>
           <h2 className="title" id="studio-h">
             The work <span className="ty" data-ok="board" data-bad="baord">board</span>.
           </h2>
