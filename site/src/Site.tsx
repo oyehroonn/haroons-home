@@ -7,30 +7,13 @@ import RepoCity from './city/RepoCity'
 import Studio from './studio/Studio'
 import TapOut from './visit/TapOut'
 import FlyLayer from './fly/FlyLayer'
-import { optOutStore, watchSections } from './lib/analytics'
+import Navigation from './shell/Navigation'
+import Footer from './shell/Footer'
+import './shell/shell.css'
+import { watchSections } from './lib/analytics'
 import { watchReveals, attachMagnets, parallaxHaze } from './lib/reveal'
 
-function Nav() {
-  return (
-    <nav className="nav" aria-label="Sections">
-      <div className="nav-in">
-        <a className="mark" href="#top">
-          <span className="bars" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-          HAROON AJMAL
-        </a>
-        <a className="l" href="#studio">Studio</a>
-        <a className="l" href="#contact" data-cta="Nav · contact">Contact</a>
-      </div>
-    </nav>
-  )
-}
-
 export default function Site() {
-  const opted = optOutStore.use(s => s)
   useEffect(() => {
     watchSections()
     const t = setTimeout(watchSections, 1500)
@@ -51,8 +34,8 @@ export default function Site() {
         <i />
         <i />
       </div>
-      <Nav />
-      <main className="wrap">
+      <Navigation />
+      <main className="wrap" id="main-content" tabIndex={-1}>
         <Hero />
         <Wallet />
         <Skills />
@@ -60,18 +43,9 @@ export default function Site() {
         <Sandbox />
         <Studio />
         <TapOut />
-        <footer className="foot">
-          <span>
-            Haroon Ajmal · Lahore → Madison → Copenhagen. <a href="/static/">Text version</a>
-          </span>
-          <span>
-            Visits are logged, anonymously.{' '}
-            <button type="button" onClick={() => optOutStore.set(v => !v)}>
-              {opted ? 'Logging is off. Turn it on' : 'Turn it off'}
-            </button>
-          </span>
-        </footer>
+
       </main>
+      <Footer />
       <FlyLayer />
     </>
   )
