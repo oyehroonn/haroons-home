@@ -177,24 +177,25 @@ export default function Hero() {
   }, [pass])
 
   return (
-    <section id="top" className="hero card">
+    <section id="top" className="hero card" tabIndex={-1} aria-labelledby="hero-heading">
       <div className="hero-l">
         <Dots />
         <div className="hero-copy">
-          <h1>
-            <span className="rise" style={{ ['--i' as string]: 0 }}>Built in Lahore.</span>{' '}
+          <div className="hero-intro"><span className="hero-avatar"><img src="/img/headshot-card.jpg" width="30" height="30" alt="" /></span><span>Haroon Ajmal <span className="hero-intro-role">/ Data analyst & builder</span></span></div>
+          <h1 id="hero-heading">
+            <span className="rise" style={{ ['--i' as string]: 0 }}>Built in <strong>Lahore.</strong></span>{' '}
             <br />
-            <span className="rise" style={{ ['--i' as string]: 1 }}>Trained in Madison.</span>{' '}
+            <span className="rise" style={{ ['--i' as string]: 1 }}>Trained in <strong>Madison.</strong></span>{' '}
             <br />
-            <em className="rise" style={{ ['--i' as string]: 2 }}>Deployed in Copenhagen.</em>
+            <em className="rise" style={{ ['--i' as string]: 2 }}>Deployed in <strong>Copenhagen.</strong></em>
           </h1>
           <p className="hero-bio">{BIO}</p>
           <div className="ctas">
             <a href="#sandbox" className="btn primary" data-cta="Hero · sandbox">
-              Open the sandbox
+              Open the sandbox <span aria-hidden="true">↗</span>
             </a>
             <a href="#contact" className="btn" data-cta="Hero · contact">
-              Get in touch
+              Get in touch <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -236,9 +237,11 @@ export default function Hero() {
         </div>
       </div>
       <div className="hero-r" ref={badgeBox} data-track="3D badge">
+        <div className="hero-badge-label"><span>Currently at UNOPS</span><span className="hero-badge-dot" aria-hidden="true" /></div>
         <Suspense fallback={<div className="badge-loading">Loading badge…</div>}>
           <Badge3D cards={cards} active={badgeOn} />
         </Suspense>
+        <div className="hero-badge-bottom"><span>Based in Copenhagen</span><a href="#journey">Explore the journey <span aria-hidden="true">↓</span></a></div>
       </div>
     </section>
   )
