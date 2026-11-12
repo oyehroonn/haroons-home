@@ -59,3 +59,8 @@
   .career{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:560px){.traits{grid-template-columns:minmax(0,1fr)}.fut{transform:scale(.92)}}
+
+@media (max-width:380px){
+  .fut-wrap{height:430px;overflow:clip}
+  .fut{position:absolute;left:50%;margin-left:-170px;transform:scale(.8);transform-origin:top center}
+}
