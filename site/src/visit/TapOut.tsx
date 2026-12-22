@@ -47,13 +47,13 @@ export default function TapOut() {
   return (
     <section tabIndex={-1} id="contact" aria-labelledby="c-h">
       <div className="sec-head" data-reveal>
-        <span className="eyebrow">06 / Before you go</span>
+        <span className="eyebrow">07 / Before you go</span>
         <h2 className="title" id="c-h">
           {pass ? `Tap out, ${pass.name.split(' ')[0]}.` : 'Tap out.'}
         </h2>
       </div>
       <div className="contact" data-reveal>
-        <div className={'card reader ' + state} data-solid>
+        <div className={'card reader ' + state}>
           <div className="rd">
             <div className={'mini' + (pass ? ' guest' : '')} />
             <div className="led" />

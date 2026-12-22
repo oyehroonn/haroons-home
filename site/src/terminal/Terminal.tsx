@@ -27,8 +27,9 @@ type Summary = {
 type Session = Record<string, any>
 type Feed = { session: string; at: number; type: string; label: string | null; section: string | null; flag: string | null }
 
-const TABS = ['overview', 'live', 'attention', 'sessions', 'studio'] as const
+const TABS = ['overview', 'live', 'attention', 'sessions', 'studio', 'endorsements'] as const
 type Tab = (typeof TABS)[number]
+const currentTab = () => TABS.find(tab => '#' + tab === location.hash) || 'overview'
 const RANGES = ['24h', '7d', '30d', 'all']
 
 const dur = (ms: number) => {
@@ -44,6 +45,7 @@ const place = (s: Session) => s.country || String(s.tz || '').split('/').pop()?.
 async function get(path: string) {
   const r = await fetch('/api/terminal/' + path)
   if (r.status === 401) throw new Error('auth')
+  if (!r.ok) throw new Error('Could not load this view.')
   return r.json()
 }
 
@@ -65,7 +67,7 @@ const KINDS: [Note['kind'], string][] = [
 const COLOURS = ['#FFE88A', '#FFB7C9', '#B9F0D2', '#BFE0FF']
 const PLACES: [Note['place'], string][] = [
   ['board', 'On the board'],
-  ['desk', 'On the desk, for the fly'],
+  ['desk', 'On the desk'],
   ['done', 'Put away'],
 ]
 
@@ -196,7 +198,7 @@ function Studio() {
       <section className="tm-card tm-wide">
         <div className="tm-head">
           <h3>Photos on the line</h3>
-          <span className="tm-hint">Shown left to right on the site, before the clips.</span>
+          <span className="tm-hint">Shown left to right on the site, after the clips.</span>
         </div>
         <div className="tm-photos">
           {photos.map((p, i) => (
@@ -235,7 +237,7 @@ function Studio() {
             </button>
           )}
         </div>
-        <p className="tm-hint">The board shows what is pinned. The desk is the queue: the fly reads the top note, carries it up and pins it. Put away keeps a note without showing it.</p>
+        <p className="tm-hint">Pin a note to the board or leave it on the desk below. Put away keeps it private.</p>
         {editing === 'new' && <NoteForm onSave={draft => act(send('studio/notes', 'POST', draft), 'Note added.').then(() => setEditing(null))} onCancel={() => setEditing(null)} />}
         <div className="tm-columns">
           {PLACES.map(([place, label]) => {
@@ -293,6 +295,86 @@ function Studio() {
           })}
         </div>
       </section>
+    </>
+  )
+}
+
+type Endorsement = { id: string; name: string; position: string; message: string; created: number; approved: number | null }
+
+function Endorsements({ pending, onCount }: { pending: number; onCount: (n: number) => void }) {
+  const [notes, setNotes] = useState<Endorsement[] | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [status, setStatus] = useState('')
+  const [refresh, setRefresh] = useState(0)
+
+  useEffect(() => {
+    if (!status) return
+    const timer = setTimeout(() => setStatus(''), 4000)
+    return () => clearTimeout(timer)
+  }, [status])
+
+  useEffect(() => {
+    let active = true
+    get('studio/endorsements').then(rows => {
+      if (active) {
+        setNotes(rows)
+        setError('')
+      }
+    }).catch(() => {
+      if (active) setError('Could not load endorsements. Try refreshing or signing in again.')
+    })
+    return () => { active = false }
+  }, [pending, refresh])
+
+  const review = async (note: Endorsement, publish: boolean) => {
+    if (!publish && !confirm(note.approved ? 'Remove this public endorsement permanently?' : 'Decline and delete this request?')) return
+    setBusy(true)
+    setStatus('')
+    setError('')
+    try {
+      const path = 'studio/endorsements/' + note.id
+      await send(publish ? path + '/approve' : path, publish ? 'POST' : 'DELETE')
+      setStatus(publish ? 'Endorsement published.' : note.approved ? 'Endorsement removed.' : 'Request declined.')
+      if (!note.approved) onCount(Math.max(0, pending - 1))
+      setRefresh(n => n + 1)
+    } catch (err) {
+      setError((err as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <>
+      <div className="tm-head">
+        <p className="tm-mute">Only approved notes appear publicly. Names and positions are supplied by visitors.</p>
+        <button type="button" className="tm-link" onClick={() => setRefresh(n => n + 1)}>Refresh</button>
+      </div>
+      {error && <p className="tm-err" role="alert">{error}</p>}
+      {status && <p className="tm-toast" role="status">{status}</p>}
+      {!notes && !error && <p>Loading requests…</p>}
+      {notes && [false, true].map(published => {
+        const group = notes.filter(note => !!note.approved === published)
+        return (
+          <section key={String(published)} className="tm-card">
+            <h3>{published ? 'Published' : 'Awaiting approval'} · {group.length}</h3>
+            {!group.length && <p className="tm-empty">{published ? 'No published notes yet.' : 'No pending requests.'}</p>}
+            {group.map(note => (
+              <article key={note.id} className="tm-endorsement">
+                <b dir="auto">{note.name}</b>
+                <p className="tm-mute" dir="auto">{note.position}</p>
+                <p dir="auto">{note.message}</p>
+                <div className="tm-row-btns">
+                  <small className="tm-mute">{published ? 'Published' : 'Received'} {stamp(note.approved ?? note.created)}</small>
+                  {!published && <button className="tm-btn" disabled={busy} onClick={() => review(note, true)}>Approve</button>}
+                  <button className="tm-link tm-danger" disabled={busy} onClick={() => review(note, false)}>{published ? 'Remove' : 'Decline'}</button>
+                </div>
+              </article>
+            ))}
+          </section>
+        )
+      })}
     </>
   )
 }
@@ -621,11 +703,12 @@ function Sessions({ range }: { range: string }) {
   )
 }
 
-const HELP = 'overview · live · attention · sessions · studio · range 24h|7d|30d|all · export · refresh · logout'
+const HELP = TABS.join(' · ') + ' · range 24h|7d|30d|all · export · refresh · logout'
 
 export default function Terminal() {
   const [state, setState] = useState<'checking' | 'out' | 'in'>('checking')
-  const [tab, setTab] = useState<Tab>('overview')
+  const [tab, setTab] = useState<Tab>(currentTab)
+  const [pending, setPending] = useState(0)
   const [range, setRange] = useState('7d')
   const [data, setData] = useState<Summary | null>(null)
   const [active, setActive] = useState<Session[]>([])
@@ -639,6 +722,11 @@ export default function Terminal() {
       .catch(() => setState('out'))
   }, [range])
   useEffect(load, [load])
+  useEffect(() => {
+    const change = () => setTab(currentTab())
+    addEventListener('hashchange', change)
+    return () => removeEventListener('hashchange', change)
+  }, [])
 
   useEffect(() => {
     if (state !== 'in') return
@@ -646,6 +734,7 @@ export default function Terminal() {
     es.onmessage = m => {
       const d = JSON.parse(m.data)
       setActive(d.active)
+      setPending(d.pending)
       if (d.events.length) setFeed(f => [...d.events.reverse(), ...f].slice(0, 300))
     }
     const t = setInterval(load, 30000)
@@ -666,7 +755,7 @@ export default function Terminal() {
     cmd.current!.value = ''
     setReply('')
     if (!c) return
-    if ((TABS as readonly string[]).includes(c)) setTab(c as Tab)
+    if ((TABS as readonly string[]).includes(c)) location.hash = c
     else if (c === 'range' && RANGES.includes(arg)) setRange(arg)
     else if (c === 'refresh') load()
     else if (c === 'export') location.href = '/api/terminal/export?range=' + range
@@ -682,16 +771,17 @@ export default function Terminal() {
         <b>haroon@home</b>
         <nav aria-label="Views">
           {TABS.map(t => (
-            <button type="button" key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
+            <button type="button" key={t} aria-pressed={tab === t} onClick={() => { location.hash = t }}>
               {t === 'live' && active.length > 0 ? `live ${active.length}` : t}
+              {t === 'endorsements' && pending > 0 && <span className="tm-count">{pending}</span>}
             </button>
           ))}
         </nav>
-        <div className="tm-seg" role="group" aria-label="Range">
+        {tab !== 'studio' && tab !== 'endorsements' && <div className="tm-seg" role="group" aria-label="Range">
           {RANGES.map(r => (
             <button type="button" key={r} aria-pressed={range === r} onClick={() => setRange(r)}>{r}</button>
           ))}
-        </div>
+        </div>}
       </header>
       <main className="tm-main">
         {tab === 'overview' && data && <Overview d={data} />}
@@ -699,6 +789,7 @@ export default function Terminal() {
         {tab === 'attention' && data && <Attention d={data} />}
         {tab === 'sessions' && <Sessions range={range} />}
         {tab === 'studio' && <Studio />}
+        {tab === 'endorsements' && <Endorsements pending={pending} onCount={setPending} />}
       </main>
       <form className="tm-cmd" onSubmit={run}>
         {reply && <p>{reply}</p>}

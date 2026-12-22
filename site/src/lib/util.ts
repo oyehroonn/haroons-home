@@ -1,15 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
 export const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
-export const rnd = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)]
 export const reduceMotion = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
-export const hhmm = (d = new Date()) => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0')
-
-export function inView(el: Element | null | undefined, pad = 10) {
-  if (!el || !el.isConnected) return false
-  const r = el.getBoundingClientRect()
-  return r.width > 0 && r.bottom > pad && r.top < innerHeight - pad && r.right > pad && r.left < innerWidth - pad
-}
 
 export function tok(name: string) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
@@ -25,7 +17,7 @@ export function loadImg(src: string) {
   })
 }
 
-/** Minimal external store usable from React and from plain modules (the fly). */
+/** Minimal external store usable from React and from plain modules. */
 export function createStore<T>(init: T) {
   let state = init
   const subs = new Set<() => void>()

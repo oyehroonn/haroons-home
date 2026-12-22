@@ -200,7 +200,7 @@ export default function Hero() {
           </div>
         </div>
         <div className="kpis" id="kpis">
-          <div className="kpi" data-solid data-reveal style={{ ['--d' as string]: '.1s' }}>
+          <div className="kpi" data-reveal style={{ ['--d' as string]: '.1s' }}>
             <div className="v">
               <Counter to={12} />
               <svg width="54" height="22" viewBox="0 0 54 22" aria-hidden="true">
@@ -221,14 +221,14 @@ export default function Hero() {
             </div>
             <div className="l">Projects completed</div>
           </div>
-          <div className="kpi" data-solid data-reveal style={{ ['--d' as string]: '.2s' }}>
+          <div className="kpi" data-reveal style={{ ['--d' as string]: '.2s' }}>
             <div className="v">
               <Counter to={8} suffix="+" />
-              <span className="chip green" data-fly-chip>shipped</span>
+              <span className="chip green">shipped</span>
             </div>
             <div className="l">AI products at TechRealm</div>
           </div>
-          <div className="kpi" data-solid data-reveal style={{ ['--d' as string]: '.3s' }}>
+          <div className="kpi" data-reveal style={{ ['--d' as string]: '.3s' }}>
             <div className="v">
               <Counter to={180} suffix="+" />
             </div>

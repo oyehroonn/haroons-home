@@ -1,5 +1,5 @@
 /**
- * Content for the work board: the notes the fly pins, and the photos in the gallery.
+ * Work board, gallery photos and moderated endorsements.
  * Edited from /terminal, read by the public site. Lives in the same SQLite file as the visit log.
  */
 import { mkdirSync, writeFileSync, unlinkSync } from 'node:fs'
@@ -43,6 +43,11 @@ export function openStudio(dbFile, uploadDir) {
     CREATE TABLE IF NOT EXISTS studio_photos(
       id TEXT PRIMARY KEY, file TEXT NOT NULL, caption TEXT, pos INTEGER NOT NULL, created INTEGER NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS endorsements(
+      id TEXT PRIMARY KEY, name TEXT NOT NULL, position TEXT NOT NULL, message TEXT NOT NULL,
+      created INTEGER NOT NULL, approved INTEGER, author_hash TEXT
+    );
+    CREATE INDEX IF NOT EXISTS endorsements_approved ON endorsements(approved);
   `)
 
   const selectNotes = db.prepare(`SELECT * FROM studio_notes ORDER BY place, pos, created`)
@@ -61,6 +66,21 @@ export function openStudio(dbFile, uploadDir) {
   const positionPhoto = db.prepare(`UPDATE studio_photos SET pos=? WHERE id=?`)
   const deletePhoto = db.prepare(`DELETE FROM studio_photos WHERE id=?`)
   const nextPhotoPos = db.prepare(`SELECT COALESCE(MAX(pos),-1)+1 AS pos FROM studio_photos`)
+
+  // Only the author can preview a pending note. Drop that association on publication.
+  const visibleEndorsements = db.prepare(`
+    SELECT id, name, position, message, approved IS NULL AS pending
+    FROM endorsements WHERE approved IS NOT NULL OR author_hash=?
+    ORDER BY pending DESC, approved DESC, created DESC`)
+  const reviewEndorsements = db.prepare(`
+    SELECT id, name, position, message, created, approved FROM endorsements
+    ORDER BY approved IS NULL DESC, created DESC`)
+  const countPending = db.prepare('SELECT count(*) AS n FROM endorsements WHERE approved IS NULL')
+  const insertEndorsement = db.prepare(`
+    INSERT INTO endorsements (id,name,position,message,created,author_hash)
+    VALUES (?,?,?,?,?,?)`)
+  const approve = db.prepare('UPDATE endorsements SET approved=?, author_hash=NULL WHERE id=? AND approved IS NULL')
+  const remove = db.prepare('DELETE FROM endorsements WHERE id=?')
 
   function noteFromRow(row) {
     return {
@@ -103,6 +123,29 @@ export function openStudio(dbFile, uploadDir) {
   }
 
   return {
+    visibleEndorsements(authorHash) {
+      return visibleEndorsements.all(authorHash).map(row => ({ ...row, pending: !!row.pending }))
+    },
+
+    submitEndorsement(input, authorHash) {
+      const field = key => typeof input?.[key] === 'string' ? cleanText(input[key], 1201) : ''
+      const name = field('name').replace(/\s+/g, ' ')
+      const position = field('position').replace(/\s+/g, ' ')
+      const message = field('message')
+      if (!name || !position || !message) return { error: 'Please include your name, position and a note.' }
+      if (name.length > 80 || position.length > 120 || message.length > 1200) {
+        return { error: 'Use up to 80 characters for your name, 120 for your position and 1,200 for your note.' }
+      }
+      const id = newId()
+      insertEndorsement.run(id, name, position, message, Date.now(), authorHash)
+      return { id, name, position, message, pending: true }
+    },
+
+    pendingCount: () => countPending.get().n,
+    allEndorsements: () => reviewEndorsements.all(),
+    approveEndorsement: id => approve.run(Date.now(), id).changes === 1,
+    removeEndorsement: id => remove.run(id).changes === 1,
+
     /** What the public site reads: pinned notes, the desk queue and the gallery. */
     publicView() {
       const notes = selectNotes.all().map(noteFromRow)

@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "start:local": "HOST=127.0.0.1 COOKIE_SECURE=0 TRUST_PROXY=0 node --env-file-if-exists=.env server/index.mjs",
+    "test": "node --test",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",

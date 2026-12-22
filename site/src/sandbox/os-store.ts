@@ -31,7 +31,7 @@ const FS: Record<string, Node> = {
     name: 'Read me.txt',
     kind: 'txt',
     content:
-      'Two tools live here.\n\nForecast Lab: paste any series of numbers, get a fitted model, a forecast with bands, anomalies and a drift check. Runs in your browser.\n\nSite X-ray: paste a web address, get what the page says, how it is built and how it is served.\n\nThe rest is a desktop: drag, rename, right-click. The fly is your cursor in here. Everything resets on reload.',
+      'Two tools live here.\n\nForecast Lab: paste any series of numbers, get a fitted model, a forecast with bands, anomalies and a drift check. Runs in your browser.\n\nSite X-ray: paste a web address, get what the page says, how it is built and how it is served.\n\nThe rest is a desktop: drag, rename, right-click. Everything resets on reload.',
   },
   'p-ews': {
     id: 'p-ews',

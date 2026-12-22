@@ -6,7 +6,7 @@ import Sandbox from './sandbox/Sandbox'
 import RepoCity from './city/RepoCity'
 import Studio from './studio/Studio'
 import TapOut from './visit/TapOut'
-import FlyLayer from './fly/FlyLayer'
+import Endorsements from './studio/Endorsements'
 import Navigation from './shell/Navigation'
 import Footer from './shell/Footer'
 import './shell/shell.css'
@@ -42,11 +42,10 @@ export default function Site() {
         <RepoCity />
         <Sandbox />
         <Studio />
+        <Endorsements />
         <TapOut />
-
       </main>
       <Footer />
-      <FlyLayer />
     </>
   )
 }

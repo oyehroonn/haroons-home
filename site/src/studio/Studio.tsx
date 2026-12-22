@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Gallery from './Gallery'
 import { seeded } from '../lib/util'
-import { loadStudio, studio, tableX, type Item } from './store'
+import { loadStudio, studio, type Item } from './store'
 import './studio.css'
 
 /** Torn-paper outline: a polygon with small random bites along every edge. */
@@ -183,17 +183,16 @@ function BoardItem({ it }: { it: Item }) {
     }
   })()
   return (
-    <div className={'b-item' + (it.fresh ? ' fresh' : '')} style={style} data-board-item={it.id}>
+    <div className="b-item" style={style} data-board-item={it.id}>
       <Pin kind={it.pin} />
       {inner}
-      {it.fresh && <span className="new-stamp">{it.when}</span>}
     </div>
   )
 }
 
 export default function Studio() {
   const board = studio.use(s => s.board)
-  const table = studio.use(s => s.table)
+  const desk = studio.use(s => s.desk)
   const boardRef = useRef<HTMLDivElement>(null)
   const [lines, setLines] = useState<string>('')
 
@@ -222,8 +221,6 @@ export default function Studio() {
         ['med', 'price'],
         ['med', 'cph'],
       ]
-      const fresh = board.filter(b => b.fresh).map(b => b.id)
-      for (let i = 1; i < fresh.length; i++) pairs.push([fresh[i - 1], fresh[i]])
       let d = ''
       for (const [a, b] of pairs) {
         const p = pin(a),
@@ -248,7 +245,7 @@ export default function Studio() {
         <div className="sec-head" data-reveal>
           <span className="eyebrow">05 / In the studio</span>
           <h2 className="title" id="studio-h">
-            The work <span className="ty" data-ok="board" data-bad="baord">board</span>.
+            The work board.
           </h2>
         </div>
       </div>
@@ -261,27 +258,23 @@ export default function Studio() {
           {board.map(it => (
             <BoardItem key={it.id} it={it} />
           ))}
-          <span className="zone-label">latest ↘</span>
+          <a className="board-invite" href="#endorsements">
+            <Pin kind="pin" />
+            Worked together?<br />Leave a note ↓
+          </a>
         </div>
       </div>
       <div className="table">
         <div className="table-top">
-          {table.map(t => {
-            const q = t.note
-            return (
-              <div key={t.id} className="t-item" style={{ left: tableX(t.slot) + '%', ['--rot' as any]: t.rot + 'deg' }} data-table-id={t.id}>
-                <div className={q.type === 'note' ? 'sticky' : q.type === 'index' ? 'index' : 'parch'} style={q.type === 'parch' ? { clipPath: torn(hash(t.id), 2.2) } : q.color ? { background: q.color } : undefined}>
+          <div className="desk-notes">
+            {desk.map(q => (
+              <div key={q.id} className="t-item" style={{ transform: 'rotate(' + (hash(q.id) % 11 - 5) + 'deg)' }}>
+                <div className={q.type === 'note' ? 'sticky' : q.type === 'index' ? 'index' : 'parch'} style={q.type === 'parch' ? { clipPath: torn(hash(q.id), 2.2) } : q.color ? { background: q.color } : undefined}>
                   <h5>{q.title}</h5>
                   {q.lines?.map((l, i) => <p key={i}>{l}</p>)}
                 </div>
               </div>
-            )
-          })}
-          <div className="jar-wrap" data-solid>
-            <div className="jar" id="jar">
-              <div className="jar-glass" />
-              <span className="jar-label">ANALYST · HANDLE WITH CARE</span>
-            </div>
+            ))}
           </div>
           <div className="mug" aria-hidden="true" />
           <div className="pens" aria-hidden="true">

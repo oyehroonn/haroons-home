@@ -12,7 +12,7 @@ import { AGENT_NOTE } from './agent.ts'
 
 declare const process: { env: Record<string, string | undefined> }
 
-export const SITE = (process.env.SITE_URL || 'https://haroonajmal.com').replace(/\/$/, '')
+export const SITE = (process.env.SITE_URL || 'https://haroon.techrealm.online').replace(/\/$/, '')
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const span = (a: string, b: string) => `${a} – ${b || 'present'}`

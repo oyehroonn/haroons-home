@@ -6,6 +6,8 @@ const loadSite = () => import('./Site')
 const Site = lazy(loadSite)
 
 const enteredAlready = () => {
+  // A shared link goes straight to the notes, even on a first visit.
+  if (location.hash === '#endorsements') return true
   try {
     return sessionStorage.getItem('hh_view') === 'tour'
   } catch {

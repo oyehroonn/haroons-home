@@ -67,7 +67,7 @@ function Contributions() {
     if (!top || d.count > top.count) top = d
   }
   return (
-    <div className="card contrib-card" data-solid>
+    <div className="card contrib-card">
       <div className="row">
         <span className="eyebrow">GitHub · last 12 months</span>
         <a className="note-ex" href="https://github.com/oyehroonn" target="_blank" rel="noreferrer">
@@ -207,7 +207,7 @@ export default function Skills() {
           </div>
         </div>
         <div className="skills-r">
-          <div className="card evidence" data-solid data-reveal>
+          <div className="card evidence" data-reveal>
             <span className="eyebrow">{hot === null ? 'Hover a stat' : STATS[hot][0]}</span>
             <p>{hot === null ? 'Self-rated. Each one says where it was earned.' : STATS[hot][2]}</p>
             <div className="bars-list">
@@ -224,13 +224,13 @@ export default function Skills() {
           </div>
           <div className="career">
             {CAREER.map(([k, v]) => (
-              <div key={k} className="card cs" data-solid data-reveal>
+              <div key={k} className="card cs" data-reveal>
                 <b>{v}</b>
                 <span>{k}</span>
               </div>
             ))}
           </div>
-          <div className="card traits" data-solid data-reveal>
+          <div className="card traits" data-reveal>
             {TRAITS.map(([k, v]) => (
               <div key={k} className="tr-row">
                 <span className="eyebrow">{k}</span>

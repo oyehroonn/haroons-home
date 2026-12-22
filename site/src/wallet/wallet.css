@@ -75,16 +75,7 @@
 .levy .jc-when{background:rgba(184,155,94,.16);color:#D9C08A}
 /* UNOPS */
 .un{--c:#2468B4;background:radial-gradient(120% 70% at 15% 0%,rgba(255,255,255,.38),transparent 55%),linear-gradient(160deg,#9CCFF7,#5FA8E8 35%,#3485D2 70%,#2468B4)}
-/* next badge, built by the fly */
-.ghost{color:var(--muted);background:transparent;border:2px dashed var(--line-2);box-shadow:none}
-.ghost .v-fill{position:absolute;inset:0;background:linear-gradient(160deg,#2A2D35,#0F1013);opacity:0;transition:opacity .8s;z-index:0}
-.ghost .v-gold{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(232,196,110,.5) 45%,transparent 60%);opacity:0;transition:opacity .8s;z-index:1}
-.ghost .on{opacity:1}
-.ghost .v-fill.on~.jc-top,.ghost .v-fill.on~.jc-mid{color:#E8C46E}
-.ghost .jc-mark{opacity:.25;transition:opacity .8s}.ghost .jc-mark.on{opacity:1}
-.ghost .ghosted{opacity:.4}
-.v-bar{position:relative;z-index:2;height:4px;border-radius:2px;background:rgba(127,127,127,.25);margin-top:10px;overflow:hidden}
-.v-bar i{display:block;height:100%;background:#E8C46E;transition:width .8s}
+.jc-face.vpo{color:#E8C46E;background:linear-gradient(115deg,transparent 30%,rgba(232,196,110,.12) 45%,transparent 60%),linear-gradient(160deg,#2A2D35,#0F1013)}
 
 /* ---- backs ---- */
 .jc-back{position:absolute;inset:0;transform:rotateY(180deg);padding:20px 22px;background:#F7F8FA;color:#1B2230;overflow:auto;border-top:6px solid var(--c,#2468B4);box-shadow:0 24px 40px -22px rgba(10,20,40,.5);text-align:left}

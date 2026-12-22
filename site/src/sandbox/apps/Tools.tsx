@@ -436,18 +436,17 @@ export function Terminal() {
     if (!v) return
     const [cmd, ...rest] = v.split(' ')
     const arg = rest.join(' ')
-    if (v === 'help') pr('whoami · ls · cat <file> · open <forecast|xray|depth|sleep|split|camera|files|resume> · fly · sudo hire haroon · clear')
+    if (v === 'help') pr('whoami · ls · cat <file> · open <forecast|xray|depth|sleep|split|camera|files|resume> · sudo hire haroon · clear')
     else if (v === 'whoami') await ascii()
     else if (v === 'ls') pr('Projects/  Photos/  Haroon Ajmal – Resume.pdf  Read me.txt')
-    else if (cmd === 'cat') pr(arg.includes('read') ? 'Drag icons around. Top-right corner for Control Center. The fly is your cursor.' : 'cat: try “cat readme”')
+    else if (cmd === 'cat') pr(arg.includes('read') ? 'Drag icons around. Top-right corner for Control Center.' : 'cat: try “cat readme”')
     else if (cmd === 'open') {
       const map: Record<string, () => void> = { forecast: () => openApp('forecast'), xray: () => openApp('xray'), depth: () => openApp('depth'), sleep: () => openApp('sleep'), split: () => openApp('split'), camera: () => openApp('camera'), files: () => openApp('finder', 'desktop', 'Desktop'), resume: () => openNode('resume') }
       if (map[arg]) {
         map[arg]()
         pr('opening ' + arg + '…', 'g')
       } else pr('open: no such app: ' + arg)
-    } else if (v === 'fly') pr('fly: on duty. It reads the notes on the desk and pins them to the board.')
-    else if (v === 'sudo hire haroon') {
+    } else if (v === 'sudo hire haroon') {
       pr('[sudo] password for recruiter: ********', 'm')
       pr('Permission granted. Opening contact…', 'g')
       setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 700)

@@ -1,0 +1,23 @@
+[Unit]
+Description=Haroon's Home portfolio and internal dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=haroons-home
+Group=haroons-home
+WorkingDirectory=/opt/apps/haroons-home/current/site
+EnvironmentFile=/etc/haroons-home/haroons-home.env
+ExecStart=/usr/bin/node server/index.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/haroons-home
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

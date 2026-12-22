@@ -318,8 +318,6 @@ export default function OS({ live }: { live: boolean }) {
     <div
       className={'os' + (dark ? ' dark' : '')}
       ref={screen}
-      onPointerEnter={() => live && bus.emit('fly:cursor', screen.current)}
-      onPointerLeave={() => bus.emit('fly:cursor', null)}
       onPointerDown={() => {
         setMenu(null)
         setFileMenu(false)

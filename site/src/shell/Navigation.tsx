@@ -5,6 +5,7 @@ const links = [
   { id: 'city', label: 'Work', detail: 'A city built from code' },
   { id: 'sandbox', label: 'Sandbox', detail: 'Take the tools for a spin' },
   { id: 'studio', label: 'Studio', detail: 'Notes from the desk' },
+  { id: 'endorsements', label: 'Endorsements', detail: 'Read or leave a note' },
 ]
 
 export function Arrow({ className = '' }: { className?: string }) {

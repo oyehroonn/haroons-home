@@ -59,7 +59,7 @@ export default function Footer() {
           <a className="footer-email" href="mailto:hajmal@wisc.edu" data-cta="Footer · email">hajmal@wisc.edu <Arrow /></a>
         </div>
         <div className="footer-directory">
-          <div><span className="eyebrow">Around here</span><a href="#journey">Journey</a><a href="#sandbox">Sandbox</a><a href="#studio">Studio</a></div>
+          <div><span className="eyebrow">Around here</span><a href="#journey">Journey</a><a href="#sandbox">Sandbox</a><a href="#studio">Studio</a><a href="#endorsements">Endorsements</a></div>
           <div><span className="eyebrow">Elsewhere</span><a href="https://github.com/oyehroonn" target="_blank" rel="noreferrer" data-cta="Footer · GitHub">GitHub <Arrow /></a><a href="https://www.linkedin.com/in/harooon-ajmal" target="_blank" rel="noreferrer" data-cta="Footer · LinkedIn">LinkedIn <Arrow /></a><a href="/docs/Haroon-Ajmal-Resume.pdf" target="_blank" rel="noreferrer" data-cta="Footer · resume">Résumé <Arrow /></a></div>
         </div>
       </div>
@@ -69,6 +69,7 @@ export default function Footer() {
     <div className="footer-bottom">
       <span>© {new Date().getFullYear()} Haroon Ajmal</span>
       <div className="footer-privacy"><span>Anonymous visit logging.</span><button type="button" aria-pressed={opted} onClick={() => optOutStore.set(value => !value)}>{opted ? 'Off · turn on' : 'On · turn off'}</button></div>
+      <a className="footer-source" href="https://github.com/oyehroonn/haroons-home/fork" target="_blank" rel="noreferrer" data-cta="Footer · fork">Fully open source · Fork now <Arrow /></a>
       <a href="/static/">Text version</a>
       <a href="#top" className="back-top">Back to top <span aria-hidden="true">↑</span></a>
     </div>

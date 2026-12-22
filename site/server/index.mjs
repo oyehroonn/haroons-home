@@ -23,9 +23,12 @@ const DB_FILE = env.DB_FILE || join(here, '..', 'data', 'analytics.db')
 const UPLOAD_DIR = resolve(env.UPLOAD_DIR || join(dirname(DB_FILE), 'uploads'))
 const RETENTION_DAYS = +(env.RETENTION_DAYS || 365)
 const TRUST_PROXY = env.TRUST_PROXY === '1'
-const PASSWORD_HASH = env.TERMINAL_PASSWORD_HASH || ''
+// Compose expands doubled dollar signs. Node's --env-file reads them literally.
+const PASSWORD_HASH = (env.TERMINAL_PASSWORD_HASH || '').replaceAll('$$', '$')
 const LOGIN_TTL = 12 * 3600 * 1000
 const COOKIE = 'hh_term'
+const AUTHOR_COOKIE = 'hh_endorser'
+const secureFlag = req => env.COOKIE_SECURE === '1' || req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''
 const hashPw = promisify(scrypt)
 
 if (process.argv.includes('--hash-password')) {
@@ -121,8 +124,7 @@ async function login(req, res) {
   windows.delete('login:' + ip)
   const token = randomBytes(32).toString('hex')
   db.addToken(tokenHash(token), LOGIN_TTL)
-  const secure = env.COOKIE_SECURE === '1' || req.headers['x-forwarded-proto'] === 'https'
-  json(res, 200, { ok: true }, { 'Set-Cookie': `${COOKIE}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${LOGIN_TTL / 1000}${secure ? '; Secure' : ''}` })
+  json(res, 200, { ok: true }, { 'Set-Cookie': `${COOKIE}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${LOGIN_TTL / 1000}${secureFlag(req)}` })
 }
 
 const RANGES = { '24h': 86400000, '7d': 7 * 86400000, '30d': 30 * 86400000, all: 0 }
@@ -159,6 +161,28 @@ async function xrayRoute(req, res) {
   }
 }
 
+// Keep previews separate from /api/studio, which is publicly cacheable.
+async function endorsementsRoute(req, res) {
+  const cookie = cookies(req)[AUTHOR_COOKIE]
+  const author = /^[a-f0-9]{64}$/.test(cookie) ? cookie : null
+  if (req.method === 'GET') {
+    return json(res, 200, studio.visibleEndorsements(author && tokenHash(author)), {
+      'Cache-Control': 'private, no-store', Vary: 'Cookie',
+    })
+  }
+  if (req.method !== 'POST') return json(res, 405)
+  if (req.headers['content-type']?.split(';')[0].trim() !== 'application/json') return json(res, 415)
+  if (limited('endorse:' + clientIp(req), 5, 600000) || limited('endorse:all', 60, 600000)) {
+    return json(res, 429, { error: 'Too many notes. Please try again in 10 minutes.' })
+  }
+  const token = author || randomBytes(32).toString('hex')
+  const note = studio.submitEndorsement(await readJson(req, 12288), tokenHash(token))
+  if (note.error) return json(res, 400, note)
+  json(res, 201, note, {
+    'Set-Cookie': `${AUTHOR_COOKIE}=${token}; HttpOnly; SameSite=Strict; Path=/api/endorsements; Max-Age=7776000${secureFlag(req)}`,
+  })
+}
+
 /* The work board, edited from the terminal. */
 async function studioRoute(req, res, route) {
   const parts = route.split('/')
@@ -166,6 +190,15 @@ async function studioRoute(req, res, route) {
   const id = parts[2] ? decodeURIComponent(parts[2]) : null
   const action = parts[3] || null
   const reply = result => (result && result.error ? json(res, 400, result) : json(res, 200, result))
+  if (kind === 'endorsements') {
+    if (req.method === 'GET' && !id) return json(res, 200, studio.allEndorsements())
+    const publish = req.method === 'POST' && action === 'approve'
+    const remove = req.method === 'DELETE' && !action
+    if (!id || (!publish && !remove)) return json(res, 405)
+    const changed = publish ? studio.approveEndorsement(id) : studio.removeEndorsement(id)
+    if (!changed) return json(res, 404, { error: 'This note has already been reviewed or removed.' })
+    return json(res, 200, { ok: true })
+  }
   if (kind === 'notes') {
     if (req.method === 'GET') return json(res, 200, studio.allNotes())
     if (req.method === 'POST' && !id) return reply(studio.addNote((await readJson(req, 16384)) || {}))
@@ -193,12 +226,13 @@ async function studioRoute(req, res, route) {
 /* live stream: a snapshot every three seconds to whoever has the terminal open */
 const streams = new Set()
 let feed = []
+const liveData = events => `data: ${JSON.stringify({ active: db.active(), events, pending: studio.pendingCount() })}\n\n`
 setInterval(() => {
   if (!streams.size) {
     feed = []
     return
   }
-  const msg = `data: ${JSON.stringify({ active: db.active(), events: feed })}\n\n`
+  const msg = liveData(feed)
   feed = []
   for (const s of streams) s.write(msg)
 }, 3000).unref()
@@ -226,6 +260,7 @@ async function api(req, res, url) {
     return json(res, 204)
   }
   if (p === '/api/login' && req.method === 'POST') return login(req, res)
+  if (p === '/api/endorsements') return endorsementsRoute(req, res)
   if (p === '/api/studio' && req.method === 'GET') return json(res, 200, studio.publicView(), { 'Cache-Control': 'public, max-age=60' })
   if (p === '/api/xray') return xrayRoute(req, res)
   if (!p.startsWith('/api/terminal/')) return json(res, 404)
@@ -249,7 +284,7 @@ async function api(req, res, url) {
   if (route === 'export') return json(res, 200, db.exportAll(range(url)), { 'Content-Disposition': `attachment; filename="haroons-home-${new Date().toISOString().slice(0, 10)}.json"` })
   if (route === 'live') {
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' })
-    res.write(`data: ${JSON.stringify({ active: db.active(), events: [] })}\n\n`)
+    res.write(liveData([]))
     streams.add(res)
     req.on('close', () => streams.delete(res))
     return
@@ -356,4 +391,6 @@ createServer(async (req, res) => {
     if (!res.headersSent) res.writeHead(500)
     res.end()
   }
-}).listen(PORT, () => console.log(`haroons-home on :${PORT}${PASSWORD_HASH ? '' : ' (terminal login disabled: TERMINAL_PASSWORD_HASH is not set)'}`))
+}).listen(PORT, env.HOST || undefined, function () {
+  console.log(`haroons-home on :${this.address().port}${PASSWORD_HASH ? '' : ' (terminal login disabled: TERMINAL_PASSWORD_HASH is not set)'}`)
+})

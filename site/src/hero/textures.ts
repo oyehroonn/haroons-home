@@ -309,7 +309,7 @@ function drawVisitorFront(g: CanvasRenderingContext2D, s: BadgeSpec) {
   g.fillText(s.issued || '', 84, 1306)
   g.textAlign = 'right'
   g.fillStyle = '#AAB2C0'
-  g.fillText('ESCORT: THE FLY', W - 84, 1260)
+  g.fillText('SELF-GUIDED TOUR', W - 84, 1260)
   g.fillText('HAROON’S HOME', W - 84, 1306)
   g.restore()
 }
@@ -326,7 +326,7 @@ function drawVisitorBack(g: CanvasRenderingContext2D) {
   g.fillText('VISITOR RULES', 84, 210)
   g.font = '500 40px Manrope'
   let y = 320
-  for (const t of ['1. Touch everything. It all moves.', '2. Try the sandbox laptop.', '3. Watch the fly. It is working.', '4. Tap out at the end so Haroon knows you came by.']) y = wrap(g, t, 84, y, W - 168, 54) + 26
+  for (const t of ['1. Touch everything. It all moves.', '2. Try the sandbox laptop.', '3. Worked with Haroon? Leave a note.', '4. Tap out at the end so Haroon knows you came by.']) y = wrap(g, t, 84, y, W - 168, 54) + 26
   g.font = '500 26px "JetBrains Mono"'
   g.fillStyle = '#6B717D'
   wrap(g, 'THIS PASS LIVES IN YOUR BROWSER. YOUR NAME IS SAVED WITH YOUR VISIT LOG.', 84, H - 150, W - 168, 36)

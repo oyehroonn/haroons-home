@@ -11,13 +11,10 @@
   box-shadow:inset 0 0 40px rgba(60,30,0,.45)}
 .strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .strings path{fill:none;stroke:var(--string);stroke-width:1.6;opacity:.85;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
-.zone-label{position:absolute;right:2%;top:1.5%;font:700 max(10px,1.1cqw) var(--f-hand);color:rgba(40,20,0,.55);transform:rotate(3deg)}
+.board-invite{position:absolute;right:5%;top:32%;width:16%;padding:2cqw 1cqw;transform:rotate(4deg);font:700 1.65cqw/1.2 var(--f-hand);background:#BFE0FF;color:#1C385C;text-align:center;box-shadow:0 .6cqw .9cqw #28140055;z-index:4}
 
 .b-item{position:absolute;transform:rotate(var(--rot));filter:drop-shadow(0 .5cqw .7cqw rgba(40,20,0,.35));z-index:2;transition:transform .5s}
 .b-item:hover{transform:rotate(var(--rot)) scale(1.04);z-index:4}
-.b-item.fresh{animation:pinIn .7s cubic-bezier(.3,1.5,.4,1)}
-@keyframes pinIn{from{transform:rotate(calc(var(--rot) - 10deg)) translateY(-3cqw) scale(1.1);opacity:0}}
-.new-stamp{position:absolute;right:-4%;bottom:-6%;font:800 max(8px,.75cqw) var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#B5241B;border:2px solid #B5241B;border-radius:4px;padding:.15cqw .5cqw;transform:rotate(-8deg);background:rgba(255,250,240,.6)}
 .pushpin{position:absolute;left:50%;top:-.5cqw;width:1.5cqw;height:1.5cqw;min-width:10px;min-height:10px;margin-left:-.75cqw;border-radius:50%;z-index:3;background:radial-gradient(circle at 35% 30%,#FF9A8F,var(--pc,#C8372F) 55%,#7A1712);box-shadow:.25cqw .35cqw .3cqw rgba(0,0,0,.35)}
 .tape{position:absolute;left:50%;top:-1cqw;width:5.5cqw;height:1.8cqw;margin-left:-2.75cqw;z-index:3;transform:rotate(-4deg);background:rgba(245,236,210,.72);box-shadow:0 1px 2px rgba(0,0,0,.12);clip-path:polygon(2% 0,98% 6%,100% 30%,97% 60%,100% 94%,3% 100%,0 70%,3% 40%,0 12%)}
 
@@ -64,15 +61,10 @@
 .table-top{position:relative;height:clamp(190px,17vw,260px);container-type:inline-size;border-radius:0 0 14px 14px;transform-origin:50% 0;
   background:repeating-linear-gradient(176deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px),linear-gradient(180deg,#3B2B20,#2A1E16 60%,#21170F);box-shadow:inset 0 14px 30px -10px rgba(0,0,0,.6)}
 .table-edge{height:14px;margin:0 6px;border-radius:0 0 12px 12px;background:linear-gradient(#1A120C,#0E0905);box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
-.t-item{position:absolute;top:16%;width:max(130px,13cqw);transform:rotate(var(--rot));filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transition:opacity .3s,transform .3s}
+.table-top:has(.desk-notes:empty){height:110px}
+.desk-notes{position:absolute;inset:0 10% 24% 3%;display:flex;gap:4cqw;padding:2cqw;align-items:flex-start;overflow:auto;scrollbar-width:thin}
+.t-item{flex:none;width:max(130px,15cqw);filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));overflow-wrap:anywhere}
 .t-item .parch,.t-item .sticky,.t-item .index{font-size:max(9px,.9cqw)}
-.t-item.taken{opacity:0;transform:rotate(var(--rot)) translateY(-20px) scale(.9)}
-.jar-wrap{position:absolute;right:9%;bottom:14%}
-.jar{position:relative;width:86px;height:104px}
-.jar-glass{position:absolute;inset:0;border-radius:16px 16px 22px 22px;background:linear-gradient(90deg,rgba(255,255,255,.4),rgba(255,255,255,.08) 30%,rgba(255,255,255,.04) 60%,rgba(255,255,255,.28));border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 -10px 18px -10px rgba(0,0,0,.4),0 18px 30px -18px rgba(0,0,0,.7)}
-.jar-glass::before{content:"";position:absolute;left:-3px;right:-3px;top:-1px;height:9px;border-radius:5px;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.3)}
-.jar-glass::after{content:"";position:absolute;left:12px;top:16px;width:5px;height:58px;border-radius:3px;background:rgba(255,255,255,.55)}
-.jar-label{position:absolute;left:8px;right:8px;bottom:12px;padding:3px 0;text-align:center;font:700 6.5px/1.2 var(--f-mono);letter-spacing:.08em;color:#2A2F38;background:#F4F1EA;border-radius:3px}
 .mug{position:absolute;right:2.5%;bottom:18%;width:44px;height:52px;border-radius:6px 6px 12px 12px;background:linear-gradient(90deg,#E7EAF0,#B9C0CC);box-shadow:0 10px 16px -8px rgba(0,0,0,.6)}
 .mug::after{content:"";position:absolute;right:-14px;top:12px;width:16px;height:22px;border:5px solid #C9CED7;border-left:0;border-radius:0 12px 12px 0}
 .mug::before{content:"";position:absolute;left:4px;right:4px;top:4px;height:8px;border-radius:50%;background:#3B2A1E}

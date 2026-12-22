@@ -16,12 +16,9 @@ export type Item = {
   src?: string
   caption?: string
   color?: string
-  fresh?: boolean
-  when?: string
 }
 
-/** A note waiting on the desk: the fly reads it, carries it up and pins it. */
-export type QueueNote = Omit<Item, 'x' | 'y' | 'rot' | 'pin'>
+type DeskNote = Pick<Item, 'id' | 'type' | 'title' | 'lines' | 'color'>
 
 export type Photo = { id: string; src: string; caption: string }
 
@@ -42,14 +39,14 @@ const BOARD: Item[] = [
   { id: 'ask', type: 'note', x: 66, y: 72, w: 9.5, rot: 5, pin: 'pin', title: 'ask PG:', lines: ['supplier tiers v2?'], color: '#FFB7C9' },
 ]
 
-const DESK: QueueNote[] = [
-  { id: 'q-roll', type: 'parch', w: 15, title: 'Re-forecast v2', lines: ['rolling features per stage', 'drift alerts → country office'] },
-  { id: 'q-risk', type: 'parch', w: 15, title: 'Risk tracker: FX signal', lines: ['currency shocks → lead time', 'one BigQuery table per signal'] },
-  { id: 'q-price', type: 'index', w: 13, title: 'Price bands v2', lines: ['per medicine, per region', 'quote vs. reference'] },
-  { id: 'q-badge', type: 'note', w: 10, title: 'badge v3', lines: ['rapier rope joints ✓'], color: '#B9F0D2' },
-  { id: 'q-vpo', type: 'parch', w: 14, title: 'VPO brand brief', lines: ['palette v0.3', 'next badge, in progress'] },
-  { id: 'q-levy', type: 'index', w: 13, title: 'Sponsor-tier scoring', lines: ['350–400 orgs ranked', 'fit → tier → outreach'] },
-  { id: 'q-cens', type: 'note', w: 10, title: 'right-censoring!', lines: ['open tenders ≠ fast'], color: '#FFE88A' },
+const DESK: DeskNote[] = [
+  { id: 'q-roll', type: 'parch', title: 'Re-forecast v2', lines: ['rolling features per stage', 'drift alerts → country office'] },
+  { id: 'q-risk', type: 'parch', title: 'Risk tracker: FX signal', lines: ['currency shocks → lead time', 'one BigQuery table per signal'] },
+  { id: 'q-price', type: 'index', title: 'Price bands v2', lines: ['per medicine, per region', 'quote vs. reference'] },
+  { id: 'q-badge', type: 'note', title: 'badge v3', lines: ['rapier rope joints ✓'], color: '#B9F0D2' },
+  { id: 'q-vpo', type: 'parch', title: 'VPO brand brief', lines: ['palette v0.3', 'next badge, in progress'] },
+  { id: 'q-levy', type: 'index', title: 'Sponsor-tier scoring', lines: ['350–400 orgs ranked', 'fit → tier → outreach'] },
+  { id: 'q-cens', type: 'note', title: 'right-censoring!', lines: ['open tenders ≠ fast'], color: '#FFE88A' },
 ]
 
 export const PHOTOS: Photo[] = [
@@ -57,67 +54,9 @@ export const PHOTOS: Photo[] = [
   { id: 'off', src: '/img/offduty.jpg', caption: 'Off duty' },
 ]
 
-export type DeskNote = { id: string; slot: number; rot: number; note: QueueNote }
-
-export const studio = createStore({
-  board: BOARD,
-  queue: DESK,
-  photos: PHOTOS,
-  table: [] as DeskNote[],
-  dealt: 0,
-})
-
-const SLOTS = [8, 30, 52, 70]
-export const tableX = (slot: number) => SLOTS[slot]
+export const studio = createStore({ board: BOARD, desk: DESK, photos: PHOTOS })
 
 const widthFor = (kind: string) => (kind === 'note' ? 10 : kind === 'index' ? 13 : 15)
-
-/** Puts the next queued note on a free spot of the desk. */
-export function spawn() {
-  studio.set(s => {
-    // Deal each note once; an exhausted queue leaves the remaining desk slots empty.
-    if (s.dealt >= s.queue.length) return s
-    const used = new Set(s.table.map(t => t.slot))
-    const slot = [0, 1, 2, 3].find(i => !used.has(i))
-    if (slot === undefined) return s
-    const note = s.queue[s.dealt]
-    const dealt = { id: 't' + s.dealt + '-' + note.id, slot, rot: (Math.random() - 0.5) * 14, note }
-    return { ...s, dealt: s.dealt + 1, table: [...s.table, dealt] }
-  })
-}
-for (let i = 0; i < 3; i++) spawn()
-
-/** The fly lifted a note off the desk. */
-export function takeFromTable(id: string) {
-  const found = studio.get().table.find(t => t.id === id)
-  if (!found) return null
-  studio.set(s => ({ ...s, table: s.table.filter(t => t.id !== id) }))
-  setTimeout(spawn, 2600)
-  return found.note
-}
-
-/** Find a loose spot in the "latest" corner of the board, never too tidy. */
-export function freeSpot(w: number) {
-  const items = studio.get().board
-  let best = { x: 78, y: 10, d: -1 }
-  for (let i = 0; i < 26; i++) {
-    const x = 74 + Math.random() * (96 - 74 - w * 0.5)
-    const y = 4 + Math.random() * 74
-    const d = Math.min(...items.map(o => Math.hypot(o.x + o.w / 2 - (x + w / 2), (o.y - y) * 0.7)))
-    if (d > best.d) best = { x, y, d }
-  }
-  return best
-}
-
-export function pinToBoard(note: QueueNote, at: { x: number; y: number }) {
-  studio.set(s => {
-    const fresh = s.board.filter(i => i.fresh)
-    let board = s.board.map(i => (i.fresh && i.when === 'just now' ? { ...i, when: 'this week' } : i))
-    if (fresh.length >= 5) board = board.filter(i => i.id !== fresh[0].id)
-    const item: Item = { ...note, id: note.id + '-' + Date.now(), x: at.x, y: at.y, rot: (Math.random() - 0.5) * 16, pin: Math.random() < 0.6 ? 'pin' : 'tape', fresh: true, when: 'just now' }
-    return { ...s, board: [...board, item] }
-  })
-}
 
 type ServerNote = { id: string; kind: 'parch' | 'note' | 'index'; title: string; lines: string[]; color: string | null; scrawl: string | null }
 type ServerView = { board: ServerNote[]; desk: ServerNote[]; photos: Photo[] }
@@ -139,16 +78,11 @@ export async function loadStudio() {
     const response = await fetch('/api/studio')
     if (!response.ok) return
     const view = (await response.json()) as ServerView
-    studio.set(s => {
-      const next = { ...s }
-      if (view.board.length) next.board = [...DRAWINGS, ...placeServerNotes(view.board)]
-      next.queue = view.desk.map(n => ({ id: n.id, type: n.kind, w: widthFor(n.kind), title: n.title, lines: n.lines, color: n.color || undefined, scrawl: n.scrawl || undefined }))
-      next.table = []
-      next.dealt = 0
-      if (view.photos.length) next.photos = [...view.photos, ...PHOTOS]
-      return next
-    })
-    for (let i = 0; i < 3; i++) spawn()
+    studio.set(() => ({
+      board: view.board.length ? [...DRAWINGS, ...placeServerNotes(view.board)] : BOARD,
+      desk: view.desk.map(n => ({ id: n.id, type: n.kind, title: n.title, lines: n.lines, color: n.color || undefined })),
+      photos: [...view.photos, ...PHOTOS],
+    }))
   } catch {
     // offline or dev server without the backend: defaults it is
   }

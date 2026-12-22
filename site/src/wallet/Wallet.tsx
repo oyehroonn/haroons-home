@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { CARDS, type JourneyCard } from './cards'
 import { track } from '../lib/analytics'
 import { reduceMotion } from '../lib/util'
-import { vpoStore } from './vpo'
 import './wallet.css'
 
 export function CardFace({ c }: { c: JourneyCard }) {
@@ -62,25 +61,17 @@ function CardBack({ c }: { c: JourneyCard }) {
 }
 
 function VpoCard() {
-  const p = vpoStore.use(s => s)
-  const on = (t: number) => (p.pct >= t ? ' on' : '')
   return (
-    <div className="jc-face ghost" id="vpo" data-fly-target="vpo">
-      <div className={'v-fill' + on(15)} />
-      <div className={'v-gold' + on(90)} />
+    <div className="jc-face vpo" id="vpo">
       <div className="jc-top">
-        <div className={'jc-mark' + on(55)}>
+        <div className="jc-mark">
           <b className="wm">VPO</b>
           <span>Founder</span>
         </div>
-        <span className="jc-when">v0.{p.ver}</span>
+        <span className="jc-when">In progress</span>
       </div>
       <div className="jc-mid">
-        <h4 className={on(70).trim() ? 'shown' : 'ghosted'}>Next badge</h4>
-        <p>The fly is building it · {p.pct}%</p>
-      </div>
-      <div className="v-bar">
-        <i style={{ width: p.pct + '%' }} />
+        <h4>Next badge</h4>
       </div>
     </div>
   )
